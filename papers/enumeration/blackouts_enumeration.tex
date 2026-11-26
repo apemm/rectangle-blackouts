@@ -35,11 +35,12 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\seqnum}[1]{\href{https://oeis.org/#1}{\rm \underline{#1}}}
-\newcommand{\pres}{P_S}
-\newcommand{\kA}{\mathsf{A}}
-\newcommand{\kB}{\mathsf{B}}
-\newcommand{\kC}{\mathsf{C}}
-\newcommand{\kE}{\mathsf{E}}
+\newcommand{\kA}{\mathsf{K}^{1}}
+\newcommand{\kB}{\mathsf{K}^{2}}
+\newcommand{\kC}{\mathsf{K}^{3}}
+\newcommand{\kE}{\mathsf{K}^{4}}
+\newcommand{\kM}{\mathsf{M}}
+\newcommand{\tb}{\bar\theta}
 
 \title{Counting the Maximum Blackouts That Keep Every Lattice Rectangle Identifiable}
 \author{Arjun Pemmasani\\
@@ -55,30 +56,55 @@ USA\\
 
 \begin{abstract}
 Black out points of an $h\times m$ grid so that every lattice rectangle, tilted
-or not, is still determined by its white corners. Kagey asked for the largest
-number of black points. We count the blackouts that attain it. On two rows
-there are $m2^{m-1}$ of them. On three rows we find the exact number, with a
-closed form, a rational generating function, and the count up to symmetry. On
-four rows a finite automaton accepts the maximum blackouts. With computer help
-we obtain their generating function, which is rational with a denominator of
-degree $420$, and the growth rate $3.35199\ldots$ of their number. For every
-fixed height the generating function of the counts is rational. We also prove
-a conjecture on the largest entry in each row of the sequence A338885.
+or not, is still determined by its white corners. Kagey asked for the maximum
+number of black points, which is known for $h\le6$, and we count the blackouts
+that attain it. On $3$ rows we prove by hand a closed form for their number
+$a_3(m)$ and its rational generating function, so that
+$a_3(m)\sim\frac4{81}m^23^m$. This is the law $a_h(m)\sim c\,m^{q_h}\rho_h^m$
+with $q_h=\lfloor h^2/4\rfloor$, which we prove on $2$, $3$, and $4$ rows,
+with $\rho_2=2$, $\rho_3=3$, and $\rho_4=3.35199\ldots$, and we ask whether it
+holds for every height $h$. On $4$ rows we prove that the generating function
+is rational by a certificate, which checks a recurrence fitted to computed
+values on every state of the finite automata that accept these blackouts. Both
+proofs first reduce validity, a condition on all pairs of rectangles, to a test
+on a few consecutive columns, so that a transfer matrix counts the blackouts.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-Start with an $h\times m$ grid and black out some of its points.
-The game master chooses a rectangle (tilted ones are allowed) and tells
-you which of its corners are white. Can you recover all four corners?
-Kagey~\cite{kagey001,kageyG4G14} asks how many points can be blacked out
-while keeping the answer unique for every rectangle.
-Such a set is a \emph{valid blackout} (Definition~\ref{def:valid}).
-One round is shown in Figure~\ref{fig:game}.
+Black out some points of an $h\times m$ grid. A game master chooses a lattice
+rectangle, tilted or not, and tells you which of its corners are white. Can you
+always recover the rectangle? If so, the set of black points is a \emph{valid
+blackout} (Definition~\ref{def:valid}), and Figure~\ref{fig:game} shows one
+round. Kagey~\cite{kagey001,kageyG4G14} asks for the maximum size $f(h,m)$ of a
+valid blackout. Put $q_h=\lfloor h^2/4\rfloor$. The companion
+paper~\cite{pemmasaniExtremal} proves that $f(h,m)\le m+q_h$ for $m\ge3$ and
+finds $f(h,m)$ for every $h\le6$, and we use from it only the statements of
+Theorem~\ref{thm:imports}, for $4$ and $5$ rows.
+
+The valid blackouts that attain the maximum are the extremal objects of the
+problem. We call them \emph{maximum blackouts}, and we write $a_h(m)$ for
+their number on the $h\times m$ grid, counted as sets of points. For the
+axis-aligned rectangles alone the extremal objects are known. A blackout
+separates them when its row-column graph has girth at least $8$
+(Lemma~\ref{lem:girth}), and in this form the bound $f(h,m)\le m+q_h$ is due to
+Neuwirth~\cite[Theorem~1(ii) and Proposition~17]{neuwirth2001}. For $h\ge4$
+the companion paper shows that a blackout that attains it is a complete
+bipartite graph on the rows, with parts of sizes $\lfloor h/2\rfloor$ and
+$\lceil h/2\rceil$ and each edge subdivided by a column, together with columns
+of $1$ black point (Theorem~\ref{thm:imports}(b)). Its columns may come in any
+order. So whenever $f(h,m)=m+q_h$, the count $a_h(m)$ measures how many of
+these column orders and rows of the singleton columns the tilted rectangles
+allow. On $3$ rows the share of the maximum blackouts that have no column that
+is black in rows $1$ and $3$ tends to $1$, and on $4$ rows almost all maximum
+blackouts use the same $4$ pairs of rows in their columns with $2$ black
+points. Counting them also belongs with the transfer-matrix enumerations of
+configurations on grids of fixed height, such as independent
+sets~\cite{calkinwilf1998,euler2005} and dominating sets~\cite{mertens2024}.
 
 \begin{figure}[t]
 \centering
-\resizebox{0.8\textwidth}{!}{\begin{tikzpicture}[x=0.9cm,y=0.9cm,baseline=(current bounding box.north)]
+\resizebox{0.58\textwidth}{!}{\begin{tikzpicture}[x=0.9cm,y=0.9cm,baseline=(current bounding box.north)]
   \begin{scope}[xshift=0.000cm]
     \draw[black,line width=0.36pt,dash pattern=on 1.35pt off 1.35pt] (1,-1) -- (4,-1) (1,-2) -- (4,-2) (1,-3) -- (4,-3) (1,-1) -- (1,-3) (2,-1) -- (2,-3) (3,-1) -- (3,-3) (4,-1) -- (4,-3);
     \filldraw[fill=white,draw=black,line width=0.54pt] (1,-1) circle (0.3);
@@ -176,113 +202,187 @@ One round is shown in Figure~\ref{fig:game}.
     \node[capt,anchor=north] at (2.50,-3.45) {(d) what we are shown};
   \end{scope}
 \end{tikzpicture}}
-\caption{One round on a largest valid blackout of the $3\times4$ grid. Points are
+\caption{One round on a maximum blackout of the $3\times4$ grid. Points are
 (column, row). Gray crossed circles are black. Panel (c) shows the red rectangle,
-and (d) its yellow corners. The three yellow corners fix the fourth by
-Lemma~\ref{lem:threecorners}.}
+and (d) its yellow corners. The $3$ yellow corners determine the fourth.}
 \label{fig:game}
 \end{figure}
 
-Write $f(h,m)$ for the largest size of a valid blackout, and $a_h(m)$ for the
-number of valid blackouts of that size. We call them \emph{optima}. The
-values $f(h,m)$ form the table \seqnum{A397315} of the OEIS~\cite{oeis}, and
-the counts $a_h(m)$ form the table \seqnum{A399580}. The companion
-paper~\cite{pemmasaniExtremal} is about $f$. It proves the bound
-$f(h,m)\le m+\lfloor h^2/4\rfloor$ with its cases of equality, shows that
-equality holds for all large $m$, finds the order of the least such width, and
-gives $f(h,m)$ for every $h\le6$. This paper is about the counts. It uses from
-the companion paper only the statements listed in Theorem~\ref{thm:imports},
-and the companion paper uses nothing from this one.
+The smallest case shows what is counted. On the $2\times3$ grid a blackout is
+valid when at most $1$ column is entirely black, so a maximum blackout has $4$
+black points, namely $1$ full column and $1$ black point in each of the other
+$2$ columns. There are $3$ choices for the full column and $2$ for each other
+column, so $a_2(3)=12$. In the same way $a_2(m)=m\,2^{m-1}$ for every $m\ge3$
+(Proposition~\ref{thm:strip}), where the factor $m$ counts the positions of
+the full column and $2^{m-1}$ counts the choices in the other columns.
 
-Put $q_h=\lfloor h^2/4\rfloor$. We record a blackout by the set of black rows
-of each column, read from left to right. The results are as follows.
+We have $2$ main results. The first is for $3$ rows and is proved by hand
+(Theorem~\ref{thm:threecount}). For every $m\ge4$,
+\[
+a_3(m)=4(m-1)(3m+2)\,3^{m-5}+E_m,
+\]
+where $E_m$ is the number of maximum blackouts with a column that is black in
+rows $1$ and $3$. We give $E_m$ in closed form, and $E_m\sim Cm^2(1+\sqrt3)^m$
+with an explicit constant $C$. The generating function
+$\sum_{m\ge1}a_3(m)z^m$ is rational with the reduced denominator
+$(1-3z)^3(1-2z-2z^2)^3(1+2z^2)^3$. The second result is for $4$ rows and is
+computer-assisted (Theorem~\ref{thm:fourgfexact}). The generating function
+$\sum_{m\ge6}a_4(m)z^m$ is a rational function with a numerator of degree $444$
+and a reduced denominator of degree $420$, so $a_4(m)$ satisfies a linear
+recurrence of order $420$ for every $m\ge445$.
 
-\begin{enumerate}[(1),leftmargin=*]
-\item \emph{Two rows.} We have $a_2(m)=m2^{m-1}$ for $m\ge3$ (\seqnum{A001787}).
-Up to symmetry the optima are counted by \seqnum{A322284}, by a bijection with
-placements of kings (Theorem~\ref{thm:strip} and Proposition~\ref{prop:kings}).
-\item \emph{Three rows.} We find $a_3(m)$ in closed form
-(Theorem~\ref{thm:threecount}). For $m\ge4$ it is $4(m-1)(3m+2)\,3^{m-5}+E_m$,
-where $E_m$ counts the optima with a column black in rows $1$ and $3$ and has
-order $m^2(1+\sqrt3)^m$. So $a_3(m)\sim\frac4{81}m^23^m$. These sequences are
-\seqnum{A401223} and \seqnum{A398448}. The series $\sum_{m\ge1}a_3(m)z^m$ is
-rational with denominator $(1-3z)^3(1-2z-2z^2)^3(1+2z^2)^3$
-(Theorem~\ref{thm:threegf}). The optima up to symmetry are counted in
-Theorem~\ref{thm:threeorbits}, which gives \seqnum{A401226}.
-\item \emph{Four rows.} For $m\ge4$ no valid blackout hides all $4$ corners of a
-rectangle (Theorem~\ref{thm:hidden}). For $m\ge6$ a finite automaton with $6$
-columns of memory accepts exactly the optima
-(Proposition~\ref{prop:fourautomaton}). With computer help we find the generating function of $a_4(m)$
-(\seqnum{A401224}). It is rational with a reduced denominator of degree $420$, and
-$a_4(m)\sim c\,m^4\rho_4^m$, where $\rho_4=3.35199\ldots$ is algebraic of
-degree $20$ (Theorem~\ref{thm:fourgfexact} and Corollary~\ref{cor:fourgrowth}).
-\item \emph{Five rows.} Two transfer counters give $a_5(m)$ for $8\le m\le23$
-(\seqnum{A401225}, Table~\ref{tab:fivevalues}).
-\item \emph{Fixed height.} For every $h$ the valid column words form a regular
-language, $f(h,m)-m$ is ultimately periodic in $m$, and $\sum_{m\ge1}a_h(m)z^m$
-is rational (Theorems~\ref{thm:regular} and~\ref{thm:rational}). The proof does
-not use the companion paper.
-\item \emph{Tilted rectangles.} A tilted lattice rectangle whose bounding box has
-height $n$ has width at most $\lfloor n^2/4\rfloor+1$. This proves a conjecture
-of Kagey in \seqnum{A338885}, that the largest entry of its row $n$ is
-\seqnum{A033638}$(n)$ (Remark~\ref{cor:oeisconj}).
-\end{enumerate}
+In both results, and on $2$ rows,
+\begin{equation}\label{eq:theme}
+a_h(m)\sim\gamma_h\,m^{q_h}\rho_h^m
+\end{equation}
+with $\rho_2=2$, $\rho_3=3$, and $\rho_4=3.35199\ldots$
+(Corollary~\ref{cor:fourgrowth}). By a theorem of the companion paper, stated
+here as Theorem~\ref{thm:imports}, a valid blackout with $m+q_h$ points on
+$h\ge4$ rows has $q_h$ columns with $2$ black points and $1$ black point in
+every other column. These $q_h$ columns can be placed in about $m^{q_h}/q_h!$
+ways, and every other column has at most $h$ choices, which
+suggests~\eqref{eq:theme}. We ask whether it holds for every $h$
+(Section~\ref{sec:open}). The rest of the paper supports the $2$ theorems.
+Section~\ref{sec:strip} treats $2$ rows as a warm-up, and
+Section~\ref{sec:height} records that $\sum_ma_h(m)z^m$ is rational for every
+fixed $h$, by the standard argument with regular languages.
 
-Statements that rest on a computation are marked as computer-assisted, and
-Section~\ref{sec:verify} names the programs and the stored evidence.
+\paragraph{The proofs.} Both proofs read a blackout as a word with one letter
+for each column, namely the set of its black rows. Validity compares every pair
+of rectangles, however far apart they are, so it is a condition on the whole
+word, and we make it local for maximum blackouts. The axis-aligned rectangles
+force a maximum blackout to consist of columns with $1$ black point and a
+bounded number of columns with more (Proposition~\ref{prop:threeclass} and
+Theorem~\ref{thm:imports}), and a word of this form already separates the
+axis-aligned rectangles. A tilted rectangle fits in $3$ consecutive columns on
+$3$ rows and in $4$ on $4$ rows (Lemma~\ref{lem:tilted-narrow}), and whether it
+shares its white corners with an axis-aligned rectangle depends only on the
+letters of the columns of these corners and on the pairs of rows that are black
+together in some column (Lemma~\ref{lem:rival}). So a maximum blackout is a
+word in which every short window passes a test, and such words are counted by
+a transfer matrix~\cite[Section~4.7]{stanley2012},
+\cite[Proposition~V.6]{flajolet2009}.
 
-\paragraph{Related work.} The value $f(3,m)=m+2$ was also proved
-in Lean by the Omega Institute~\cite{trureturing2026}. The row bound
-$f(h,m)\le m+q_h$ of the companion paper is, in graph form, due to
-Neuwirth~\cite[Theorem~1(ii) and Proposition~17]{neuwirth2001}. Counting
-configurations on a grid of fixed height by a transfer matrix is a standard
-method~\cite[Section~4.7]{stanley2012}, \cite[Proposition~V.6]{flajolet2009}.
-Examples are the independent sets of grid
-graphs~\cite{calkinwilf1998,euler2005}, the nonattacking kings of
-Wilf~\cite{wilf1995}, and the dominating sets of grids and king graphs counted
-by Mertens~\cite{mertens2024}.
+On $3$ rows the test reads $3$ letters (Lemma~\ref{lem:windows}), and at most
+$2$ letters have more than $1$ black row, so they cut the word into at most $3$
+runs with small rational generating functions, and the count is done by hand.
+On $4$ rows the test needs the last $6$ letters, and the automata have between
+$55575$ and $138095$ states. We compute $a_4(m)$ for $m\le1500$, fit a
+recurrence of order $420$ with the Berlekamp--Massey
+algorithm~\cite{massey1969}, and then prove it. For each $n$ we take the vector
+whose entry at a state is the number of words of length $n$ that lead from
+this state to acceptance. We check in integer arithmetic that the recurrence
+holds for these vectors at one index, and since each vector is the transition
+matrix applied to the one before it, it holds at every later index.
+
+\paragraph{What is new.} In the transfer-matrix counts of independent sets and
+dominating sets cited above, the condition is local from the start. Here $2$
+steps come before the transfer matrix, and they are the new part of the
+method. We find the form of the maximum blackouts, in Section~\ref{sec:three}
+for $3$ rows and from the companion paper for $4$ rows, and we reduce validity
+to a test on windows (Lemma~\ref{lem:windows}, and
+Proposition~\ref{thm:hidden} with Lemma~\ref{lem:fourmemory}). The certificate
+on the states of the automata is a rigorous form of the standard method that
+guesses a recurrence from computed values and then proves
+it~\cite{kauers2011}. The value $f(3,m)=m+2$ was proved in Lean by the
+Omega Institute~\cite{trureturing2026}. Statements that rest on a computation are marked
+as computer-assisted, and Section~\ref{sec:verify} names the programs.
+Table~\ref{tab:values} lists $f(h,m)$ and $a_h(m)$ for $h\le5$, with their
+OEIS~\cite{oeis} entries.
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r|rrrr@{}}
+\multicolumn{5}{c}{$f(h,m)$}\\
+\toprule
+$m\backslash h$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$2$ & $4$ & $4$ & $5$ & $6$\\
+$3$ & $4$ & $5$ & $6$ & $7$\\
+$4$ & $5$ & $6$ & $7$ & $8$\\
+$5$ & $6$ & $7$ & $8$ & $10$\\
+$6$ & $7$ & $8$ & $10$ & $11$\\
+$7$ & $8$ & $9$ & $11$ & $12$\\
+$8$ & $9$ & $10$ & $12$ & $14$\\
+$9$ & $10$ & $11$ & $13$ & $15$\\
+$10$ & $11$ & $12$ & $14$ & $16$\\
+\bottomrule
+\end{tabular}\hspace{1.2em}
+\begin{tabular}{@{}r|rrrr@{}}
+\multicolumn{5}{c}{$a_h(m)$}\\
+\toprule
+$m\backslash h$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$2$ & $1$ & $12$ & $32$ & $80$\\
+$3$ & $12$ & $53$ & $224$ & $892$\\
+$4$ & $32$ & $224$ & $316$ & $1810$\\
+$5$ & $80$ & $892$ & $1810$ & $8$\\
+$6$ & $192$ & $3420$ & $26$ & $76$\\
+$7$ & $448$ & $12704$ & $292$ & $1184$\\
+$8$ & $1024$ & $45864$ & $2118$ & $4$\\
+$9$ & $2304$ & $161992$ & $13332$ & $44$\\
+$10$ & $5120$ & $562912$ & $75398$ & $350$\\
+\bottomrule
+\end{tabular}
+\caption{The values of $f(h,m)$ (\seqnum{A397315}) and $a_h(m)$
+(\seqnum{A399580}). Each row is a width $m$ and each column a height $h\le5$,
+and transposing the grid gives $f(h,m)=f(m,h)$ and $a_h(m)=a_m(h)$. The
+columns $h=2$, $3$, $4$ of the counts are \seqnum{A001787} from $m=3$,
+\seqnum{A401223}, and \seqnum{A401224}, and the column $h=5$ is
+\seqnum{A401225} from $m=8$. The counts drop where $f(h,m)-m$ increases, at
+$m=6$ for $h=4$ and at $m=5$ and $m=8$ for $h=5$. The counts $a_4(m)$ and
+$a_5(m)$ with $m\ge4$ are computer-assisted.}
+\label{tab:values}
+\end{table}
 \section{Definitions and tools}\label{sec:setup}
+
+This section fixes the language and proves the lemmas that both main theorems
+use, on symmetric differences, on tilted rectangles, and on axis-aligned
+rectangles.
 
 \subsection{Blackouts}
 
-An $h\times m$ grid has $h$ rows, $m$ columns, and point set $V$. The point
-$(i,j)$ lies in column $i$ and row $j$, with $(1,1)$ at the top left
-(Figure~\ref{fig:game}(a)). A \emph{rectangle} has four grid points as corners
-and positive area. We write $C(R)$ for the corner set of a rectangle $R$. It is
+An $h\times m$ grid has $h$ rows and $m$ columns. The point $(i,j)$ lies in
+column $i$ and row $j$, with $(1,1)$ at the top left
+(Figure~\ref{fig:game}(a)). A \emph{rectangle} has $4$ grid points as corners
+and positive area, and we write $R$ also for the set of its $4$ corners. It is
 \emph{axis-aligned} if its sides follow the grid lines, and \emph{tilted}
 otherwise.
 
-A \emph{blackout} is a set $S\subseteq V$ of black points. The other points are
-white. The \emph{presentation} of a rectangle $R$ is $\pres(R)=C(R)\setminus S$,
-the set of its white corners. We say that $R$ \emph{shows} these corners, and
-that $R$ is \emph{hidden} if it shows none.
+A \emph{blackout} is a set $S$ of points of the grid. Its points are black and
+the other points are white. The \emph{presentation} of a rectangle $R$ is the
+set $R\setminus S$ of its white corners. We say that $R$ \emph{shows} these
+corners, and that $R$ is \emph{hidden} if it shows none.
 
-\begin{definition}[valid blackout]\label{def:valid}
+\begin{definition}[valid blackout, maximum blackout]\label{def:valid}
 A blackout $S$ is \emph{valid} if distinct rectangles have distinct
-presentations. We write $f(h,m)$ for the largest size of a valid blackout
-of the $h\times m$ grid, and $a_h(m)$ for the number of valid blackouts of that
-size, which we call \emph{optima}. We count them as sets of points, so
-reflections and rotations are not identified.
+presentations. We write $f(h,m)$ for the maximum size of a valid blackout
+of the $h\times m$ grid. A \emph{maximum blackout} is a valid blackout of size
+$f(h,m)$, and $a_h(m)$ is the number of maximum blackouts. We count them as sets of
+points, so reflections and rotations are not identified.
 \end{definition}
 
-Transposing the grid gives $f(h,m)=f(m,h)$ and $a_h(m)=a_m(h)$. A grid with
+Transposing the grid gives $f(h,m)=f(m,h)$ and $a_h(m)=a_m(h)$, and a grid with
 $1$ row or $1$ column has no rectangles, so $f(1,m)=m$ and $a_1(m)=1$.
 
-Column $i$ of a blackout has \emph{black rows} $B_i=\{j:(i,j)\in S\}$. It is
-\emph{empty}, a \emph{singleton}, a \emph{double}, or a \emph{triple} when
-$|B_i|$ is $0$, $1$, $2$, or $3$, and \emph{full} when $|B_i|=h$. The \emph{column
-word} of $S$ is $B_1B_2\cdots B_m$. The \emph{pair set} $F$ of $S$ is the set of
-pairs of rows that are both black in some column. Throughout,
-$q_h=\lfloor h^2/4\rfloor$, which is \seqnum{A002620}$(h)$.
+We read a blackout column by column. The \emph{letter} of column $i$ is the set
+$S_i=\{j:(i,j)\in S\}$ of its black rows. A letter, and its column, is
+\emph{empty}, a \emph{singleton}, a \emph{double}, or a \emph{triple} when it
+has $0$, $1$, $2$, or $3$ elements, and \emph{full} when it has $h$. The
+\emph{column word} of $S$ is $S_1S_2\cdots S_m$. The \emph{pair set} $F$ of $S$
+is the set of pairs of rows that are both black in some column, and it decides
+which collisions between axis-aligned rectangles the doubles can cause
+(Lemma~\ref{lem:rival}). Throughout, $q_h=\lfloor h^2/4\rfloor$, which is
+\seqnum{A002620}$(h)$.
 
 \begin{lemma}[difference sets]\label{lem:diff}
 Two rectangles $R_1$ and $R_2$ have the same presentation if and only if
-$C(R_1)\triangle C(R_2)\subseteq S$.
+$R_1\triangle R_2\subseteq S$.
 \end{lemma}
 
 \begin{proof}
-The sets $C(R_1)\setminus S$ and $C(R_2)\setminus S$ agree exactly when every
-point that lies in just one of $C(R_1)$ and $C(R_2)$ belongs to $S$.
+The sets $R_1\setminus S$ and $R_2\setminus S$ agree exactly when every point
+that lies in just one of $R_1$ and $R_2$ belongs to $S$.
 \end{proof}
 
 \begin{lemma}[three corners suffice]\label{lem:threecorners}
@@ -292,63 +392,61 @@ $1$ rectangle.
 \end{lemma}
 
 \begin{proof}
-Three corners form a right triangle. Its right angle is at the corner $q$
-adjacent to the other two, $p$ and $r$, so the fourth corner is $p+r-q$. Two
-hidden rectangles would both have the empty presentation.
+Three corners form a right triangle, and the fourth corner is the reflection
+of the vertex at the right angle in the midpoint of the other $2$. Two hidden
+rectangles would both have the empty presentation.
 \end{proof}
 
 \subsection{Tilted rectangles}
 
-Put $W_h=1+\lfloor(h-1)^2/4\rfloor$, so $W_3=2$, $W_4=3$, and $W_5=5$.
+A tilted rectangle in $h$ rows spans a number of columns that is bounded in
+terms of $h$, so a window of bounded width sees all of it. This is what makes
+a transfer matrix possible.
 
 \begin{lemma}[leftmost corner]\label{lem:leftmost}
-A tilted rectangle $R$ has a unique corner $\ell=(x,r)$ in its smallest column.
-The sides from $\ell$ are $(a,-b)$ and $(c,d)$ with positive integers $a,b,c,d$
-and $ac=bd$, and the corners are
+A tilted rectangle $R$ has a unique corner $\ell=(i,j)$ in its smallest column.
+The sides from $\ell$ are $(\xi_1,-\eta_1)$ and $(\xi_2,\eta_2)$ with positive
+integers $\xi_1,\eta_1,\xi_2,\eta_2$ and $\xi_1\xi_2=\eta_1\eta_2$, and the
+corners are
 \begin{equation}\label{eq:tilt-param}
-(x,r),\qquad(x+a,\,r-b),\qquad(x+c,\,r+d),\qquad(x+a+c,\,r-b+d).
+(i,j),\qquad(i+\xi_1,\,j-\eta_1),\qquad(i+\xi_2,\,j+\eta_2),\qquad
+(i+\xi_1+\xi_2,\,j-\eta_1+\eta_2).
 \end{equation}
-The rectangle meets the rows $r-b$ to $r+d$ and the columns $x$ to $x+a+c$. We
-call $a+c$ its \emph{span}.
+The rectangle meets the rows $j-\eta_1$ to $j+\eta_2$ and the columns $i$ to
+$i+\xi_1+\xi_2$. We call $\xi_1+\xi_2$ its \emph{span}.
 \end{lemma}
 
 \begin{proof}
-No side of $R$ is vertical. Hence two corners in the smallest column $x$ would
-be opposite. The other two corners have the same midpoint, so they would also
-lie in column $x$, and $R$ would have no area. The two sides from
-$\ell$ therefore have positive first coordinates $a$ and $c$. They are
-perpendicular, so their second coordinates have product $-ac$. Thus one
-side points up and the other down, which gives the form above with $ac=bd$.
+No side of $R$ is vertical. Hence $2$ corners in the smallest column $i$ would
+be opposite. The other $2$ corners have the same midpoint, so they would also
+lie in column $i$, and $R$ would have no area. The $2$ sides from $\ell$
+therefore have positive first coordinates $\xi_1$ and $\xi_2$. They are
+perpendicular, so their second coordinates have product $-\xi_1\xi_2$. Thus
+one side points up and the other down, which gives the form above with
+$\xi_1\xi_2=\eta_1\eta_2$.
 \end{proof}
 
 \begin{lemma}[span bound]\label{lem:span}
-Every tilted rectangle of the $h\times m$ grid has span $a+c\le W_h$.
+Every tilted rectangle of the $h\times m$ grid has span at most $q_{h-1}+1$.
 \end{lemma}
 
 \begin{proof}
-The rectangle fits in $h$ rows, so $b+d\le h-1$. Since $(a-1)(c-1)\ge0$, we get
-$a+c\le ac+1=bd+1$. Finally $bd\le\lfloor(b+d)^2/4\rfloor\le W_h-1$.
+The rectangle fits in $h$ rows, so $\eta_1+\eta_2\le h-1$. Since
+$(\xi_1-1)(\xi_2-1)\ge0$, we get
+$\xi_1+\xi_2\le\xi_1\xi_2+1=\eta_1\eta_2+1$, and
+$\eta_1\eta_2\le\lfloor(\eta_1+\eta_2)^2/4\rfloor\le q_{h-1}$.
 \end{proof}
 
-\begin{remark}[a conjecture in \seqnum{A338885}]\label{cor:oeisconj}
-The same computation settles a conjecture of Kagey. Row $n$ of his triangle
-\seqnum{A338885} lists all $k$ such that some tilted lattice rectangle touches
-all $4$ sides of an $n\times k$ rectangle, and he conjectures there that the
-largest such $k$ is \seqnum{A033638}$(n)=\lfloor n^2/4\rfloor+1$. This is true
-for every $n\ge2$. In~\eqref{eq:tilt-param} the bounding box has height $b+d=n$
-and width $k=a+c$. As in Lemma~\ref{lem:span}, $k\le bd+1\le\lfloor n^2/4\rfloor+1$.
-For equality take $b=\lfloor n/2\rfloor$, $d=\lceil n/2\rceil$, and the
-perpendicular sides $(1,-b)$ and $(bd,d)$.
-\end{remark}
-
-The \emph{diamond} $D(i,j)$ is the square with corners $(i,j+1)$, $(i+1,j)$,
-$(i+2,j+1)$, and $(i+1,j+2)$. The rectangles $\kA_i$, $\kB_i$, $\kC_i$, and
-$\kE_i$ have one corner in each of the columns $i$ to $i+3$, in the rows
-$3412$, $3142$, $2413$, and $2143$ from left to right (Figure~\ref{fig:tilted}).
+So the span is at most $2$ on $3$ rows and at most $3$ on $4$ rows, and we now
+list these rectangles. The \emph{diamond} $D(i,j)$ is the square with corners
+$(i,j+1)$, $(i+1,j)$, $(i+2,j+1)$, and $(i+1,j+2)$. We name $4$ further
+rectangles $\kA_i$, $\kB_i$, $\kC_i$, and $\kE_i$. They have one corner in each of the columns $i$ to
+$i+3$, in the rows $3412$, $3142$, $2413$, and $2143$ from left to right
+(Figure~\ref{fig:tilted}).
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=0.5cm,y=0.5cm,baseline=(current bounding box.north)]
+\resizebox{0.7\textwidth}{!}{\begin{tikzpicture}[x=0.5cm,y=0.5cm,baseline=(current bounding box.north)]
   \begin{scope}[xshift=0.000cm]
     \draw[black,line width=0.20pt,dash pattern=on 0.75pt off 0.75pt] (1,-1) -- (4,-1) (1,-2) -- (4,-2) (1,-3) -- (4,-3) (1,-4) -- (4,-4) (1,-1) -- (1,-4) (2,-1) -- (2,-4) (3,-1) -- (3,-4) (4,-1) -- (4,-4);
     \draw[kred,line width=1.42pt,line join=round] (1,-2) -- (2,-1) -- (3,-2) -- (2,-3) -- cycle;
@@ -462,7 +560,7 @@ $3412$, $3142$, $2413$, and $2143$ from left to right (Figure~\ref{fig:tilted}).
     \filldraw[fill=white,draw=black,line width=0.30pt] (4,-4) circle (0.3);
     \node[capt,anchor=north] at (2.50,-4.45) {$\kE_1$};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{The tilted rectangles of the $4\times m$ grid, up to translation. Each is
 drawn in a $4\times4$ window, and its leftmost corner $\ell$ is yellow.}
 \label{fig:tilted}
@@ -475,10 +573,11 @@ $\kE_i$.
 \end{lemma}
 
 \begin{proof}
-We use Lemma~\ref{lem:leftmost}. On $3$ rows, $b+d\le2$ forces $b=d=1$. Then
-$ac=1$, so $a=c=1$ and $\ell$ is in row $2$. On $4$ rows, $b=d=1$ again gives
-diamonds, with $\ell$ in row $2$ or $3$. Otherwise $\{b,d\}=\{1,2\}$. Then
-$ac=2$, so $\{a,c\}=\{1,2\}$, and $\ell$ is in row $1+b$. The $4$ choices of
+We use Lemma~\ref{lem:leftmost}. On $3$ rows, $\eta_1+\eta_2\le2$ forces
+$\eta_1=\eta_2=1$. Then $\xi_1\xi_2=1$, so $\xi_1=\xi_2=1$ and $\ell$ is in
+row $2$. On $4$ rows, $\eta_1=\eta_2=1$ again gives diamonds, with $\ell$ in
+row $2$ or $3$. Otherwise $\{\eta_1,\eta_2\}=\{1,2\}$. Then $\xi_1\xi_2=2$, so
+$\{\xi_1,\xi_2\}=\{1,2\}$, and $\ell$ is in row $1+\eta_1$. The $4$ choices of
 sides, $(2,-2),(1,1)$, $(1,-2),(2,1)$, $(2,-1),(1,2)$, and $(1,-1),(2,2)$,
 give $\kA_i$, $\kB_i$, $\kC_i$, and $\kE_i$.
 \end{proof}
@@ -487,8 +586,8 @@ give $\kA_i$, $\kB_i$, $\kC_i$, and $\kE_i$.
 
 A blackout $S$ is \emph{axis-valid} if distinct axis-aligned rectangles have
 distinct presentations. In the \emph{row-column graph} $G_S$, the vertices are
-the rows $r_1,\dots,r_h$ and the columns $c_1,\dots,c_m$, and $r_j$ is joined to
-$c_i$ for each black point $(i,j)$.
+the $h$ rows and the $m$ columns, and row $j$ is joined to column $i$ for each
+black point $(i,j)$.
 
 \begin{lemma}[short cycles]\label{lem:girth}
 If $G_S$ has no $4$-cycle and no $6$-cycle, then $S$ is axis-valid. The converse
@@ -496,204 +595,116 @@ holds for $m\ge3$.
 \end{lemma}
 
 \begin{proof}
-Let $m\ge3$. A $4$-cycle $r_j\,c_i\,r_{j'}\,c_{i'}$ gives the rectangles
-$\{i,w\}\times\{j,j'\}$ and $\{i',w\}\times\{j,j'\}$ for a third column $w$.
-Their corner sets differ in $4$ black points. A $6$-cycle
-$r_a\,c_x\,r_b\,c_y\,r_c\,c_z$ gives $\{x,y\}\times\{a,b\}$ and
-$\{y,z\}\times\{a,c\}$, whose corner sets differ in the $6$ black points of the
-cycle. In both cases Lemma~\ref{lem:diff} shows that $S$ is not axis-valid.
+Let axis-aligned rectangles $R_1\ne R_2$ have the same presentation, so that
+$R_1\triangle R_2\subseteq S$ by Lemma~\ref{lem:diff}. We find a cycle from
+the number of corners that they share. They do not share $2$ opposite corners,
+since opposite corners determine an axis-aligned rectangle. Hence they share
+$0$, $1$, or $2$ corners, and $2$ shared corners lie in one row or in one
+column. We may assume that it is a row $r$. If they share no corner, then all
+corners of $R_1$ are black, which is a $4$-cycle. If they share $(x,r)$ and
+$(y,r)$, their other rows $s\ne t$ are black in the columns $x$ and $y$, which
+is a $4$-cycle on the rows $s,t$ and the columns $x,y$. If they share just
+$(x,r)$, write $R_1=\{x,y\}\times\{r,s\}$ and $R_2=\{x,z\}\times\{r,t\}$ with
+$y\ne z$ and $s\ne t$. The other $6$ corners are black, and they are the edges
+of the $6$-cycle through row $r$, column $y$, row $s$, column $x$, row $t$,
+and column $z$.
 
-Conversely, let axis-aligned rectangles $R_1\ne R_2$ have the same presentation,
-so that $C(R_1)\triangle C(R_2)\subseteq S$. They do not share opposite corners.
-Hence they share $0$, $1$, or $2$ corners, and $2$ shared corners lie in one row
-or in one column. We may assume that it is a row $a$. If they share no corner,
-then $R_1$ is hidden, which is a $4$-cycle. If they share $(x,a)$ and $(y,a)$,
-their other rows $b\ne c$ give the $4$-cycle $r_b\,c_x\,r_c\,c_y$. If they share
-just $(x,a)$, write $R_1=\{x,y\}\times\{a,b\}$ and $R_2=\{x,z\}\times\{a,c\}$
-with $y\ne z$ and $b\ne c$. The other $6$ corners are black and form the
-$6$-cycle $r_a\,c_y\,r_b\,c_x\,r_c\,c_z$.
+For the converse let $m\ge3$. In a $4$-cycle on the rows $r,s$ and the columns
+$x,y$, the $4$ points of $\{x,y\}\times\{r,s\}$ are black. Take a third column
+$w$. The rectangles $\{x,w\}\times\{r,s\}$ and $\{y,w\}\times\{r,s\}$ differ in
+these $4$ points. A $6$-cycle through row $r$, column $x$, row $s$, column
+$y$, row $t$, and column $z$ gives the rectangles $\{x,y\}\times\{r,s\}$ and
+$\{y,z\}\times\{r,t\}$, which differ in the $6$ black points of the cycle. In
+both cases $S$ is not axis-valid by Lemma~\ref{lem:diff}.
 \end{proof}
 
-The next lemma tells when a set of at most $2$ points is the presentation of
-an axis-aligned rectangle.
+Let $Z$ be a set of white points. A \emph{rival} of $Z$ is an axis-aligned
+rectangle with presentation $Z$. A tilted rectangle that shows $Z$ collides
+with an axis-aligned rectangle when $Z$ has a rival. The next lemma shows that
+for at most $2$ points this depends only on the letters of the columns that
+meet $Z$ and on the pair set $F$, which is why the tests of
+Sections~\ref{sec:three} and~\ref{sec:four} are local.
 
 \begin{lemma}[axis-aligned rivals]\label{lem:rival}
-Let $S$ hide no axis-aligned rectangle, and let $P$ be a set of at most $2$
-white points. A \emph{rival} of $P$ is an axis-aligned rectangle with
-presentation $P$. The empty set has no rival. Otherwise $P$ has a rival exactly
+Let $S$ hide no axis-aligned rectangle, and let $Z$ be a set of at most $2$
+white points. The empty set has no rival. Otherwise $Z$ has a rival exactly
 in the following cases.
 \begin{enumerate}[(a)]
-\item $P=\{(x,r)\}$, and some $s\in B_x$ has $\{r,s\}\in F$.
-\item $P=\{(x,r),(x,s)\}$ is a vertical pair, and $\{r,s\}\in F$.
-\item $P=\{(x,r),(z,r)\}$ is a horizontal pair, and $B_x\cap B_z\ne\emptyset$.
-\item $P=\{(x,r),(z,s)\}$ is an oblique pair with $x\ne z$ and $r\ne s$, and
+\item $Z=\{(x,r)\}$, and some $s\in S_x$ has $\{r,s\}\in F$.
+\item $Z=\{(x,r),(x,s)\}$ is a vertical pair, and $\{r,s\}\in F$.
+\item $Z=\{(x,r),(z,r)\}$ is a horizontal pair, and $S_x\cap S_z\ne\emptyset$.
+\item $Z=\{(x,r),(z,s)\}$ is an oblique pair with $x\ne z$ and $r\ne s$, and
 $(x,s)$ and $(z,r)$ are black.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-A rival of $P\ne\emptyset$ has rows $\{r,s\}$ and columns $\{x,z\}$, and each of
-its corners outside $P$ is black. Reading off these corners gives the $4$
+A rival of $Z\ne\emptyset$ has rows $\{r,s\}$ and columns $\{x,z\}$, and each of
+its corners outside $Z$ is black. Reading off these corners gives the $4$
 conditions. In (a) the black corners are $(x,s)$, $(z,r)$, and $(z,s)$, so
-$s\in B_x$ and column $z$ contains the pair $\{r,s\}$. Here $z\ne x$ holds
+$s\in S_x$ and column $z$ contains the pair $\{r,s\}$. Here $z\ne x$ holds
 automatically, since $(x,r)$ is white.
 \end{proof}
-
-\subsection{What we use from the companion paper}
-
-\begin{theorem}[{\cite{pemmasaniExtremal}}]\label{thm:imports}
-Let $m\ge3$.
-\begin{enumerate}[(a)]
-\item \textup{(Row bound.)} Every axis-valid blackout of the $h\times m$ grid has
-at most $m+q_h$ points. Hence $f(h,m)\le m+q_h$.
-\item \textup{(Equality.)} Let $h\ge4$. A blackout of the $h\times m$ grid with
-$m+q_h$ points is axis-valid if and only if every column is a singleton or a
-double, the $q_h$ doubles have distinct row pairs, and these pairs are the edges
-of a complete bipartite graph on the rows with parts of sizes $\lfloor h/2\rfloor$
-and $\lceil h/2\rceil$.
-\item \textup{(Values.)} We have $f(2,m)=m+1$ and $f(3,m)=m+2$. We have
-$f(4,4)=7$, $f(4,5)=8$, and $f(4,m)=m+4$ for $m\ge6$. We have $f(5,5)=10$,
-$f(5,6)=11$, $f(5,7)=12$, and $f(5,m)=m+6$ for $m\ge8$.
-\end{enumerate}
-\end{theorem}
-
-In the companion paper the values $f(4,4)$, $f(4,5)$, $f(5,6)$, and $f(5,7)$
-rest on computer searches, and $f(5,m)=m+6$ rests on a finite check that is
-also verified in Lean. We do not need (c) for $2$ and $3$ rows, since
-Theorem~\ref{thm:strip} and Corollary~\ref{cor:threevalue} prove these cases
-again. Table~\ref{tab:values} lists $f(h,m)$ and $a_h(m)$ for $h\le5$.
-
-\begin{table}[!htb]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}r|rrrr@{}}
-\multicolumn{5}{c}{$f(h,m)$}\\
-\toprule
-$m\backslash h$ & $2$ & $3$ & $4$ & $5$\\
-\midrule
-$2$ & $4$ & $4$ & $5$ & $6$\\
-$3$ & $4$ & $5$ & $6$ & $7$\\
-$4$ & $5$ & $6$ & $7$ & $8$\\
-$5$ & $6$ & $7$ & $8$ & $10$\\
-$6$ & $7$ & $8$ & $10$ & $11$\\
-$7$ & $8$ & $9$ & $11$ & $12$\\
-$8$ & $9$ & $10$ & $12$ & $14$\\
-$9$ & $10$ & $11$ & $13$ & $15$\\
-$10$ & $11$ & $12$ & $14$ & $16$\\
-$11$ & $12$ & $13$ & $15$ & $17$\\
-$12$ & $13$ & $14$ & $16$ & $18$\\
-$13$ & $14$ & $15$ & $17$ & $19$\\
-\bottomrule
-\end{tabular}\hspace{1.2em}
-\begin{tabular}{@{}r|rrrr@{}}
-\multicolumn{5}{c}{$a_h(m)$}\\
-\toprule
-$m\backslash h$ & $2$ & $3$ & $4$ & $5$\\
-\midrule
-$2$ & $1$ & $12$ & $32$ & $80$\\
-$3$ & $12$ & $53$ & $224$ & $892$\\
-$4$ & $32$ & $224$ & $316$ & $1810$\\
-$5$ & $80$ & $892$ & $1810$ & $8$\\
-$6$ & $192$ & $3420$ & $26$ & $76$\\
-$7$ & $448$ & $12704$ & $292$ & $1184$\\
-$8$ & $1024$ & $45864$ & $2118$ & $4$\\
-$9$ & $2304$ & $161992$ & $13332$ & $44$\\
-$10$ & $5120$ & $562912$ & $75398$ & $350$\\
-$11$ & $11264$ & $1930312$ & $402656$ & $3004$\\
-$12$ & $24576$ & $6545496$ & $2037848$ & $24706$\\
-$13$ & $53248$ & $21988784$ & $9894016$ & $193406$\\
-\bottomrule
-\end{tabular}
-\caption{The values of $f(h,m)$ (\seqnum{A397315}) and $a_h(m)$
-(\seqnum{A399580}) for $h\le5$. The columns $h=2$, $3$, $4$ of the counts are
-\seqnum{A001787} from $m=3$, \seqnum{A401223}, and \seqnum{A401224}, and the
-column $h=5$ is \seqnum{A401225} from $m=8$. The counts $a_4(m)$ and $a_5(m)$ with
-$m\ge4$ are computer-assisted.}
-\label{tab:values}
-\end{table}
 \section{Two rows}\label{sec:strip}
 
-On $2$ rows every rectangle is axis-aligned, since a tilted rectangle meets at
-least $3$ rows by Lemma~\ref{lem:leftmost}. A rectangle of the $2\times m$ grid
-is therefore given by its $2$ columns.
+Two rows are a warm-up for the main theorems. They show the shape of the
+answer, one special column among free singletons, in a case without tilted
+rectangles. Indeed a tilted rectangle meets at least $3$ rows by
+Lemma~\ref{lem:leftmost}, so on $2$ rows every rectangle is axis-aligned and
+is given by its $2$ columns.
 
-\begin{theorem}[Strip Theorem]\label{thm:strip}
+\begin{proposition}[$2$ rows]\label{thm:strip}
 Let $m\ge3$.
 \begin{enumerate}[(a)]
 \item A blackout of the $2\times m$ grid is valid if and only if at most $1$ of
 its columns is full.
-\item We have $f(2,m)=m+1$, and the optima are the blackouts with $1$ full column
+\item We have $f(2,m)=m+1$, and the maximum blackouts are the blackouts with $1$ full column
 and $1$ black point in every other column.
-\item We have $a_2(m)=m\,2^{m-1}$. So row $2$ of \seqnum{A399580} is
-\seqnum{A001787} from $m=3$ on.
+\item We have $a_2(m)=m\,2^{m-1}$.
 \end{enumerate}
-For $m=2$ there is $1$ rectangle, so $f(2,2)=4$ and $a_2(2)=1$.
-\end{theorem}
-
-\begin{proof}
-(a) Take two distinct rectangles, with column sets $\{p,q\}$ and $\{p',q'\}$.
-Their corner sets differ exactly in the points of the columns that belong to
-one of these sets and not to the other. There are $2$ or $4$ such columns.
-Conversely, for any two columns $p\ne q$ choose a third column $w$. Here we
-use $m\ge3$. The rectangles on $\{w,p\}$ and $\{w,q\}$ differ exactly in
-the points of columns $p$ and $q$. By Lemma~\ref{lem:diff}, a blackout is
-valid if and only if no $2$ columns are full.
-
-(b, c) A valid blackout keeps a white point in all but at most $1$ column, so
-$|S|\le2m-(m-1)=m+1$. Equality requires $1$ full column and exactly $1$ black
-point in each other column. There are $m$ choices for the full column and $2$
-choices in each of the other $m-1$ columns.
-\end{proof}
-
-The $2\times m$ grid has $4$ symmetries, generated by the row reflection and
-the column reversal. We count the optima up to these.
-
-\begin{proposition}[orbits and kings]\label{prop:kings}
-For $m\ge3$ the number of optima of the $2\times m$ grid up to symmetry is
-\[
-m\,2^{m-3}+[m\text{ odd}]\,2^{(m-3)/2}.
-\]
-It equals \seqnum{A322284}$(m-1)$, the number of ways to place $m-1$
-nonattacking kings on a $2\times(2m-2)$ board up to symmetry.
 \end{proposition}
 
 \begin{proof}
-We use Burnside's lemma. The identity fixes all $m2^{m-1}$ optima, and the row
-reflection fixes none, since it moves every singleton. The column reversal and
-the half turn can fix an optimum only when $m$ is odd and the full column is
-the middle one. Each of them then fixes $2^{(m-1)/2}$ optima, since the
-singleton columns come in mirror pairs and one column of each pair determines
-the other. Dividing the sum by $4$ gives the formula.
+(a) Take $2$ distinct rectangles, with column sets $\{x,y\}$ and $\{x',y'\}$.
+They differ in all points of the columns that belong to one of these sets and
+not to the other, and there are $2$ or $4$ such columns. So by
+Lemma~\ref{lem:diff} they can have the same presentation only if at least $2$
+columns are full. Conversely, let the columns $x\ne y$ be full and take a third
+column $w$, which exists since $m\ge3$. The rectangles on $\{w,x\}$ and
+$\{w,y\}$ differ exactly in the points of the columns $x$ and $y$, so the
+blackout is not valid.
 
-For the kings, put $n=m-1$. Two kings on a board with $2$ rows attack each other
-exactly when their columns are equal or adjacent. So a placement of $n$
-nonattacking kings on the $2\times2n$ board consists of columns
-$c_1<\cdots<c_n$ with $c_{j+1}\ge c_j+2$, and a row $r_j$ for each king. The
-numbers $c_1-1$, $c_{j+1}-c_j-2$ for $1\le j<n$, and $2n-c_n$ are nonnegative and
-sum to $1$. Hence exactly one of these $n+1$ numbers is $1$. If it is the $e$th,
-then $c_j=2j-1+[j\ge e]$. Send this placement to the optimum with full column
-$e$ and singleton rows $r_1,\ldots,r_n$ from left to right. This is a bijection.
-It commutes with the row reflection. The column reversal of the board sends
-$c$ to $2n+1-c$ and reverses the order of the rows $r_j$. Since
-$2n+1-c_{n+1-j}=2j-1+[j\ge n+2-e]$, it sends $e$ to $n+2-e=m+1-e$, as the column
-reversal of the grid does. Hence the orbits correspond.
+(b, c) A valid blackout keeps a white point in all but at most $1$ column, so
+$|S|\le2m-(m-1)=m+1$, with equality when $1$ column is full and every other
+column has $1$ black point. There are $m$ choices for the full column and $2$
+choices in each of the other $m-1$ columns.
 \end{proof}
+
+So $a_2(m)$ is \seqnum{A001787} from $m=3$ on, and it has the
+form~\eqref{eq:theme} with $q_2=1$, $\rho_2=2$, and $\gamma_2=\frac12$. For $m=2$
+the grid has $1$ rectangle, so $f(2,2)=4$ and $a_2(2)=1$.
 \section{Three rows}\label{sec:three}
 
-Take $m\ge3$ and number the rows $1,2,3$ downward. We write a column as a
-letter. The singletons are $a=\{1\}$, $b=\{2\}$, and $c=\{3\}$, the doubles are
-$A=\{1,2\}$, $B=\{1,3\}$, and $C=\{2,3\}$, and the triple is $X=\{1,2,3\}$. We
-call $a$ and $c$ the \emph{outer} letters. A blackout without empty columns is
-then a word in these $7$ letters. We also write $A$, $B$, $C$ for the
-corresponding pairs of rows, so that the pair set $F$ is a set of letters.
+In this section we prove the first main result, Theorem~\ref{thm:threecount}.
+We find the form of a maximum blackout, reduce validity to a test on $3$
+consecutive letters, and then count words, with the generating functions
+computed in Appendix~\ref{app:classes}.
+
+Take $m\ge3$ and number the rows $1,2,3$ downward. The singleton letters are
+$a=\{1\}$, $b=\{2\}$, and $c=\{3\}$, the doubles are $A=\{1,2\}$, $B=\{1,3\}$,
+and $C=\{2,3\}$, and the triple is $X=\{1,2,3\}$. We call $a$ and $c$ the
+\emph{outer} letters. A blackout without empty columns is then a word in these
+$7$ letters. A double is also a pair of rows, so we write $B\in F$ when the rows
+$1$ and $3$ are both black in some column, and likewise for $A$ and $C$.
 
 \subsection{The candidates and the window rules}
 
-\begin{proposition}[the two types]\label{prop:threeclass}
+\begin{proposition}[the $2$ types]\label{prop:threeclass}
 Let $m\ge3$.
 \begin{enumerate}[(a)]
 \item A valid blackout of the $3\times m$ grid has at most $m+2$ points. If it has
 $m+2$ points, then its word consists of singletons and either one $X$
-\textup{(type~I)} or two different doubles \textup{(type~II)}.
+\textup{(type~I)} or $2$ different doubles \textup{(type~II)}.
 \item For every word of type~I or~II, the graph $G_S$ is a tree. Hence the
 blackout is axis-valid and hides no axis-aligned rectangle.
 \item There are $m3^{m-1}+\binom m2\cdot6\cdot3^{m-2}=m^23^{m-1}$ words of type~I
@@ -703,11 +714,11 @@ or~II.
 
 \begin{proof}
 (a) Let $S$ be valid. By Lemma~\ref{lem:girth}, $G_S$ has no $4$-cycle and no
-$6$-cycle. So no $2$ columns share $2$ black rows. Suppose first that some
+$6$-cycle, so no $2$ columns share $2$ black rows. Suppose first that some
 column is a triple. Then every other column has at most $1$ black point, and
 $|S|\le3+(m-1)$, with equality only for type~I. Suppose next that no column is a
-triple. The doubles have different row pairs. Three doubles would carry
-all $3$ pairs, and their columns would form a $6$-cycle with the $3$ rows. So
+triple. The doubles have different row pairs, and $3$ doubles would carry
+all $3$ pairs, so their columns would form a $6$-cycle with the $3$ rows. Hence
 there are at most $2$ doubles and $|S|\le4+(m-2)$, with equality only for
 type~II.
 
@@ -719,8 +730,9 @@ rectangle would be a $4$-cycle.
 columns, and choose each singleton freely.
 \end{proof}
 
-We call the words of type~I or~II \emph{candidates}. The only tilted
-rectangles are the diamonds $D(i,1)$ (Lemma~\ref{lem:tilted-narrow}). We say
+We call the words of type~I or~II \emph{candidates}. A candidate separates the
+axis-aligned rectangles, so only the tilted rectangles can make it fail, and
+these are the diamonds $D(i,1)$ (Lemma~\ref{lem:tilted-narrow}). We say
 that the diamond $D(i,1)$ \emph{fails} in a candidate if it shows $1$ or $2$
 corners and this presentation has a rival in the sense of
 Lemma~\ref{lem:rival}. Otherwise it \emph{passes}.
@@ -730,119 +742,30 @@ A candidate is valid if and only if every diamond $D(i,1)$ passes.
 \end{lemma}
 
 \begin{proof}
+We show that $2$ diamonds never have the same presentation, so a diamond can
+collide only with an axis-aligned rectangle. Two diamonds $D(i,1)$ and
+$D(i',1)$ with $i<i'$ share at most $1$ corner, which is a point of row $2$. If
+they had the same presentation, the points of rows $1$ and $3$ in the columns
+$i+1$ and $i'+1$ would be black by Lemma~\ref{lem:diff}. Then both columns
+would be $B$ or $X$, and a candidate has at most $1$ such column.
 Axis-aligned rectangles have distinct presentations by
-Proposition~\ref{prop:threeclass}(b). Two diamonds $D(i,1)$ and $D(i',1)$ with
-$i<i'$ share at most $1$ corner, which is a point of row $2$. If they had the
-same presentation, the points of rows $1$ and $3$ in the columns $i+1$ and
-$i'+1$ would be black by Lemma~\ref{lem:diff}. Then both columns would be $B$
-or $X$, and a candidate has at most $1$ such column. So the candidate is valid
-if and only if no diamond has the presentation of an axis-aligned rectangle.
-A diamond that shows at least $3$ corners is safe by
-Lemma~\ref{lem:threecorners}. A hidden diamond is safe because no axis-aligned
-rectangle is hidden. The remaining diamonds are the subject of
-Lemma~\ref{lem:rival}.
+Proposition~\ref{prop:threeclass}(b). So the candidate is valid if and only if
+no diamond has the presentation of an axis-aligned rectangle. A diamond that
+shows at least $3$ corners is safe by Lemma~\ref{lem:threecorners}, and a
+hidden diamond is safe since no axis-aligned rectangle is hidden. The
+remaining diamonds are the subject of Lemma~\ref{lem:rival}.
 \end{proof}
 
-A \emph{window} is a factor of $3$ consecutive letters $\ell\,t\,r$ of a
+A \emph{window} is a factor $t_1t_2t_3$ of $3$ consecutive letters of a
 candidate, in the columns $i$, $i+1$, and $i+2$. It \emph{passes} or
-\emph{fails} with $D(i,1)$. The corners of $D(i,1)$ are the \emph{tips} $(i,2)$
-and $(i+2,2)$ and the points $(i+1,1)$ and $(i+1,3)$ of the middle column. A
-tip is black exactly when its letter is $b$, $A$, $C$, or $X$.
-
-\begin{lemma}[window rules]\label{lem:windows}
-Let $\ell\,t\,r$ be a window of a candidate with pair set $F$.
-\begin{enumerate}[(a)]
-\item If $t$ is a singleton, the window fails if and only if both tips are black and
-$B\in F$.
-\item If $t=A$, the window fails if and only if both tips are black, or exactly $1$
-tip is black and the letter of the white tip is $c$ or $B$. If $t=C$, the same
-holds with $a$ in place of $c$.
-\item If $t$ is $B$ or $X$, the window fails if and only if both tips are white
-with the same letter, or exactly $1$ tip is black and the letter of the white tip
-is $a$ with $A\in F$ or $c$ with $C\in F$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) At most $1$ point of the middle column is black. If both tips are white, at
-least $3$ corners show. Suppose that exactly $1$ tip is black and the other tip
-$(x,2)$ is white. For $t=b$ again $3$ corners show. For $t=a$ the diamond shows
-the oblique pair $(x,2)$, $(i+1,3)$. A rival would need $(i+1,2)$ to be black
-(Lemma~\ref{lem:rival}(d)), and it is white. The case $t=c$ is the same.
-Suppose finally that both tips are black. For $t=b$ the diamond shows the
-vertical pair in rows $1$ and $3$, which has a rival if and only if $B\in F$
-(Lemma~\ref{lem:rival}(b)). For $t=a$ it shows only $(i+1,3)$, and
-$B_{i+1}=\{1\}$. By Lemma~\ref{lem:rival}(a) there is a rival if and only if
-$B\in F$. The case $t=c$ is the same.
-
-(b) Let $t=A$. Then $(i+1,1)$ and $(i+1,2)$ are black and $(i+1,3)$ is white. If
-both tips are white, $3$ corners show. If both are black, the diamond shows only
-$(i+1,3)$. The candidate has type~II, so $F$ contains a second pair, and this
-pair contains row $3$. Its other row is black in column $i+1$, so there is a
-rival by Lemma~\ref{lem:rival}(a). If exactly $1$ tip is black and $(x,2)$ is
-the white tip, the diamond shows the oblique pair $(x,2)$, $(i+1,3)$. Since
-$(i+1,2)$ is black, there is a rival if and only if $(x,3)$ is black, which
-means that the letter of column $x$ is $c$ or $B$. The case $t=C$ follows by
-reflecting the rows.
-
-(c) Now both points of the middle column are black. If both tips are black, the
-diamond is hidden and passes. A white tip has the letter $a$ or $c$, because the
-letters $A$, $C$ have black tips and the word has only one letter $B$ or $X$.
-If both tips are white, the diamond shows a horizontal pair, and by
-Lemma~\ref{lem:rival}(c) there is a rival if and only if the $2$ letters are
-equal. If exactly $1$ tip is black, the diamond shows only the white tip
-$(x,2)$, and $B_x=\{s\}$ with $s=1$ or $s=3$. By Lemma~\ref{lem:rival}(a) there
-is a rival if and only if $\{2,s\}\in F$.
-\end{proof}
-
-\begin{corollary}\label{cor:threevalue}
-For $m\ge3$ the word $Xa^{m-1}$ is valid, so $f(3,m)=m+2$, and the optima of
-the $3\times m$ grid are the candidates in which every window passes.
-\end{corollary}
-
-\begin{proof}
-In $Xa^{m-1}$ every window has the middle letter $a$ and a white right tip.
-It passes by Lemma~\ref{lem:windows}(a). Now use
-Proposition~\ref{prop:threeclass}(a) and Lemma~\ref{lem:diamond}.
-\end{proof}
-
-We sort the candidates into $7$ \emph{classes} by their nonsingleton letters
-read from left to right, namely $X$, $AC$, $CA$, $AB$, $BA$, $BC$, and $CB$. We
-write $AC_m$ for the set of valid words of width $m$ in the class $AC$, and
-likewise for the other classes. The row reflection exchanges $a$ with $c$ and
-$A$ with $C$, and it fixes $b$, $B$, and $X$. The column reversal reverses the
-word. Both preserve validity. Hence
-\begin{equation}\label{eq:classsym}
-|AC_m|=|CA_m|\qquad\text{and}\qquad|AB_m|=|BA_m|=|CB_m|=|BC_m| .
-\end{equation}
-Table~\ref{tab:windows} lists the failing windows in the classes $AC$, $AB$, and
-$X$. It is read off from Lemma~\ref{lem:windows}.
+\emph{fails} when $D(i,1)$ does. The corners of $D(i,1)$ are the \emph{tips}
+$(i,2)$ and $(i+2,2)$ and the points $(i+1,1)$ and $(i+1,3)$ of the middle
+column. A tip is black exactly when its letter is $b$, $A$, $C$, or $X$.
+Figure~\ref{fig:diamond} shows a window that passes and one that fails.
 
 \begin{figure}[t]
-\begin{minipage}[b]{0.5\textwidth}
-\centering\footnotesize
-\begin{tabular}{@{}lll@{}}
-\toprule
-class & middle & failing windows \\
-\midrule
-$AC$ & $A$ & $bAb$, $bAc$, $cAb$, $bAC$, $cAC$ \\
- & $C$ & $bCb$, $bCa$, $aCb$, $ACb$, $ACa$ \\
-\midrule
-$AB$ & singleton $s$ & $bsb$, $bsA$, $Asb$ \\
- & $A$ & $bAb$, $bAc$, $cAb$, $bAB$ \\
- & $B$ & $aBa$, $cBc$, $aBb$, $bBa$, $ABa$ \\
-\midrule
-$X$ & singleton $s$ & $bsb$, $bsX$, $Xsb$ \\
- & $X$ & $aXa$, $cXc$, $aXb$, $bXa$, $bXc$, $cXb$ \\
-\bottomrule
-\end{tabular}
-\captionof{table}{The failing windows, by class and middle letter. Here $s$ is any
-singleton. In the class $AC$ every window with a singleton in the middle passes.}
-\label{tab:windows}
-\end{minipage}\hfill
-\begin{minipage}[b]{0.46\textwidth}
 \centering
-\resizebox{\textwidth}{!}{\begin{tikzpicture}[x=0.62cm,y=0.62cm,baseline=(current bounding box.north)]
+\resizebox{0.4\textwidth}{!}{\begin{tikzpicture}[x=0.62cm,y=0.62cm,baseline=(current bounding box.north)]
   \begin{scope}[xshift=0.000cm]
     \draw[black,line width=0.25pt,dash pattern=on 0.93pt off 0.93pt] (1,-1) -- (5,-1) (1,-2) -- (5,-2) (1,-3) -- (5,-3) (1,-1) -- (1,-3) (2,-1) -- (2,-3) (3,-1) -- (3,-3) (4,-1) -- (4,-3) (5,-1) -- (5,-3);
     \draw[kred,line width=1.76pt,line join=round] (1,-2) -- (2,-1) -- (3,-2) -- (2,-3) -- cycle;
@@ -919,389 +842,334 @@ singleton. In the class $AC$ every window with a singleton in the middle passes.
 and $(2,3)$. This pair has no rival, since $(1,3)$ is white. (b) In $bAbCc$ it
 shows only $(2,3)$, and so does the blue rectangle. The window $bAb$ fails.}
 \label{fig:diamond}
-\end{minipage}
 \end{figure}
 
-\subsection{\texorpdfstring{The class $AC$}{The class AC}}
+The middle letter $t_2$ decides how many corners of the diamond can show. If
+$t_2$ is a singleton, the middle column hides at most $1$ of its $2$ corners.
+If $t_2$ is $A$ or $C$ it hides $1$ of them, and if $t_2$ is $B$ or $X$ it
+hides both. In each case we apply Lemma~\ref{lem:rival} to the corners that
+still show, so the rules split by the middle letter.
 
-Set $G_{AC}(z)=\sum_{m\ge2}|AC_m|z^m$, and define $G_{AB}$ and $G_X$ in the same
-way, where the sum for $G_X$ starts at $m=1$. Write $\Phi=1-3z$. The nonempty
-singleton strings with a given first letter have the series $z/\Phi$, and so do
-those with a given last letter.
+\begin{lemma}[window rules]\label{lem:windows}
+Let $t_1t_2t_3$ be a window of a candidate with pair set $F$.
+\begin{enumerate}[(a)]
+\item If $t_2$ is a singleton, the window fails if and only if both tips are black and
+$B\in F$.
+\item If $t_2=A$, the window fails if and only if both tips are black, or exactly $1$
+tip is black and the letter of the white tip is $c$ or $B$. If $t_2=C$, the same
+holds with $a$ in place of $c$.
+\item If $t_2$ is $B$ or $X$, the window fails if and only if both tips are white
+with the same letter, or exactly $1$ tip is black and the letter of the white tip
+is $a$ with $A\in F$ or $c$ with $C\in F$.
+\end{enumerate}
+\end{lemma}
 
-\begin{proposition}[the class $AC$]\label{prop:threeGAC}
-We have
-\begin{equation}\label{eq:GAC}
-G_{AC}(z)=\frac{z^2-4z^3+10z^4-8z^5-3z^6}{(1-3z)^3},
+\begin{proof}
+(a) At most $1$ point of the middle column is black. If both tips are white, at
+least $3$ corners show. Suppose that exactly $1$ tip is black and the other tip
+$(x,2)$ is white. For $t_2=b$ again $3$ corners show. For $t_2=a$ the diamond
+shows the oblique pair $(x,2)$, $(i+1,3)$. A rival would need $(i+1,2)$ to be
+black (Lemma~\ref{lem:rival}(d)), and it is white. The case $t_2=c$ is the
+same. Suppose finally that both tips are black. For $t_2=b$ the diamond shows
+the vertical pair in rows $1$ and $3$, which has a rival if and only if
+$B\in F$ (Lemma~\ref{lem:rival}(b)). For $t_2=a$ it shows only $(i+1,3)$, and
+$S_{i+1}=\{1\}$, so by Lemma~\ref{lem:rival}(a) there is a rival if and only if
+$B\in F$. The case $t_2=c$ is the same.
+
+(b) Let $t_2=A$. Then $(i+1,1)$ and $(i+1,2)$ are black and $(i+1,3)$ is white. If
+both tips are white, $3$ corners show. If both are black, the diamond shows only
+$(i+1,3)$. The candidate has type~II, so $F$ contains a second pair, and this
+pair contains row $3$. Its other row is black in column $i+1$, so there is a
+rival by Lemma~\ref{lem:rival}(a). If exactly $1$ tip is black and $(x,2)$ is
+the white tip, the diamond shows the oblique pair $(x,2)$, $(i+1,3)$. Since
+$(i+1,2)$ is black, there is a rival if and only if $(x,3)$ is black, which
+means that the letter of column $x$ is $c$ or $B$. The case $t_2=C$ follows by
+reflecting the rows.
+
+(c) Now both points of the middle column are black. If both tips are black, the
+diamond is hidden and passes. A white tip has the letter $a$ or $c$, since the
+letters $A$ and $C$ have black tips and the word has only one letter $B$ or
+$X$. If both tips are white, the diamond shows a horizontal pair, and by
+Lemma~\ref{lem:rival}(c) there is a rival if and only if the $2$ letters are
+equal. If exactly $1$ tip is black, the diamond shows only the white tip
+$(x,2)$, and $S_x=\{s\}$ with $s=1$ or $s=3$. By Lemma~\ref{lem:rival}(a) there
+is a rival if and only if $\{2,s\}\in F$, which is $A\in F$ for the letter $a$
+and $C\in F$ for the letter $c$.
+\end{proof}
+
+\begin{corollary}\label{cor:threevalue}
+For $m\ge3$ the word $Xa^{m-1}$ is valid, so $f(3,m)=m+2$, and the maximum blackouts of
+the $3\times m$ grid are the candidates in which every window passes.
+\end{corollary}
+
+\begin{proof}
+In $Xa^{m-1}$ every window has the middle letter $a$ and a white right tip, so
+it passes by Lemma~\ref{lem:windows}(a). Now use
+Proposition~\ref{prop:threeclass}(a) and Lemma~\ref{lem:diamond}.
+\end{proof}
+
+\subsection{The classes}
+
+We sort the candidates into $7$ \emph{classes} by their nonsingleton letters
+read from left to right, namely $X$, $AC$, $CA$, $AB$, $BA$, $BC$, and $CB$. We
+write $AC_m$ for the set of valid words of length $m$ in the class $AC$, and
+likewise for the other classes. The row reflection exchanges $a$ with $c$ and
+$A$ with $C$, it fixes $b$, $B$, and $X$, and the column reversal reverses the
+word. Both preserve validity, so
+\begin{equation}\label{eq:classsym}
+|AC_m|=|CA_m|\qquad\text{and}\qquad|AB_m|=|BA_m|=|CB_m|=|BC_m| .
 \end{equation}
-and
+Table~\ref{tab:windows} lists the failing windows in the classes $AC$, $AB$, and
+$X$. It is read off from Lemma~\ref{lem:windows}.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+class & middle & failing windows \\
+\midrule
+$AC$ & $A$ & $bAb$, $bAc$, $cAb$, $bAC$, $cAC$ \\
+ & $C$ & $bCb$, $bCa$, $aCb$, $ACb$, $ACa$ \\
+\midrule
+$AB$ & singleton $s$ & $bsb$, $bsA$, $Asb$ \\
+ & $A$ & $bAb$, $bAc$, $cAb$, $bAB$ \\
+ & $B$ & $aBa$, $cBc$, $aBb$, $bBa$, $ABa$ \\
+\midrule
+$X$ & singleton $s$ & $bsb$, $bsX$, $Xsb$ \\
+ & $X$ & $aXa$, $cXc$, $aXb$, $bXa$, $bXc$, $cXb$ \\
+\bottomrule
+\end{tabular}
+\caption{The failing windows, by class and middle letter. Here $s$ is any
+singleton.}
+\label{tab:windows}
+\end{table}
+
+The classes differ in one way, and it decides the growth. A \emph{run} of a
+candidate is a maximal factor of singletons. In the classes $AC$ and $CA$ we
+have $B\notin F$, so every window with a singleton in the middle passes
+(Lemma~\ref{lem:windows}(a)). The runs are then free away from $A$ and $C$, and
+each free letter has $3$ choices. In the other $5$ classes $B\in F$, so every
+window $bsb$ with a singleton $s$ fails, and no run has $2$ letters $b$ at
+distance $2$. Such runs have a generating function with the denominator
+$(1-2z-2z^2)(1+2z^2)$, whose smallest root is $1/(1+\sqrt3)$.
+
+Let $E_m$ be the number of maximum blackouts of the $3\times m$ grid with a column that is
+black in rows $1$ and $3$ (\seqnum{A398448}). Such a column is $B$ or $X$, so
+$E_m$ counts the maximum blackouts in the $5$ classes other than $AC$ and $CA$, and
+by~\eqref{eq:classsym},
+\begin{equation}\label{eq:classsum}
+a_3(m)=2|AC_m|+4|AB_m|+|X_m|=2|AC_m|+E_m\qquad(m\ge3).
+\end{equation}
+For example the $3\times3$ grid has $|AC_3|=5$, $|AB_3|=7$, and $|X_3|=15$, so
+$a_3(3)=10+28+15=53$ and $E_3=43$.
+
+Write
+\[
+\Phi=1-3z,\qquad\Theta=1-2z-2z^2,\qquad N=1+2z^2,\qquad
+\Psi=\Theta N=1-2z-4z^3-4z^4,
+\]
+and set $G_{AC}(z)=\sum_{m\ge2}|AC_m|z^m$, $G_{AB}(z)=\sum_{m\ge2}|AB_m|z^m$, and
+$G_X(z)=\sum_{m\ge1}|X_m|z^m$.
+
+\begin{proposition}[the $3$ classes]\label{prop:classes}
+We have
+\begin{align}
+G_{AC}(z)&=\frac{z^2-4z^3+10z^4-8z^5-3z^6}{\Phi^3},\label{eq:GAC}\\
+G_X(z)&=\frac{z(1+2z-7z^2-4z^3-2z^4-8z^5-4z^6)}{\Theta^2N},\label{eq:GX}\\
+G_{AB}(z)&=\frac{P_B(z)}{\Psi^3},\qquad P_B(z)=z^2(1+z)(1+z^2-3z^3+4z^6+4z^7).\label{eq:PB}
+\end{align}
+Moreover
 \begin{equation}\label{eq:GACcoef}
 |AC_m|=2(m-1)(3m+2)\,3^{m-5}\qquad(m\ge4).
 \end{equation}
 \end{proposition}
 
-\begin{proof}
-Write a word of the class as $UAVCW$ with singleton strings $U$, $V$, and $W$.
-By Table~\ref{tab:windows} only the windows centered on $A$ and on $C$ matter.
-Read $C$ as $b$ when it is a tip, and likewise $A$. Then the window $sAt$ fails
-exactly for $st\in\{bb,bc,cb\}$, and $sCt$ fails exactly for
-$st\in\{bb,ba,ab\}$. We count by the length of $V$.
+The proof is in Appendix~\ref{app:classes}. In each class the nonsingleton
+letters cut the word into runs, and a run contributes a geometric series in
+$3z$ in the class $AC$ and the path generating function of a small automaton
+in the other classes.
 
-If $V$ is empty, a nonempty $U$ must end in $a$ and a nonempty $W$ must start
-with $c$. This case contributes $z^2(1+z/\Phi)^2$.
+\subsection{The closed form and the generating function}
 
-If $V$ is a single letter $t$, let $p_t$ be the number of letters allowed at the
-end of $U$ and $q_t$ the number allowed at the start of $W$. Then
-$(p_a,p_b,p_c)=(3,1,2)$ and $(q_a,q_b,q_c)=(2,1,3)$. The contribution is
-\[
-z^3\sum_t\Bigl(1+\frac{p_tz}{\Phi}\Bigr)\Bigl(1+\frac{q_tz}{\Phi}\Bigr)
-=z^3\Bigl(3+\frac{12z}{\Phi}+\frac{13z^2}{\Phi^2}\Bigr).
-\]
+Let $\theta=1+\sqrt3$ and $\tb=1-\sqrt3$, so that
+$\Theta=(1-\theta z)(1-\tb z)$.
 
-If $V$ has at least $2$ letters, its first letter and the last letter of $U$
-form one of $6$ allowed pairs, or $U$ is empty and the first letter of $V$ is
-free. This gives the factor $3+6z/\Phi$. The other end gives the same factor,
-and the letters of $V$ between its first and last are free. The contribution
-is $z^4(3+6z/\Phi)^2/\Phi=9z^4(1-z)^2/\Phi^3$.
-
-Adding the $3$ cases gives~\eqref{eq:GAC}. Since
-$[z^m]z^k\Phi^{-3}=\binom{m-k+2}23^{m-k}$, the coefficient of $z^m$ for $m\ge4$
-is~\eqref{eq:GACcoef}.
-\end{proof}
-
-Let $E_m$ be the number of optima of the $3\times m$ grid with a column that is
-black in rows $1$ and $3$ (\seqnum{A398448}). Such a column is $B$ or $X$. So
-$E_m$ counts the optima in the $5$ classes other than $AC$ and $CA$, and
-by~\eqref{eq:classsym},
-\begin{equation}\label{eq:classsum}
-a_3(m)=2|AC_m|+4|AB_m|+|X_m|=2|AC_m|+E_m\qquad(m\ge3).
-\end{equation}
-
-\subsection{\texorpdfstring{The classes $AB$ and $X$}{The classes AB and X}}\label{sec:threeruns}
-
-Put $L=1-2z-2z^2$, $N=1+2z^2$, and $\Psi=LN=1-2z-4z^3-4z^4$. Call a singleton
-string \emph{restricted} if it has no $2$ letters $b$ at distance $2$. In the
-classes $AB$ and $X$ the windows $bsb$ fail, so every run of singletons is
-restricted. Give the letter $b$ the type $1$ and the outer letters the type
-$0$. For types $i$ and $j$, let $h_{ij}(z)$ count by length the strings
-$y_1\cdots y_n$ with $n\ge0$ that can follow $2$ letters of types $i$ and $j$ in
-a restricted string. Write $h_{ij}=h_{ij}^0+h_{ij}^1$, where $h_{ij}^\beta$
-counts the strings whose last letter has type $\beta$, and the empty string is
-given the type $j$. The letter $y_1$ can be $a$ or $c$, and it can be $b$ when
-$i=0$. Hence, for $\beta\in\{0,1\}$,
-\[
-h_{ij}^\beta=[j=\beta]+2z\,h_{j0}^\beta+[i=0]\,z\,h_{j1}^\beta .
-\]
-Solving these $2$ linear systems gives
-\begin{equation}\label{eq:hsol}
-\begin{aligned}
-\Psi h_{00}^0&=1+2z^2+2z^3,&\Psi h_{00}^1&=z+z^2,&\Psi h_{10}^0&=1,&\Psi h_{10}^1&=2z^2+2z^3,\\
-\Psi h_{00}&=1+z+3z^2+2z^3,&\Psi h_{01}&=1+z,&\Psi h_{10}&=1+2z^2+2z^3,&\Psi h_{11}&=1.
-\end{aligned}
-\end{equation}
-
-We read a run of singletons away from the double or triple next to it, as
-$w_1w_2\cdots w_n$ with $n\ge1$. We need $4$ series for such runs. Let $g_0$
-count the restricted runs whose first letter is a given outer letter, and
-$g_1$ those with $w_1=b$. Let $u$ and $v$ count the same runs under the extra
-condition that $w_2$, if present, is outer. A missing letter before $w_1$ acts
-as a letter of type $0$, and the extra condition acts as a letter of type
-$1$. Hence
-\begin{equation}\label{eq:runs}
-g_0=zh_{00},\qquad g_1=zh_{01},\qquad u=zh_{10},\qquad v=zh_{11}.
-\end{equation}
-
-\begin{proposition}[the class $X$]\label{prop:GX}
-We have
-\[
-G_X(z)=z\bigl(1+4u+2v+2u^2+v^2\bigr)
-=\frac{z(1+2z-7z^2-4z^3-2z^4-8z^5-4z^6)}{L^2N}.
-\]
-\end{proposition}
-
-\begin{proof}
-Write the word as $UXW$. Both runs are restricted. The failing windows $bsX$
-and $Xsb$ of Table~\ref{tab:windows} say that the second letter from $X$ is
-outer. The window centered on $X$ allows the neighbor pairs $ac$, $ca$, and
-$bb$. So a run on one side only contributes $2u+v$, for either side, and
-runs on both sides contribute $2u^2+v^2$. The second form follows
-from~\eqref{eq:hsol} and~\eqref{eq:runs}.
-\end{proof}
-
-Now write a word of the class $AB$ as $UAVBW$. For a letter $t$ next to $A$ in
-$V$, let $\ell_t$ count the strings $U$ that are allowed, including the empty
-one. For a letter $t$ next to $B$ in $V$, let $r_t$ count the strings $W$ that
-are allowed. By Table~\ref{tab:windows}, the window $bsA$ makes the second
-letter of $U$ from $A$ outer, and nothing restricts the second letter of
-$W$. The windows centered on $A$ allow the letters $a,b,c$ before $At$ for
-$t=a$, only $a$ for $t=b$, and $a,c$ for $t=c$. The windows centered on $B$
-allow only $c$ after $tB$ for $t=a$, the letters $b,c$ for $t=b$, and $a,b$
-for $t=c$. Hence
-\begin{equation}\label{eq:lr}
-(\ell_a,\ell_b,\ell_c)=(1+2u+v,\ 1+u,\ 1+2u),\qquad
-(r_a,r_b,r_c)=(1+g_0,\ 1+g_0+g_1,\ 1+g_0+g_1).
-\end{equation}
-
-\begin{proposition}[the class $AB$, $P_B$ by computer algebra]\label{prop:GAB}
-With the series of~\eqref{eq:hsol} to~\eqref{eq:lr},
-\begin{equation}\label{eq:GAB}
-\begin{aligned}
-G_{AB}(z)={}&z^2(1+2u)(1+g_0+g_1)+z^3(\ell_ar_a+\ell_br_b+\ell_cr_c)\\
-&+z^4\sum_{\sigma\in\{0,1\}}\lambda_\sigma\bigl(h^0_{\sigma0}\,(r_a+r_c)+2h^1_{\sigma0}\,r_b\bigr),
-\end{aligned}
-\end{equation}
-where $\lambda_0=\ell_a+\ell_c$ and $\lambda_1=\ell_b$. Moreover $G_{AB}=P_B/\Psi^3$
-with
-\begin{equation}\label{eq:PB}
-P_B(z)=z^2(1+z)(1+z^2-3z^3+4z^6+4z^7).
-\end{equation}
-\end{proposition}
-
-\begin{proof}
-Let $k$ be the length of $V=v_1\cdots v_k$. For $k=0$ the windows $sAB$ and
-$ABt$ of Table~\ref{tab:windows} require $s\ne b$ and $t\ne a$, which gives the
-first term. For $k=1$ the window $Av_1B$ passes, and the windows centered on
-$A$ and $B$ give $\ell_tr_t$ for $v_1=t$.
-
-Let $k\ge2$. The window $Av_1v_2$ makes $v_2$ outer, and the window
-$v_{k-1}v_kB$ passes. So $V$ is a restricted string whose second letter is
-outer, and its weight is $\ell_{v_1}r_{v_k}$. Let $\sigma$ be the type of
-$v_1$. Summing $\ell_{v_1}$ over the letters $v_1$ of type $\sigma$ gives
-$\lambda_\sigma$. The string $v_3\cdots v_k$ follows $2$ letters of types
-$\sigma$ and $0$. If it is empty, then $v_k=v_2$ is outer and the $2$ choices
-give $r_a+r_c$. If it is not empty and $v_k$ is outer, there are $2$ choices
-for $v_2$, and $h^0_{\sigma0}$ counts each string $v_3\cdots v_{k-1}$ twice,
-once for each $v_k$. So the weight is again $h^0_{\sigma0}(r_a+r_c)$. If
-$v_k=b$, the $2$ choices for $v_2$ give $2h^1_{\sigma0}r_b$. This
-proves~\eqref{eq:GAB}. Substituting~\eqref{eq:hsol} and~\eqref{eq:runs} and
-expanding gives~\eqref{eq:PB}.
-\end{proof}
-
-\subsection{Generating function, closed form, and asymptotics}
-
-\begin{theorem}[three-row generating function, $P$ by computer algebra]\label{thm:threegf}
+\begin{theorem}[$3$ rows]\label{thm:threecount}
 \leavevmode
 \begin{enumerate}[(a)]
-\item We have
-\begin{equation}\label{eq:PQ}
-\sum_{m\ge1}a_3(m)z^m=2G_{AC}+4G_{AB}+G_X=\frac{P(z)}{Q(z)},
-\end{equation}
-where $Q=(1-3z)^3(1-2z-2z^2)^3(1+2z^2)^3$ and
-\begin{align*}
-P(z)={}&z-3z^2-34z^3+228z^4-641z^5+1307z^6-2186z^7\\
-&+2056z^8-236z^9-1060z^{10}+2584z^{11}-4264z^{12}\\
-&-1440z^{13}+704z^{14}-1024z^{15}+2080z^{16}+2176z^{17}+384z^{18}.
-\end{align*}
-\item The polynomials $P$ and $Q$ are coprime. So $Q$ is the reduced denominator,
-and $a_3(m)$ satisfies the linear recurrence of order $15$ with characteristic
-polynomial $x^{15}Q(1/x)$ for $m\ge19$ and no recurrence of smaller order.
-\item We have
-\[
-\sum_{m\ge3}E_mz^m=\frac{z^3\,P_E(z)}{(1-2z-2z^2)^3(1+2z^2)^3},
-\]
-where $P_E=43-90z+128z^2-344z^3+44z^4+80z^5+328z^6+1728z^7+1888z^8+2208z^9
-+2016z^{10}+640z^{11}$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(a) For $m\ge3$ the coefficient of $z^m$ in $2G_{AC}+4G_{AB}+G_X$ is $a_3(m)$
-by~\eqref{eq:classsum}. The coefficients of $z$ and $z^2$ are $1$ and $12$.
-These are $a_3(1)$ and $a_3(2)=a_2(3)$, by Section~\ref{sec:setup} and
-Theorem~\ref{thm:strip}. Bringing the $3$ series of
-Propositions~\ref{prop:threeGAC}, \ref{prop:GX}, and~\ref{prop:GAB} to the common
-denominator $Q$ gives $P$.
-
-(b) The factors $\Phi$, $L$, and $N$ of $Q$ are irreducible and distinct. At
-$z=\frac13$ only $G_{AC}$ has a pole, and the numerator of~\eqref{eq:GAC} takes
-the value $\frac4{81}$ there. So the pole at $\frac13$ has order $3$. The remainders of
-$P_B$ modulo $L$ and modulo $N$ are $\frac z2$ and $\frac14-\frac z2$. They are
-not zero, so $G_{AB}$ has poles of order $3$ at the roots of $L$ and of $N$.
-The series $G_X$ has poles of order at most $2$ there, and $G_{AC}$ has none.
-Hence the series~\eqref{eq:PQ} has a pole of order $3$ at every root of $Q$, and
-$P$ and $Q$ are coprime. The statement on recurrences follows, since
-$\deg P=18$.
-
-(c) By~\eqref{eq:classsum} the series is $4G_{AB}+G_X$ without its terms in
-$z$ and $z^2$, which are $z+10z^2$.
-\end{proof}
-
-The polynomials $P$, $P_B$, and $P_E$ were expanded in exact arithmetic with
-SymPy~\cite{sympy2017}.
-
-Let $\rho=1+\sqrt3$ and $\sigma=1-\sqrt3$, so that $L=(1-\rho z)(1-\sigma z)$.
-
-\begin{theorem}[the number of three-row optima, checked by computer algebra]\label{thm:threecount}
-For every $m\ge4$,
+\item For every $m\ge4$,
 \begin{equation}\label{eq:threecount}
-a_3(m)=4(m-1)(3m+2)\,3^{m-5}+p_+(m)\,\rho^m+p_-(m)\,\sigma^m+(-2)^{\lfloor m/2\rfloor}\kappa(m),
+a_3(m)=4(m-1)(3m+2)\,3^{m-5}+E_m,
+\end{equation}
+and for every $m\ge2$,
+\begin{equation}\label{eq:Eclosed}
+E_m=p_+(m)\,\theta^m+p_-(m)\,\tb^m+(-2)^{\lfloor m/2\rfloor}\kappa(m),
 \end{equation}
 where
 \[
 432\,p_\pm(m)=(19\pm11\sqrt3)m^2+(61\pm41\sqrt3)m+104\pm28\sqrt3,
 \]
 and $\kappa(m)=(2m^2+41m-104)/216$ for even $m$ and
-$\kappa(m)=(7m^2-32m-175)/432$ for odd $m$. The last $3$ terms are $E_m$, and
-\begin{equation}\label{eq:Eclosed}
-E_m=p_+(m)\,\rho^m+p_-(m)\,\sigma^m+(-2)^{\lfloor m/2\rfloor}\kappa(m)
+$\kappa(m)=(7m^2-32m-175)/432$ for odd $m$.
+\item We have
+\begin{equation}\label{eq:PQ}
+\sum_{m\ge1}a_3(m)z^m=2G_{AC}+4G_{AB}+G_X=\frac{P(z)}{Q(z)},
 \end{equation}
-holds for every $m\ge2$. Moreover $E_m>0$,
+where $Q=\Phi^3\Theta^3N^3=(1-3z)^3(1-2z-2z^2)^3(1+2z^2)^3$ and
+\begin{align*}
+P(z)={}&z-3z^2-34z^3+228z^4-641z^5+1307z^6-2186z^7\\
+&+2056z^8-236z^9-1060z^{10}+2584z^{11}-4264z^{12}\\
+&-1440z^{13}+704z^{14}-1024z^{15}+2080z^{16}+2176z^{17}+384z^{18}.
+\end{align*}
+The polynomials $P$ and $Q$ are coprime.
+\end{enumerate}
+\end{theorem}
+
+The proof is at the end of this section. The term with $3^m$ is $2|AC_m|$, the
+number of maximum blackouts with no column that is black in rows $1$ and $3$, and $E_m$
+counts the others. We do not find~\eqref{eq:Eclosed} by partial fractions. Since $E_m$ satisfies
+a linear recurrence of order $12$, a closed form of the right shape is proved
+once it is checked at $12$ consecutive values. This check and the expansion of
+$P$ and $P_B$ were done in exact arithmetic with SymPy~\cite{sympy2017}.
+
+The theorem has these consequences. Since $|\tb|<1$ and
+$|(-2)^{\lfloor m/2\rfloor}\kappa(m)|=O(m^22^{m/2})$ with $\sqrt2<\theta$, and
+since $4(m-1)(3m+2)3^{m-5}=\frac4{81}m^23^m-\frac4{243}(m+2)3^m$, we get
 \begin{equation}\label{eq:asymp1}
 E_m\sim\frac{19+11\sqrt3}{432}\,m^2(1+\sqrt3)^m,\qquad
-a_3(m)=\frac4{81}m^23^m-\frac4{243}(m+2)3^m+O\bigl(m^2(1+\sqrt3)^m\bigr),
+a_3(m)=\frac4{81}m^23^m-\frac4{243}(m+2)3^m+O\bigl(m^2(1+\sqrt3)^m\bigr).
 \end{equation}
-and the fraction of the $m^23^{m-1}$ candidates that are valid tends to
-$\frac4{27}$.
-\end{theorem}
+So $a_3(m)$ has the form~\eqref{eq:theme} with $q_3=2$, $\rho_3=3$, and
+$\gamma_3=\frac4{81}$, where $m^2$ comes from the positions of the $2$ doubles
+and $3$ is the number of singleton letters. The fraction of the $m^23^{m-1}$
+candidates that are valid tends to $\frac4{27}$. By~(b) and $\deg P=18$, the sequence
+$a_3(m)$ satisfies a linear recurrence of order $15$ for $m\ge19$ and none of
+smaller order.
 
-\begin{proof}
-By~\eqref{eq:classsum} and~\eqref{eq:GACcoef} we have
-$a_3(m)=4(m-1)(3m+2)3^{m-5}+E_m$ for $m\ge4$. So it is enough to
-prove~\eqref{eq:Eclosed}. By~\eqref{eq:classsum}, $E_m$ is the coefficient of
-$z^m$ in $4G_{AB}+G_X$ for $m\ge3$. This also holds for $m=2$. Indeed the optima
-of the $3\times2$ grid are the transposes of the optima of
-Theorem~\ref{thm:strip}. They are the $12$ words of type~I or~II, and $10$ of
-them contain $B$ or $X$. By Propositions~\ref{prop:GX} and~\ref{prop:GAB}, the
-series $4G_{AB}+G_X$ has the denominator $L^3N^3$ of degree $12$ and a numerator
-of degree $13$. So $E_m$ satisfies for $m\ge14$ the linear recurrence of order
-$12$ with characteristic polynomial $x^{12}L(1/x)^3N(1/x)^3$. Its roots are
-$\rho$, $\sigma$, and $\pm i\sqrt2$, each of multiplicity $3$. The right side
-of~\eqref{eq:Eclosed} is a combination of $m^j\rho^m$, $m^j\sigma^m$, and
+The closed form~\eqref{eq:threecount} fails for $m\le3$, where $a_3(m)$ is
+$1$, $12$, and $53$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:threecount}]
+(a) By~\eqref{eq:classsum} and~\eqref{eq:GACcoef} we have~\eqref{eq:threecount}
+for $m\ge4$, so it is enough to prove~\eqref{eq:Eclosed}.
+By~\eqref{eq:classsum}, $E_m$ is the coefficient of $z^m$ in $4G_{AB}+G_X$ for
+$m\ge3$. This also holds for $m=2$. Indeed the maximum blackouts of the $3\times2$ grid
+are the transposes of the maximum blackouts of Proposition~\ref{thm:strip}. They are the
+$12$ words of type~I or~II, and $10$ of them contain $B$ or $X$. By
+Proposition~\ref{prop:classes}, the generating function $4G_{AB}+G_X$ has the
+denominator $\Theta^3N^3$ of degree $12$ and a numerator of degree $13$. So
+$E_m$ satisfies for $m\ge14$ the linear recurrence of order $12$ with
+characteristic polynomial $x^{12}\Theta(1/x)^3N(1/x)^3$. Its roots are $\theta$,
+$\tb$, and $\pm i\sqrt2$, each of multiplicity $3$. The right side
+of~\eqref{eq:Eclosed} is a combination of $m^j\theta^m$, $m^j\tb^m$, and
 $m^j(\pm i\sqrt2)^m$ with $j\le2$, so it satisfies the same recurrence for all
-$m$. The two sides agree for $2\le m\le13$, which we checked in exact
+$m$. The $2$ sides agree for $2\le m\le13$, which we checked in exact
 arithmetic. Hence they agree for all $m\ge2$.
 
-We have $|\sigma|<1$ and $|(-2)^{\lfloor m/2\rfloor}\kappa(m)|=O(m^22^{m/2})$,
-and $\sqrt2<\rho$. This gives the asymptotic form of $E_m$. The expansion of
-$a_3(m)$ follows, since
-$4(m-1)(3m+2)3^{m-5}=\frac4{81}m^23^m-\frac4{243}(m+2)3^m$. Finally $E_m>0$
-because $Xa^{m-1}$ is an optimum by Corollary~\ref{cor:threevalue}, and
-$E_2=10$.
-\end{proof}
+(b) For $m\ge3$ the coefficient of $z^m$ in $2G_{AC}+4G_{AB}+G_X$ is $a_3(m)$
+by~\eqref{eq:classsum}. The coefficients of $z$ and $z^2$ are $1$ and $12$.
+These are $a_3(1)$ and $a_3(2)=a_2(3)$, by Section~\ref{sec:setup} and
+Proposition~\ref{thm:strip}. Bringing the $3$ generating functions of
+Proposition~\ref{prop:classes} to the common denominator $Q$ gives $P$.
 
-\subsection{Optima up to symmetry}
-
-Let $o_3(m)$ be the number of optima of the $3\times m$ grid up to the row
-reflection and the column reversal. Its first values for $m=3,\dots,8$ are
-$15$, $58$, $227$, $864$, $3190$, and $11502$ (\seqnum{A401226}).
-
-\begin{theorem}[three-row orbits]\label{thm:threeorbits}
-Let $M=1-2z^2-2z^4$. Then
-\begin{align*}
-4\sum_{m\ge3}o_3(m)z^m={}&\sum_{m\ge3}a_3(m)z^m+z^3+\frac{4z^3(1+z^4+z^6)}{M\,(1+2z^4)}\\
-&+\frac{2z^3(1-z)(1+5z+3z^2-3z^3)}{(1-3z^2)^2}.
-\end{align*}
-For even $m\ge4$ we have $o_3(m)=\frac14\bigl(a_3(m)+2m\,3^{m/2-2}\bigr)$.
-\end{theorem}
-
-\begin{proof}
-By Burnside's lemma, $4o_3(m)$ is $a_3(m)$ plus the numbers of optima fixed by
-the row reflection, the column reversal, and the half turn.
-
-\emph{Row reflection.} A fixed word uses only $b$, $B$, and $X$. A candidate of
-this kind is $b^iXb^j$. For $i\ge2$ the window $bbX$ fails, and for $j\ge2$ the
-window $Xbb$ fails (Table~\ref{tab:windows}). So the only fixed optimum is
-$bXb$, which gives the term $z^3$.
-
-\emph{Column reversal.} A fixed word is a palindrome. A candidate has
-different doubles, so a fixed candidate has the form $UXU^{\mathrm{rev}}$ and
-$m$ is odd. The window centered on $X$ requires the last letter of $U$ to be
-$b$. As in Proposition~\ref{prop:GX}, the allowed strings $U$ are counted by
-$v$. This gives $z\,v(z^2)$.
-
-\emph{Half turn.} It reverses the word and exchanges $a$ with $c$ and $A$ with
-$C$. A fixed word of type~I is $UXU'$, where $U'$ is the image of $U$. The
-neighbors of $X$ are then $ac$, $ca$, or $bb$, which are the allowed pairs. So
-these words give $z\,(2u+v)(z^2)$. A fixed word of type~II has $A$ and $C$ in
-mirror columns $j$ and $m+1-j$. Put $m=2k$ or $m=2k+1$, where in the second
-case the middle letter is $b$. Take the class $AC$, so $j\le k$. The first $k$
-letters determine the word. Only the windows centered on $A$ and $C$ can fail,
-and these $2$ windows are mirror images. If $j=1$, the window on $A$ does not
-exist or does not restrict the first $k$ letters, and there are $3^{k-1}$
-words. If $j=k\ge2$, the right neighbor of $A$ is $C$ or the middle $b$, so the
-left neighbor is $a$ and there are $3^{k-2}$ words. If $1<j<k$, there are
-$6$ allowed pairs of neighbors and $2\cdot3^{k-2}$ words. The sum over $j$ is
-$2k\,3^{k-2}$ for $k\ge2$. The class $CA$ has the same count. So type~II
-gives $2$ fixed optima for $m=3$ and $4k\,3^{k-2}$ for $m\ge4$, with series
-\[
-2z^3+\tfrac49(1+z)\Bigl(\frac{3z^2}{(1-3z^2)^2}-3z^2\Bigr)
-=\frac{2z^3(1-z)(1+5z+3z^2-3z^3)}{(1-3z^2)^2}.
-\]
-
-By~\eqref{eq:hsol} and~\eqref{eq:runs} the $2$ contributions of the words
-$UXU^{\mathrm{rev}}$ and $UXU'$ add up to
-$2z\,(u+v)(z^2)=4z^3(1+z^4+z^6)/\Psi(z^2)$, and $\Psi(z^2)=M(1+2z^4)$. For even
-$m\ge4$ only the type~II words are fixed, and $4k\,3^{k-2}=2m\,3^{m/2-2}$.
+The factors $\Phi$, $\Theta$, and $N$ of $Q$ are irreducible and distinct. At
+$z=\frac13$ only $G_{AC}$ has a pole, and the numerator of~\eqref{eq:GAC} takes
+the value $\frac4{81}$ there, so the pole at $\frac13$ has order $3$. The
+remainders of $P_B$ modulo $\Theta$ and modulo $N$ are $\frac z2$ and
+$\frac14-\frac z2$. They are not zero, so $G_{AB}$ has poles of order $3$ at
+the roots of $\Theta$ and of $N$. The generating function $G_X$ has poles of
+order at most $2$ there, and $G_{AC}$ has none. Hence~\eqref{eq:PQ} has a pole
+of order $3$ at every root of $Q$, and $P$ and $Q$ are coprime.
 \end{proof}
 \section{Four rows}\label{sec:four}
 
-Let $m\ge6$. Then $f(4,m)=m+4=m+q_4$ by Theorem~\ref{thm:imports}(c). So every
-optimum is an axis-valid blackout with $m+q_4$ points, and
-Theorem~\ref{thm:imports}(b) describes it. It has $4$ doubles and $m-4$
-singletons, and the row pairs of the doubles are the $4$ edges of a $4$-cycle
-on the rows. There are $3$ such cycles, one for each of the bipartitions
-$\{1,2\}\mid\{3,4\}$, $\{1,3\}\mid\{2,4\}$, and $\{1,4\}\mid\{2,3\}$. A
-\emph{candidate} is a word of singletons and doubles in which the doubles carry
-each edge of one of these cycles exactly once. Its pair set $F$ is the edge set
-of the cycle. There are $3\,(m)_4\,4^{m-4}$ candidates, where
-$(m)_4=m(m-1)(m-2)(m-3)$. Every candidate is axis-valid, and it hides no
-axis-aligned rectangle, since its doubles have different pairs. By
-Lemma~\ref{lem:tilted-narrow}, each tilted rectangle has span at most $3$.
+In this section we prove the second main result,
+Theorem~\ref{thm:fourgfexact}. We state what we use from the companion paper,
+show that validity is a test on $7$ consecutive columns, build the automata,
+and certify the generating function.
+
+\subsection{What we use from the companion paper}
+
+\begin{theorem}[{\cite{pemmasaniExtremal}}]\label{thm:imports}
+Let $m\ge3$.
+\begin{enumerate}[(a)]
+\item \textup{(Row bound.)} Every axis-valid blackout of the $h\times m$ grid has
+at most $m+q_h$ points. Hence $f(h,m)\le m+q_h$.
+\item \textup{(Equality.)} Let $h\ge4$. A blackout of the $h\times m$ grid with
+$m+q_h$ points is axis-valid if and only if every column is a singleton or a
+double, the $q_h$ doubles have distinct row pairs, and these pairs are the edges
+of a complete bipartite graph on the rows with parts of sizes $\lfloor h/2\rfloor$
+and $\lceil h/2\rceil$.
+\item \textup{(Values.)} We have $f(2,m)=m+1$ and $f(3,m)=m+2$. We have
+$f(4,4)=7$, $f(4,5)=8$, and $f(4,m)=m+4$ for $m\ge6$. We have $f(5,5)=10$,
+$f(5,6)=11$, $f(5,7)=12$, and $f(5,m)=m+6$ for $m\ge8$.
+\end{enumerate}
+\end{theorem}
+
+In the companion paper the values $f(4,4)$, $f(4,5)$, $f(5,6)$, and $f(5,7)$
+rest on computer searches, and $f(5,m)=m+6$ rests on a finite check that is
+also verified in Lean. Proposition~\ref{thm:strip} and
+Corollary~\ref{cor:threevalue} prove (c) again for $2$ and $3$ rows, so we use
+only (b) and the values of (c) for $4$ and $5$ rows.
+
+Let $m\ge6$. Then $f(4,m)=m+4=m+q_4$ by (c), so every maximum blackout is an axis-valid
+blackout with $m+q_4$ points, and (b) describes it. It has $4$ doubles and
+$m-4$ singletons, and the row pairs of the doubles are the $4$ edges of a
+$4$-cycle on the rows. There are $3$ such cycles, one for each of the
+bipartitions $\{1,2\}\mid\{3,4\}$, $\{1,3\}\mid\{2,4\}$, and
+$\{1,4\}\mid\{2,3\}$. A \emph{cycle word} is a word of singletons and doubles
+in which the doubles carry each edge of one of these cycles exactly once. Its
+pair set $F$ is the edge set of the cycle. There are $3\,(m)_4\,4^{m-4}$ cycle
+words, where $(m)_4=m(m-1)(m-2)(m-3)$. Every cycle word is axis-valid by (b),
+and it hides no axis-aligned rectangle, since its doubles have different
+pairs. So a maximum blackout is a cycle word in which no tilted rectangle collides
+with another rectangle, and by Lemma~\ref{lem:tilted-narrow} each tilted
+rectangle has span at most $3$.
 
 \subsection{Hidden rectangles}
 
-\begin{theorem}[no hidden rectangle]\label{thm:hidden}
+The empty presentation is the one case that Lemma~\ref{lem:rival} does not
+cover, and we remove it first.
+
+\begin{proposition}[no hidden rectangle]\label{thm:hidden}
 For $m\ge4$, no valid blackout of the $4\times m$ grid hides a rectangle.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
-Suppose that a rectangle $R$ is hidden. We find two other rectangles
-$R_1\ne R_2$ with $C(R)=C(R_1)\triangle C(R_2)$. By Lemma~\ref{lem:diff} they
+Suppose that a rectangle $R$ is hidden. We find $2$ other rectangles
+$R_1\ne R_2$ with $R=R_1\triangle R_2$. By Lemma~\ref{lem:diff} they
 have the same presentation, so the blackout is not valid. If $R$ is
 axis-aligned with columns $x,y$, take a third column $w$ and let $R_1$ and $R_2$
 have the rows of $R$ and the columns $\{x,w\}$ and $\{y,w\}$. For the tilted
-rectangles, let $1\le i\le m-3$ and let $\mathsf Q_i$ be the axis-aligned
-rectangle with corners $(i,2)$, $(i,3)$, $(i+3,2)$, and $(i+3,3)$. Writing a
-rectangle for its corner set, we have
+rectangles, let $1\le i\le m-3$ and let $\kM_i$ be the axis-aligned
+rectangle with corners $(i,2)$, $(i,3)$, $(i+3,2)$, and $(i+3,3)$. Then
 \begin{equation}\label{eq:fourxor}
 \begin{gathered}
-\kC_i=\kA_i\,\triangle\,\mathsf Q_i,\qquad \kE_i=\kB_i\,\triangle\,\mathsf Q_i,\\
+\kC_i=\kA_i\,\triangle\,\kM_i,\qquad \kE_i=\kB_i\,\triangle\,\kM_i,\\
 D(i+1,1)=D(i,2)\,\triangle\,\kA_i,\qquad D(i+1,2)=D(i,1)\,\triangle\,\kE_i .
 \end{gathered}
 \end{equation}
-Each of the $3$ sets in an identity is the symmetric difference of the other
-$2$. The first line handles $\kA_i$, $\kB_i$, $\kC_i$, and $\kE_i$. For a
-diamond $D(j,1)$ or $D(j,2)$, use the second line with $i=j-1$ if $j\ge2$, and
-with $i=j$ if $j=1$. In the second case we need the column $j+3=4$, and
-$m\ge4$.
+Each of the $3$ sets in an identity
+is the symmetric difference of the other $2$. The first line handles $\kA_i$,
+$\kB_i$, $\kC_i$, and $\kE_i$. For a diamond $D(j,1)$ or $D(j,2)$, use the
+second line with $i=j-1$ if $j\ge2$, and with $i=j$ if $j=1$. In the second
+case we need the column $j+3=4$, and $m\ge4$.
 \end{proof}
 
 The condition $m\ge4$ is needed. On the $4\times3$ grid the blackout
 $\{(1,2),(2,1),(3,2),(2,3)\}$ is valid and hides $D(1,1)$.
 
-\begin{remark}[forbidden-block bound]\label{thm:foursurvival}
-A count of excluded blocks also bounds $a_4(m)$. Let $m\ge6$, and call $4$
-consecutive singleton columns of an optimum a \emph{block}, written as the word of
-its black rows. For each pair set $F$ at least $44$ of the $256$ words cannot
-occur. They are the words $2413$, $3412$, $2143$, and $3142$ of the corner rows of
-$\kC_i$, $\kA_i$, $\kE_i$, and $\kB_i$, the $16$ other words obtained from these by
-exchanging $2$ letters, and at least $24$ words obtained from them by changing $1$
-letter $r$ to $s$ with $\{r,s\}\in F$. Since at least $\lfloor m/4\rfloor-4$ disjoint
-blocks exist, this gives
-\[
-a_4(m)\le3\,(m)_4\,4^{m-4}\Bigl(\frac{53}{64}\Bigr)^{k},\qquad
-k=\max\bigl(0,\lfloor m/4\rfloor-4\bigr),
-\]
-so $a_4(m)=O\bigl(m^4\,212^{m/4}\bigr)$ and $212^{1/4}<3.816$. We omit the proof,
-since Corollary~\ref{cor:fourgrowth} gives the exact rate. The script
-\nolinkurl{four_row_block_words.py} lists the excluded words and checks them on
-all optima with $m\le10$.
-\end{remark}
+\subsection{The automata}
 
-\subsection{The automaton}
+A reader who moves through a cycle word from left to right and remembers the
+last $6$ letters can test validity, for $2$ reasons. By Lemma~\ref{lem:rival},
+whether a tilted rectangle that shows $1$ or $2$ corners collides with an
+axis-aligned one depends only on $F$ and on the letters of the columns of these
+corners. And $2$ tilted rectangles with the same nonempty presentation share a
+white corner and have span at most $3$, so both lie in $7$ consecutive columns.
 
-\begin{lemma}[six columns of memory]\label{lem:fourmemory}
-Let $m\ge6$. A candidate of the $4\times m$ grid is an optimum if and only if
+\begin{lemma}[$6$ columns of memory]\label{lem:fourmemory}
+Let $m\ge6$. A cycle word of length $m$ is a maximum blackout if and only if
 \begin{enumerate}[(i)]
 \item no tilted rectangle is hidden,
 \item no tilted rectangle that shows $1$ or $2$ corners has a rival in the sense
@@ -1312,313 +1180,445 @@ the same presentation.
 \end{lemma}
 
 \begin{proof}
-An optimum is valid, so (ii) and (iii) hold, and (i) holds by
-Theorem~\ref{thm:hidden}. Conversely, let a candidate satisfy (i) to (iii), and
-suppose that $2$ distinct rectangles have the same presentation $P$. They are not
-both axis-aligned, since a candidate is axis-valid. If $P$ is empty, both
-are hidden. One of them is tilted, which contradicts (i). So $P$ is not empty,
-and $|P|\le2$ by Lemma~\ref{lem:threecorners}. If one rectangle is
-axis-aligned, it is a rival of $P$, which contradicts (ii). If both are tilted,
-choose a column $c$ that meets $P$. Both rectangles have a corner in column $c$
-and span at most $3$, so they lie in the columns $c-3$ to $c+3$. This
-contradicts (iii). Hence the candidate is valid. It has $m+4$ points, so it is
-an optimum.
+A maximum blackout is valid, so (ii) and (iii) hold, and (i) holds by
+Proposition~\ref{thm:hidden}. Conversely, let a cycle word satisfy (i)
+to (iii), and suppose that $2$ distinct rectangles have the same presentation
+$Z$. They are not both axis-aligned, since a cycle word is axis-valid. If $Z$
+is empty, both are hidden, and one of them is tilted, which contradicts (i).
+So $Z$ is not empty, and $|Z|\le2$ by Lemma~\ref{lem:threecorners}. If one
+rectangle is axis-aligned, it is a rival of $Z$, which contradicts (ii). If
+both are tilted, choose a column $x$ that meets $Z$. Both rectangles have a
+corner in column $x$ and span at most $3$, so they lie in the columns $x-3$ to
+$x+3$, which contradicts (iii). Hence the cycle word is valid. It has $m+4$
+points, so it is a maximum blackout.
 \end{proof}
-
-By Lemma~\ref{lem:rival}, whether a set $P$ of $1$ or $2$ white points has a
-rival depends only on $F$ and on the letters of the columns that meet $P$. So
-the $3$ conditions can be tested while the word is read from left to right.
 
 \begin{proposition}[the automaton]\label{prop:fourautomaton}
 Let $F$ be the edge set of a $4$-cycle on the rows. The automaton $\mathcal A_F$
-reads words in the $4$ singleton letters and the $4$ pairs of $F$. A state
-$(u,U)$ records the last $6$ letters $u$ (all letters, if fewer than $6$ have
-been read) and the set $U\subseteq F$ of pairs read so far. The start state is
-the empty word with $U=\emptyset$. On reading a letter $y$, the automaton
-rejects if $y\in U$, or if some tilted rectangle in the word $uy$ that has a
-corner in the new column
+reads words in the $4$ singleton letters and the $4$ doubles of $F$. A state
+$(v,F')$ records the word $v$ of the last $6$ letters (all letters, if fewer
+than $6$ have been read) and the set $F'\subseteq F$ of the doubles read so
+far. The start state is the empty word with $F'=\emptyset$. On reading a letter
+$t$, the automaton rejects if $t\in F'$, or if some tilted rectangle in the word
+$vt$ that has a corner in the new column
 \begin{enumerate}[(1)]
 \item is hidden, or
 \item shows $1$ or $2$ corners and has a rival, or
-\item has the same presentation as another tilted rectangle in $uy$.
+\item has the same presentation as another tilted rectangle in $vt$.
 \end{enumerate}
-Otherwise it moves to the state given by $uy$ and $U\cup(\{y\}\cap F)$. A word
+Otherwise it moves to the state given by $vt$ and $F'\cup(\{t\}\cap F)$. A word
 is accepted if it is read to the end without rejection and the final state has
-$U=F$. For each $m\ge6$, the accepted words of length $m$ are exactly the optima
+$F'=F$. For each $m\ge6$, the accepted words of length $m$ are exactly the maximum blackouts
 of the $4\times m$ grid with pair set $F$.
 \end{proposition}
 
 \begin{proof}
-An accepted word contains each pair of $F$ exactly once, so it is a candidate
-with pair set $F$. A tilted rectangle has span at most $3$. When its last
-column is read, it lies in the last $4$ letters of $uy$, and it is tested for
-(1) and (2). Two tilted rectangles in $7$ consecutive columns both lie in $uy$
+The set $F'$ makes an accepted word contain each double of $F$ exactly once,
+so it is a cycle word with pair set $F$. A tilted rectangle has span at most $3$. When its last
+column is read, it lies in the last $4$ letters of $vt$, and it is tested for
+(1) and (2). Two tilted rectangles in $7$ consecutive columns both lie in $vt$
 when the later of their last columns is read, and they are compared in (3). So
 an accepted word of length $m\ge6$ satisfies the conditions of
-Lemma~\ref{lem:fourmemory} and is an optimum. Conversely, an optimum with pair
-set $F$ is a candidate, so no pair is read twice and the final state has $U=F$.
-It satisfies the conditions of Lemma~\ref{lem:fourmemory}, so no step rejects.
+Lemma~\ref{lem:fourmemory} and is a maximum blackout. Conversely, a maximum blackout with pair
+set $F$ is a cycle word, so no double is read twice and the final state has
+$F'=F$. It satisfies the conditions of Lemma~\ref{lem:fourmemory}, so no step
+rejects.
 \end{proof}
 
 \subsection{The generating function and the growth rate}
 
 The statements of this subsection are computer-assisted. For the $3$ pair sets
 the script \nolinkurl{four_row_certificate.py} builds $\mathcal A_F$ from
-Proposition~\ref{prop:fourautomaton}. The automata have
+Proposition~\ref{prop:fourautomaton}, and the automata have
 $60975$, $138095$, and $55575$ states. Write $a_F(m)$ for the number of words of
 length $m$ that $\mathcal A_F$ accepts, so that $a_4(m)=\sum_Fa_F(m)$ for
-$m\ge6$. At $m=12$ the pair sets of $\{1,2\}\mid\{3,4\}$, $\{1,3\}\mid\{2,4\}$,
-and $\{1,4\}\mid\{2,3\}$ give $114424$, $1785768$, and $137656$ optima. For
-$m\le10$ the counts agree with a test of every candidate against the definition.
+$m\ge6$. For $m\le10$ the counts agree with a test of every cycle word against
+Definition~\ref{def:valid}.
 
-\begin{theorem}[four-row generating function, computer-assisted]\label{thm:fourgfexact}
-There are coprime integer polynomials $P_4=26z^6-826z^7+\cdots$ of degree $444$
-and $Q_4$ of degree $420$ with $Q_4(0)=1$ and
+\begin{theorem}[$4$ rows, computer-assisted]\label{thm:fourgfexact}
+Let $P_4=26z^6-826z^7+\cdots$ of degree $444$ and $Q_4$ of degree $420$ with
+$Q_4(0)=1$ be the integer polynomials whose coefficients are listed in the
+ancillary file \nolinkurl{four_row_gf.txt}. Then
 \[
-\sum_{m\ge6}a_4(m)z^m=\frac{P_4(z)}{Q_4(z)}.
+\sum_{m\ge6}a_4(m)z^m=\frac{P_4(z)}{Q_4(z)},
 \]
-Write $Q_4=\sum_jq_jz^j$. The recurrence $\sum_{j=0}^{420}q_j\,a_4(n-j)=0$ holds for
-every $n\ge445$ and fails at $n=444$. Over the integers,
+and $P_4$ and $Q_4$ are coprime. With $Q_4=\sum_jq_jz^j$, the recurrence
+$\sum_{j=0}^{420}q_j\,a_4(n-j)=0$ holds for every $n\ge445$ and fails at
+$n=444$. Over the integers,
 \[
 Q_4=(1-z)^2(1+z)^2\,g_5^3\,\tilde g_5^3\,g_6^3\,g_{11}^5\,g_{17}^3\,g_{19}^3\,g_{20}^5\,g_{21}^5,
 \]
 where $g_d$ and $\tilde g_d$ are irreducible of degree $d$ with constant term $1$.
-Here $g_5=1+3z^2-2z^3+2z^4-z^5$, $\tilde g_5=1+z^2-z^5$,
-$g_6=1-z^2-z^5-2z^6$, and
+\end{theorem}
+
+The factors of $Q_4$ are in the same file.
+The coefficients of $P_4$ and $Q_4$ are also attached to the OEIS entry \seqnum{A401224}. The recurrence
+fails at $444$ since the coefficient of $z^{444}$ in $P_4$ is not zero, and all
+its indices are at least $24$, where $a_4$ counts maximum blackouts. The theorem gives no closed form,
+and we do not know a combinatorial meaning for the factors of $Q_4$.
+
+\begin{proof}
+We found $P_4$ and $Q_4$ from the values $a_4(m)$ with $m\le1500$ by the
+Berlekamp--Massey algorithm~\cite{massey1969}. We prove the
+recurrence on the automata $\mathcal A_F$, where a check at one index covers
+all later indices. For a state $s$ of $\mathcal A_F$ let $\nu_F(n)_s$ be the
+number of words of length $n$ that lead from $s$ to acceptance. Then $a_F(n)$
+is the entry of $\nu_F(n)$ at the start state, and $\nu_F(n+1)=T_F\nu_F(n)$
+for the transition matrix $T_F$. The script checks that the vector
+$\delta_F=\sum_jq_j\,\nu_F(445-j)$ is zero for each $F$. Applying
+$T_F^{\,n-445}$ gives $\sum_jq_j\,\nu_F(n-j)=0$, and so
+$\sum_jq_j\,a_F(n-j)=0$, for all $n\ge445$. The number $a_F(n)$ counts maximum blackouts
+only for $n\ge6$, and this recurrence uses only the indices $n-j\ge25$, so
+summing over $F$ gives the recurrence for $a_4$. The script also checks that
+the product of $Q_4$ and $\sum_{m=6}^{444}a_4(m)z^m$ agrees with $P_4$ up to
+$z^{444}$, which with the recurrence gives the generating function.
+
+Both checks are done modulo each of the $48$ largest primes below $2^{31}$. An
+entry of $\nu_F(n)$ counts words of length $n$ in $8$ letters, so it is at
+most $8^n$, and $a_4(m)\le3\cdot8^m$. Hence an entry of $\delta_F$ has absolute
+value at most $8^{445}\sum_j|q_j|$, and a difference tested for the numerator
+is at most $3\cdot8^{444}\sum_j|q_j|$ plus the largest coefficient of $P_4$ in
+absolute value. Since $\sum_j|q_j|<2^{120}$ and the coefficients of $P_4$ are
+less than $2^{124}$ in absolute value, both bounds are less than $2^{1455}$,
+while each prime exceeds $2^{30.99}$ and their product exceeds $2^{1487}$. So
+an integer of this size that vanishes modulo every prime is zero. The factorization and the coprimality were computed with
+SymPy~\cite{sympy2017}.
+\end{proof}
+
+The $3$ generating functions $\sum_ma_F(m)z^m$ are rational, with reduced
+denominators of degrees $162$, $153$, and $107$, and the factor $g_{20}$
+occurs only for the pair set of $\{1,3\}\mid\{2,4\}$.
+
+The factor $g_{20}$ is
 \begin{align*}
 g_{20}={}&1-4z+2z^2+z^3-3z^4+5z^5+z^6-3z^7+7z^8+2z^9+30z^{10}-7z^{11}+10z^{12}\\
 &+12z^{13}+2z^{14}+17z^{15}+26z^{16}+19z^{17}-26z^{18}-4z^{19}+8z^{20}.
 \end{align*}
-\end{theorem}
-
-\begin{proof}
-The polynomials $P_4$ and $Q_4$ were first found from the values $a_4(m)$ with
-$m\le1500$ by the Berlekamp--Massey algorithm~\cite{massey1969}. This is only a
-guess, so we certify it on the automata $\mathcal A_F$. For a state $s$ of
-$\mathcal A_F$ let $u_F(n)_s$ be the number of words of length $n$ that lead
-from $s$ to acceptance. Then $a_F(n)$ is the entry of $u_F(n)$ at the start
-state, and $u_F(n+1)=T_Fu_F(n)$ for the transition matrix $T_F$. The script
-checks that the vector $R_F=\sum_jq_j\,u_F(445-j)$ is zero for each $F$. Applying
-$T_F^{\,n-445}$ gives $\sum_jq_j\,a_F(n-j)=0$ for all $n\ge445$, and we sum over
-$F$. The number $a_F(n)$ counts optima only for $n\ge6$, and this recurrence
-uses only the indices $n-j\ge25$. The check is exact for the following reason. The script works modulo each
-of $48$ primes below $2^{31}$. An entry of $u_F(n)$ is at most $8^n$, so an entry
-of $R_F$ has absolute value at most $8^{445}\sum_j|q_j|$. This is less than half
-the product of the primes. So $R_F$ vanishes because it vanishes modulo every
-prime. The script also checks, modulo the same primes, that the product of
-$Q_4$ and $\sum_{m=6}^{444}a_4(m)z^m$ agrees with $P_4$ up to $z^{444}$. Here
-$a_4(m)\le3\cdot8^m$, so a coefficient of the product differs from the
-coefficient of $P_4$ by at most $3\cdot8^{444}\sum_j|q_j|$ plus the largest
-coefficient of $P_4$ in absolute value. This is again less than half the
-product of the primes, so the agreement is exact. The coefficient of
-$z^{444}$ in $P_4$ is not zero, so the recurrence fails at $444$. The
-factorization and the coprimality were computed with SymPy~\cite{sympy2017}.
-\end{proof}
-
-All coefficients of $P_4$ and $Q_4$ and all factors of $Q_4$ are in the
-ancillary file \nolinkurl{four_row_gf.txt}, which is also attached to the OEIS
-entry \seqnum{A401224}. The $3$ series $\sum_ma_F(m)z^m$ are rational, with
-reduced denominators of degrees $162$, $153$, and $107$. The factor $g_{20}$
-occurs only for the pair set of $\{1,3\}\mid\{2,4\}$.
 
 \begin{corollary}[growth, computer-assisted]\label{cor:fourgrowth}
 Let $\rho_4=3.351996777310\ldots$ be the largest real root of
 $x^{20}g_{20}(1/x)$. There is a polynomial $\pi$ of degree $4$ with
 $a_4(m)=\rho_4^m\,\pi(m)+O\bigl((1000/341)^m\bigr)$. Hence
-$a_4(m)\sim c\,m^4\rho_4^m$ with $c=8.16109707\ldots\times10^{-5}$, and almost all
-optima have the pair set of $\{1,3\}\mid\{2,4\}$.
+$a_4(m)\sim\gamma_4\,m^4\rho_4^m$ with $\gamma_4=8.16109707\ldots\times10^{-5}$.
 \end{corollary}
+
+So $a_4(m)$ has the form~\eqref{eq:theme} with $q_4=4$, and the order $5$ of
+the pole matches the $5$ runs of singletons that the $4$ doubles separate. A
+singleton has $4$ choices and $\rho_4<4$, so the tilted rectangles lower the
+exponential rate, and the share of the $3\,(m)_4\,4^{m-4}$ cycle words that
+are maximum blackouts decays like $(\rho_4/4)^m=0.83799\ldots^m$. On $3$ rows
+the rate $3$ equals the number of singleton letters, the share of the
+candidates that are valid tends to $\frac4{27}$, and only the blackouts counted by $E_m$ have the lower
+rate $1+\sqrt3=2.73205\ldots$. Almost all maximum blackouts
+have the pair set of $\{1,3\}\mid\{2,4\}$, the only one whose denominator
+$g_{20}$ divides.
 
 \begin{proof}
 We isolate the complex roots of every factor of $Q_4$ with exact rational
-bounds. The only root of modulus at most $0.341$ is $r=1/\rho_4=0.29832\ldots$.
+bounds. The only root of modulus at most $0.341$ is $z_0=1/\rho_4=0.29832\ldots$.
 It is a simple root of $g_{20}$, so it is a pole of order $5$ of $P_4/Q_4$,
-because $P_4$ and $Q_4$ are coprime. Write
-$P_4/Q_4=\sum_{j=1}^{5}c_j(1-z/r)^{-j}+T(z)$ with $c_5\ne0$. The series $T$
-has no pole of modulus at most $0.341$, so its coefficients are
-$O((1000/341)^m)$. Since $[z^m](1-z/r)^{-j}=\rho_4^m\binom{m+j-1}{j-1}$, we get
-$\pi(m)=\sum_jc_j\binom{m+j-1}{j-1}$ and $c=c_5/24$. Interval arithmetic gives
-$8.1610970775\times10^{-5}<c<8.1610970776\times10^{-5}$. The last claim holds
-because $g_{20}$ does not divide the denominators of the other $2$ pair sets.
-The order $5$ of the pole matches the $5$ runs of singletons that the $4$
-doubles separate.
+since $P_4$ and $Q_4$ are coprime. Hence there are constants $d_1,\dots,d_5$
+with $d_5\ne0$ such that
+$P_4/Q_4-\sum_{j=1}^{5}d_j(1-z/z_0)^{-j}$ has no pole of modulus at most
+$0.341$, and the coefficients of this difference are $O((1000/341)^m)$. Since
+$[z^m](1-z/z_0)^{-j}=\rho_4^m\binom{m+j-1}{j-1}$, we get
+$\pi(m)=\sum_jd_j\binom{m+j-1}{j-1}$ and $\gamma_4=d_5/24$. Interval arithmetic
+gives $8.1610970775\times10^{-5}<\gamma_4<8.1610970776\times10^{-5}$.
 \end{proof}
-\section{Five rows}\label{sec:five}
 
-Let $m\ge8$. By Theorem~\ref{thm:imports}, $f(5,m)=m+6$, and an optimum has $6$
+\begin{remark}[$5$ rows]\label{rem:five}
+Let $m\ge8$. By Theorem~\ref{thm:imports}, $f(5,m)=m+6$, and a maximum blackout has $6$
 doubles, whose row pairs are the edges of a complete bipartite graph with parts
-of sizes $2$ and $3$, and $m-6$ singletons. Table~\ref{tab:fivevalues} lists the
-number of optima for $8\le m\le23$ (\seqnum{A401225}). These values are
-computer-assisted. Two separately written transfer counters over the columns
-agree for $13\le m\le23$, and for $8\le m\le12$ the values agree with complete
-enumerations (Section~\ref{sec:verify}).
-
-\begin{table}[!htb]
-\centering\footnotesize\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}rr@{\hspace{2.5em}}rr@{\hspace{2.5em}}rr@{\hspace{2.5em}}rr@{}}
-\toprule
-$m$ & $a_5(m)$ & $m$ & $a_5(m)$ & $m$ & $a_5(m)$ & $m$ & $a_5(m)$\\
-\midrule
-$8$ & $4$ & $12$ & $24706$ & $16$ & $52128242$ & $20$ & $45743165894$\\
-$9$ & $44$ & $13$ & $193406$ & $17$ & $299349210$ & $21$ & $230934909328$\\
-$10$ & $350$ & $14$ & $1346758$ & $18$ & $1653637492$ & $22$ & $1139486126866$\\
-$11$ & $3004$ & $15$ & $8650416$ & $19$ & $8828301226$ & $23$ & $5510071794736$\\
-\bottomrule
-\end{tabular}
-\caption{The number of optima of the $5\times m$ grid (computer-assisted).}
-\label{tab:fivevalues}
-\end{table}
+of sizes $2$ and $3$, and $m-6$ singletons. The generating function of
+$a_5(m)$ is rational by Proposition~\ref{thm:rational}, and we do not know it.
+Two separately written transfer counters over the columns give $a_5(m)$ for
+$8\le m\le23$ (computer-assisted). These values are in \seqnum{A401225}, and
+Table~\ref{tab:values} shows them for $m\le10$.
+\end{remark}
 \section{Every fixed height}\label{sec:height}
 
-Fix the height $h$. The letters are now all subsets of $\{1,\dots,h\}$, and a
-blackout of the $h\times m$ grid is the column word $w=B_1\cdots B_m$. Write
-$|w|=m$ for its length and $S(w)$ for the blackout. Let $\mathcal L_h$ be the
-set of words of valid blackouts, of all lengths. This section does not use the
-companion paper.
+The generating functions of Theorems~\ref{thm:threecount}
+and~\ref{thm:fourgfexact} are rational. The same holds for every fixed height,
+by the standard method for words on a strip~\cite[Section~4.7]{stanley2012}
+and without the companion paper, and we give only the steps that are specific
+to blackouts. For the largest excess that occurs, part (b) below also
+follows from a result of Guilhot, Little, and
+Parkinson~\cite[Theorem~1(3)]{glp2025} on additive weights that are bounded
+above on a regular language.
 
-\begin{theorem}[regularity]\label{thm:regular}
-For every $h\ge1$ the language $\mathcal L_h$ is regular. Hence the series
-$\sum_{w\in\mathcal L_h}z^{|w|}u^{|S(w)|}$ is a rational function of $z$ and $u$.
-\end{theorem}
+Fix the height $h$. As letters we now take all subsets of $\{1,\dots,h\}$, a
+blackout of the $h\times m$ grid is its column word $w=S_1\cdots S_m$ of length
+$|w|=m$, and $\mathcal L_h$ is the set of the words of valid blackouts, of all
+lengths. A finite automaton cannot compare the sizes of all words of one
+length, so we follow the \emph{excess} $e(w)=|S_1|+\cdots+|S_m|-m$. It is
+additive, $e(w'w'')=e(w')+e(w'')$, and $f(h,m)-m$ is the largest excess of a
+word of length $m$ in $\mathcal L_h$.
 
-\begin{proof}
-The \emph{trace} of a rectangle of the $h\times m$ grid is the word
-$Y_1\cdots Y_m$, where $Y_i$ is the set of rows of its corners in column $i$.
-Different rectangles have different traces. By Lemma~\ref{lem:diff}, the word
-$w$ is not valid if and only if there are $2$ different traces $Y$ and $Y'$ of
-length $m$ with $Y_i\triangle Y'_i\subseteq B_i$ for every $i$.
-
-The traces of all lengths form a regular language. The trace of an axis-aligned
-rectangle is a letter $\{r,s\}$ with $r\ne s$, then some empty letters, then the
-same letter again, with any number of empty letters before and after. By
-Lemmas~\ref{lem:leftmost} and~\ref{lem:span}, the trace of a tilted rectangle is
-one of finitely many words of length at most $W_h+1$, again with empty letters
-before and after.
-
-Read a triple $(w,Y,Y')$ of words of the same length as one word whose letters
-are triples of sets. The triples in which $Y$ and $Y'$ are different traces and
-$Y_i\triangle Y'_i\subseteq B_i$ for every $i$ form a regular language.
-Forgetting $Y$ and $Y'$ keeps it regular. So the words that are not valid form
-a regular language, and $\mathcal L_h$ is its complement.
-
-Take a deterministic automaton for $\mathcal L_h$ and give the step that reads
-$B$ the weight $zu^{|B|}$. Let $T(z,u)$ be the matrix of these weights, $\alpha$
-the indicator row vector of the start state, and $\beta$ the indicator column
-vector of the accepting states. Each word of $\mathcal L_h$ has exactly $1$
-accepting path, so the series is $\alpha(I-T(z,u))^{-1}\beta$. This is rational
-by Cramer's rule~\cite[Proposition~V.6]{flajolet2009}.
-\end{proof}
-
-The \emph{excess} of a word is $e(w)=|S(w)|-|w|$, so that $e(uv)=e(u)+e(v)$ and
-$f(h,m)-m$ is the largest excess of a word of length $m$ in $\mathcal L_h$.
-
-\begin{theorem}[fixed height]\label{thm:rational}
+\begin{proposition}[fixed height]\label{thm:rational}
 Let $h\ge1$.
 \begin{enumerate}[(a)]
+\item The language $\mathcal L_h$ is regular.
 \item For every integer $k$ the words of $\mathcal L_h$ with excess $k$ form a
 regular language.
 \item The sequence $f(h,m)-m$ is ultimately periodic in $m$.
-\item The column words of the optima of the grids with $h$ rows form a regular
+\item The column words of the maximum blackouts of the grids with $h$ rows form a regular
 language, and $\sum_{m\ge1}a_h(m)z^m$ is a rational function.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
-(a) We first bound the excess of a valid word $v$. If $|v|\le2$, then
-$e(v)\le2h-2$. Let $|v|\ge3$. By Lemma~\ref{lem:girth} no $2$ columns share $2$
-black rows, so $\sum_i\binom{|B_i|}2\le\binom h2$. Since
-$|B_i|-1\le\binom{|B_i|}2$, we get $e(v)\le\binom h2$. Put
-$c_h=\max\bigl(\binom h2,2h-2\bigr)$. Every factor of a valid word is the word
-of a valid blackout of a smaller grid. Now let $w=uv$ be valid with $e(w)=k$.
-Then
+(a) Two rectangles have the same presentation when a condition holds in every
+column, so an automaton can read a word together with $2$ rectangles. The
+\emph{trace} of a rectangle of the $h\times m$ grid is the word
+$Y_1\cdots Y_m$, where $Y_i$ is the set of rows of its corners in column $i$.
+Different rectangles have different traces. By Lemma~\ref{lem:diff}, the word
+$w$ is not valid if and only if there are $2$ different traces $Y$ and $Y'$ of
+length $m$ with $Y_i\triangle Y'_i\subseteq S_i$ for every $i$. The traces of
+all lengths form a regular language. Indeed the trace of an axis-aligned
+rectangle is a letter $\{r,s\}$ with $r\ne s$, then some empty letters, then
+the same letter again, with any number of empty letters before and after, and
+by Lemmas~\ref{lem:leftmost} and~\ref{lem:span} the trace of a tilted
+rectangle is one of finitely many words of length at most $q_{h-1}+2$, again
+with empty letters before and after. Read a triple $(w,Y,Y')$ of words of the
+same length as one word whose letters are triples of sets. The triples in
+which $Y$ and $Y'$ are different traces and $Y_i\triangle Y'_i\subseteq S_i$
+for every $i$ form a regular language, and forgetting $Y$ and $Y'$ keeps it
+regular. So the words that are not valid form a regular language, and
+$\mathcal L_h$ is its complement.
+
+(b) We first bound the excess of a valid word $w''$. If $|w''|\le2$, then
+$e(w'')\le2h-2$. Let $|w''|\ge3$. By Lemma~\ref{lem:girth} no $2$ columns share
+$2$ black rows, so $\sum_i\binom{|S_i|}2\le\binom h2$. Since
+$|S_i|-1\le\binom{|S_i|}2$, we get $e(w'')\le\binom h2$. Put
+$\bar e_h=\max\bigl(\binom h2,2h-2\bigr)$. Every factor of a valid word is the
+word of a valid blackout of a smaller grid. Now let $w=w'w''$ be valid with
+$e(w)=k$. Then
 \[
-k-c_h\le e(u)=k-e(v)\le c_h .
+k-\bar e_h\le e(w')=k-e(w'')\le\bar e_h .
 \]
 So an automaton for $\mathcal L_h$ can also keep the excess of the prefix read
-so far. It rejects when this value leaves the interval $[k-c_h,c_h]$, and at
-the end it accepts when the value is $k$. This is a finite automaton for the
-words of $\mathcal L_h$ with excess $k$.
+so far. It rejects when this value leaves the interval $[k-\bar e_h,\bar e_h]$,
+and at the end it accepts when the value is $k$.
 
-(b) Let $\Lambda_k$ be the set of lengths of the words in (a). Replacing every
-letter by the same symbol turns a regular language into a regular language
-over $1$ letter, and a deterministic automaton over $1$ letter is a path that
-ends in a cycle. So each $\Lambda_k$ is ultimately periodic. The blackout that
-consists of row $1$ is valid. Indeed a tilted rectangle has only $1$ corner in
-its top row, as in Lemma~\ref{lem:leftmost}. So a rectangle with fewer than $3$
-white corners is axis-aligned with a side in row $1$, and its $2$ white corners
-determine it. Hence $f(h,m)-m$ is the largest $k$ with $0\le k\le c_h$ and
-$m\in\Lambda_k$. These are finitely many ultimately periodic sets, so
-$f(h,m)-m$ is ultimately periodic.
+(c) Let $\Lambda_k$ be the set of lengths of the words in (b). It is ultimately
+periodic, since the lengths of the words of a regular language are accepted
+by a deterministic automaton over $1$ letter, which is a path that ends in a
+cycle. Every length has a valid word of excess $0$, since the blackout that
+consists of row $1$ is valid. Indeed a tilted rectangle has only $1$
+corner in its top row, as in Lemma~\ref{lem:leftmost}, so a rectangle with
+fewer than $3$ white corners is axis-aligned with a side in row $1$, and its
+$2$ white corners determine it. Hence $f(h,m)-m$ is the largest $k$ with
+$0\le k\le\bar e_h$ and $m\in\Lambda_k$. These are finitely many ultimately
+periodic sets, so $f(h,m)-m$ is ultimately periodic.
 
-(c) For each $k$ let $D_k$ be the set of all $m\ge1$ with $f(h,m)-m=k$. It is
-ultimately periodic by (b), so the words with length in $D_k$ form a regular
-language. The words of the optima are the words of $\mathcal L_h$ with excess
-$k$ and length in $D_k$, for $0\le k\le c_h$. This is a finite union of regular
-languages. Its series is rational, as in the proof of
-Theorem~\ref{thm:regular}.
+(d) For each $k$ let $D_k$ be the set of all $m\ge1$ with $f(h,m)-m=k$. It is
+ultimately periodic by (c), so the words with length in $D_k$ form a regular
+language. The words of the maximum blackouts are the words of $\mathcal L_h$ with excess
+$k$ and length in $D_k$, for $0\le k\le\bar e_h$. This is a finite union of
+regular languages, and the generating function of a regular language by
+length is rational~\cite[Proposition~V.6]{flajolet2009}.
 \end{proof}
 
-By the companion paper~\cite{pemmasaniExtremal}, the sequence $f(h,m)-m$ is in
-fact eventually constant, equal to $q_h$ for $h\ge3$. For the largest excess
-that occurs, part (a) also follows from a result of Guilhot, Little, and
-Parkinson~\cite[Theorem~1(3)]{glp2025} on additive weights that are bounded
-above on a regular language.
-\section{Computations and verification}\label{sec:verify}
+By the companion
+paper~\cite{pemmasaniExtremal}, the sequence $f(h,m)-m$ is in fact eventually
+constant, equal to $q_h$ for $h\ge3$.
+\section{Computations}\label{sec:verify}
 
-The code and the stored results are in the repository~\cite{repo}. From its
-root, the scripts are in \nolinkurl{jis/scripts} and the evidence files in
-\nolinkurl{jis/data}, and \nolinkurl{jis/scripts/README.md} gives the commands.
-The ancillary files of this paper are in \nolinkurl{papers/enumeration/anc}.
-Every computed count has $2$ separately written checks.
+This section says what the computer-assisted statements rest on. The code and
+the stored results are in the repository~\cite{repo}, with the commands in
+\nolinkurl{jis/scripts/README.md} and the ancillary files of this paper in
+\nolinkurl{papers/enumeration/anc}.
 
-\paragraph{Three rows.} The proofs in Section~\ref{sec:three} are by hand up to
-the expansion of rational functions, which we did with SymPy~\cite{sympy2017}.
-One program finds all optima of the
-$3\times m$ grid from Definition~\ref{def:valid} for $m\le10$, and its counts
-agree with~\eqref{eq:PQ}. A transfer matrix built from Table~\ref{tab:windows}
-agrees with~\eqref{eq:PQ} and~\eqref{eq:Eclosed} for $m\le100$. For
-Theorem~\ref{thm:threeorbits}, the fixed words are listed for $m\le24$ and the
-orbits for $m\le10$. The files are \nolinkurl{three_row_*.json}.
+For $3$ rows the count of Section~\ref{sec:three} agrees with a search for all
+maximum blackouts from Definition~\ref{def:valid} for $m\le10$ and with a transfer matrix
+built from Table~\ref{tab:windows} for $m\le100$. For $4$ rows the
+ancillary script \nolinkurl{four_row_certificate.py} carries out the proof of
+Theorem~\ref{thm:fourgfexact} in about $5$ minutes, and it needs only the file
+\nolinkurl{four_row_gf.txt}. An earlier computation in the repository, with smaller
+machines that are checked to accept the same words as $\mathcal A_F$, gives
+the same counts for all $m\le1500$, the generating functions of the $3$ pair
+sets, and the isolation of the roots of $Q_4$. For $5$ rows the $2$ transfer
+counters of Remark~\ref{rem:five} agree for $13\le m\le23$, and for
+$8\le m\le12$ the values agree with complete enumerations.
 
-\paragraph{Four rows.} The ancillary script \nolinkurl{four_row_certificate.py}
-builds the automata of Proposition~\ref{prop:fourautomaton} and carries out the
-proof of Theorem~\ref{thm:fourgfexact} in about $5$ minutes. It needs only
-\nolinkurl{four_row_gf.txt}. The repository also holds an earlier computation
-that does not use this script (\nolinkurl{four_row_*.json}). It works with
-smaller deterministic machines found by a search, checks on the product
-automaton that they accept the same words as $\mathcal A_F$, and gives the
-same counts for all $m\le1500$ with $2$ transfer counters. It also provides the
-series of the $3$ pair sets and the isolation of the roots of $Q_4$.
-
-\paragraph{Five rows and small grids.} The files for Table~\ref{tab:fivevalues}
-are \nolinkurl{five_row_count_*.json} and \nolinkurl{five_row_optima_dp_w*.json}.
 The counts $a_4(4)$, $a_4(5)$, $a_5(5)$, $a_5(6)$, and $a_5(7)$ of
 Table~\ref{tab:values} come from complete enumerations, each done by $2$
-programs (\nolinkurl{verify_narrow.py} and \nolinkurl{table_counts}). The SAT
-enumerations use PySAT~\cite{pysat2018}. Each blackout found is tested again
-against Definition~\ref{def:valid}.
+programs. The SAT enumerations use PySAT~\cite{pysat2018}, and each blackout
+found is tested again against Definition~\ref{def:valid}. The folder
+\nolinkurl{lean} of the repository contains proofs in Lean of
+Lemmas~\ref{lem:diff}, \ref{lem:threecorners}, \ref{lem:span},
+and~\ref{lem:girth}, of Proposition~\ref{thm:strip}, and of the example after
+Proposition~\ref{thm:hidden}.
+\section{A remark on A338885 and open questions}\label{sec:open}
 
-\paragraph{Formal proofs.} The folder \nolinkurl{lean} of the repository
-contains proofs in Lean of Lemmas~\ref{lem:diff}, \ref{lem:threecorners},
-\ref{lem:span}, and~\ref{lem:girth}, of the Strip Theorem with its count, and of
-the example after Theorem~\ref{thm:hidden}.
-\section{Open questions}\label{sec:open}
+\begin{remark}[the largest entry in each row of \seqnum{A338885}]\label{cor:oeisconj}
+Row $n$ of Kagey's triangle \seqnum{A338885} lists all $k$ such that some tilted
+lattice rectangle touches all $4$ sides of an $n\times k$ rectangle. For every
+$n\ge2$ the largest such $k$ is \seqnum{A033638}$(n)=q_n+1$, as Kagey conjectured in the entry.
+In~\eqref{eq:tilt-param} the bounding box has height $\eta_1+\eta_2=n$ and
+width $k=\xi_1+\xi_2$, and as in Lemma~\ref{lem:span},
+$k\le\eta_1\eta_2+1\le\lfloor n^2/4\rfloor+1$. For equality take
+$\eta_1=\lfloor n/2\rfloor$, $\eta_2=\lceil n/2\rceil$, and the perpendicular
+sides $(1,-\eta_1)$ and $(\eta_1\eta_2,\eta_2)$.
+\end{remark}
+
+The counts of maximum blackouts of the $3\times m$ grid up to symmetry are
+\seqnum{A401226}. We end with $3$ questions.
 
 \begin{enumerate}[(1),leftmargin=*]
-\item What is the rational series $\sum_m a_5(m)z^m$, and what is the growth rate
-of $a_5(m)$?
-\item Is $a_h(m)\sim c_h\,m^{q_h}\rho_h^m$ for every $h$, as it is for $2\le h\le4$?
-\item Remark~\ref{cor:oeisconj} settles the largest entry in each row of
-\seqnum{A338885}. Is its smallest entry in row $n$ equal to
-\seqnum{A228286}$(n)$, as conjectured there?
+\item Is $a_h(m)\sim\gamma_h\,m^{q_h}\rho_h^m$ for every $h$, as it is for
+$2\le h\le4$?
+\item What is the rational generating function $\sum_m a_5(m)z^m$, and what is
+the growth rate of $a_5(m)$?
+\item Is the smallest entry in row $n$ of \seqnum{A338885} equal to
+\seqnum{A228286}$(n)$, as conjectured in that entry?
 \end{enumerate}
 
 \section{Acknowledgments}\label{sec:ack}
 
 I thank Peter Kagey for posing the problem, and for discussing its early stages
-with me, including the uniqueness of the $5\times5$ optimum and the first
+with me, including the uniqueness of the $5\times5$ maximum blackout and the first
 graph-theoretic approach to the narrow grids. The design of Figure~\ref{fig:game} follows the figure in his posting of
 Problem 001~\cite{kagey001}.
+
+\appendix
+\section{The class generating functions on three rows}\label{app:classes}
+
+Here we prove Proposition~\ref{prop:classes}, with the notation of
+Section~\ref{sec:three} and the failing windows of Table~\ref{tab:windows}. A
+\emph{singleton string} is a word in the letters $a$, $b$, and $c$, possibly
+empty. The nonempty singleton strings with a given first letter have the
+generating function $z/\Phi$, and so do those with a given last letter.
+
+\subsection{\texorpdfstring{The class $AC$}{The class AC}}
+
+Write a word of the class as $UAVCW$ with singleton strings $U$, $V$, and $W$.
+By Table~\ref{tab:windows} only the windows centered on $A$ and on $C$ matter. A
+double has a black tip, so as a tip it behaves like $b$. Then the window $sAt$
+fails exactly for $st\in\{bb,bc,cb\}$, and $sCt$ fails exactly for
+$st\in\{bb,ba,ab\}$. The $2$ windows overlap when $V$ has at most $1$ letter and
+are independent otherwise, so we count by the length of $V$.
+
+If $V$ is empty, a nonempty $U$ must end in $a$ and a nonempty $W$ must start
+with $c$. This case contributes $z^2(1+z/\Phi)^2$.
+
+If $V$ is a single letter $t$, let $n_t$ be the number of letters allowed at the
+end of $U$ and $n'_t$ the number allowed at the start of $W$. Then
+$(n_a,n_b,n_c)=(3,1,2)$ and $(n'_a,n'_b,n'_c)=(2,1,3)$. The contribution is
+\[
+z^3\sum_t\Bigl(1+\frac{n_tz}{\Phi}\Bigr)\Bigl(1+\frac{n'_tz}{\Phi}\Bigr)
+=z^3\Bigl(3+\frac{12z}{\Phi}+\frac{13z^2}{\Phi^2}\Bigr).
+\]
+
+If $V$ has at least $2$ letters, its first letter and the last letter of $U$
+form one of $6$ allowed pairs, or $U$ is empty and the first letter of $V$ is
+free. This gives the factor $3+6z/\Phi=3(1-z)/\Phi$. The other end gives the
+same factor, and the letters of $V$ between its first and last are free. The
+contribution is $z^4(3+6z/\Phi)^2/\Phi=9z^4(1-z)^2/\Phi^3$.
+
+Adding the $3$ cases gives~\eqref{eq:GAC}. Since
+$[z^m]z^k\Phi^{-3}=\binom{m-k+2}23^{m-k}$, the coefficient of $z^m$ for $m\ge4$
+is~\eqref{eq:GACcoef}.
+
+\subsection{Restricted strings}\label{sec:threeruns}
+
+Call a singleton string \emph{restricted} if it has no $2$ letters $b$ at
+distance $2$. In the classes $AB$ and $X$ the windows $bsb$ fail, so every run
+is restricted. Whether a letter can be added at the end of a restricted string
+depends only on the letter $2$ places back. So the restricted strings are the
+paths of an automaton whose state is the pair of types of the last $2$
+letters, where $b$ has the type $1$ and the outer letters have the type $0$.
+
+For types $i$ and $j$, let $H_{ij}(z)$ be the generating function, by length,
+of the strings $y_1\cdots y_n$ with $n\ge0$ that can follow $2$ letters of
+types $i$ and $j$ in a restricted string. The letter after a run can restrict
+the last letter of the run, so we also record the type of the last letter.
+Write $H_{ij}=H_{ij}^0+H_{ij}^1$, where $H_{ij}^\beta$ counts the strings whose
+last letter has type $\beta$, and the empty string counts with the type $j$ of
+the letter before it. The first letter $y_1$ is outer, in $2$ ways, or it is
+$b$, which is allowed only if $i=0$. After $y_1$ the last $2$ types are $j,0$
+or $j,1$. Hence, for $\beta\in\{0,1\}$,
+\[
+H_{ij}^\beta=[j=\beta]+2z\,H_{j0}^\beta+[i=0]\,z\,H_{j1}^\beta .
+\]
+Solving these $2$ linear systems gives
+\begin{equation}\label{eq:hsol}
+\begin{aligned}
+\Psi H_{00}^0&=1+2z^2+2z^3,&\Psi H_{00}^1&=z+z^2,&\Psi H_{10}^0&=1,&\Psi H_{10}^1&=2z^2+2z^3,\\
+\Psi H_{00}&=1+z+3z^2+2z^3,&\Psi H_{01}&=1+z,&\Psi H_{10}&=1+2z^2+2z^3,&\Psi H_{11}&=1.
+\end{aligned}
+\end{equation}
+
+We read a run away from the double or triple next to it, as $w_1w_2\cdots w_n$
+with $n\ge1$. Put
+\begin{equation}\label{eq:runs}
+J_{ij}=zH_{ij}\qquad(i,j\in\{0,1\}).
+\end{equation}
+Then $J_{00}$ counts the restricted runs whose first letter $w_1$ is a given
+outer letter, and $J_{01}$ counts those with $w_1=b$, since a missing letter
+before $w_1$ restricts as little as a letter of type $0$. Likewise $J_{10}$ and
+$J_{11}$ count the same runs under the extra condition that $w_2$, if present,
+is outer, which is what a letter $b$ before $w_1$ would impose.
+
+\subsection{\texorpdfstring{The class $X$}{The class X}}
+
+We show that
+\begin{equation}\label{eq:GXruns}
+G_X(z)=z\bigl(1+4J_{10}+2J_{11}+2J_{10}^2+J_{11}^2\bigr),
+\end{equation}
+and~\eqref{eq:GX} follows from~\eqref{eq:hsol} and~\eqref{eq:runs}. Write the
+word as $UXW$. Both runs are restricted. The failing windows $bsX$ and $Xsb$ of
+Table~\ref{tab:windows} say that the second letter from $X$ is outer. The window
+centered on $X$ allows the neighbor pairs $ac$, $ca$, and $bb$, and there is no
+such window when $X$ is at an end of the word. So a run on one side only
+contributes $2J_{10}+J_{11}$, for either side, and runs on both sides
+contribute $2J_{10}^2+J_{11}^2$.
+
+\subsection{\texorpdfstring{The class $AB$}{The class AB}}
+
+Write a word of the class $AB$ as $UAVBW$. For a letter $t$ next to $A$ in
+$V$, let $\lambda_t$ count the strings $U$ that are allowed, including the
+empty one. For a letter $t$ next to $B$ in $V$, let $\mu_t$ count the strings
+$W$ that are allowed. By Table~\ref{tab:windows}, the window $bsA$ makes the
+second letter of $U$ from $A$ outer, and nothing restricts the second letter of
+$W$. The windows centered on $A$ allow the letters $a,b,c$ before $At$ for
+$t=a$, only $a$ for $t=b$, and $a,c$ for $t=c$. The windows centered on $B$
+allow only $c$ after $tB$ for $t=a$, the letters $b,c$ for $t=b$, and $a,b$
+for $t=c$. Hence
+\begin{equation}\label{eq:lr}
+\begin{aligned}
+(\lambda_a,\lambda_b,\lambda_c)&=(1+2J_{10}+J_{11},\ 1+J_{10},\ 1+2J_{10}),\\
+(\mu_a,\mu_b,\mu_c)&=(1+J_{00},\ 1+J_{00}+J_{01},\ 1+J_{00}+J_{01}).
+\end{aligned}
+\end{equation}
+We show that
+\begin{equation}\label{eq:GAB}
+\begin{aligned}
+G_{AB}(z)={}&z^2(1+2J_{10})(1+J_{00}+J_{01})+z^3(\lambda_a\mu_a+\lambda_b\mu_b+\lambda_c\mu_c)\\
+&+z^4\sum_{\sigma\in\{0,1\}}\bar\lambda_\sigma\bigl(H^0_{\sigma0}\,(\mu_a+\mu_c)+2H^1_{\sigma0}\,\mu_b\bigr),
+\end{aligned}
+\end{equation}
+where $\bar\lambda_0=\lambda_a+\lambda_c$ and $\bar\lambda_1=\lambda_b$.
+Substituting~\eqref{eq:hsol} and~\eqref{eq:runs} and expanding then
+gives~\eqref{eq:PB}.
+
+We sum over the first and the last letter of $V=v_1\cdots v_k$, and we split by
+the length $k$. For $k=0$ the windows $sAB$ and $ABt$ of
+Table~\ref{tab:windows} require $s\ne b$ and $t\ne a$, which gives the first
+term. For $k=1$ the window $Av_1B$ passes, and the windows centered on $A$ and
+$B$ give $\lambda_t\mu_t$ for $v_1=t$.
+
+Let $k\ge2$. The window $Av_1v_2$ makes $v_2$ outer, and the window
+$v_{k-1}v_kB$ passes. So $V$ is a restricted string whose second letter is
+outer, and its weight is $\lambda_{v_1}\mu_{v_k}$. Let $\sigma$ be the type of
+$v_1$. Summing $\lambda_{v_1}$ over the letters $v_1$ of type $\sigma$ gives
+$\bar\lambda_\sigma$. The string $v_3\cdots v_k$ follows $2$ letters of types
+$\sigma$ and $0$. If it is empty, then $v_k=v_2$ is outer and the $2$ choices
+give $\mu_a+\mu_c$. If it is not empty and $v_k$ is outer, there are $2$ choices
+for $v_2$, and $H^0_{\sigma0}$ counts each string $v_3\cdots v_{k-1}$ twice,
+once for each $v_k$. So the weight is again $H^0_{\sigma0}(\mu_a+\mu_c)$. If
+$v_k=b$, the $2$ choices for $v_2$ give $2H^1_{\sigma0}\mu_b$. This
+proves~\eqref{eq:GAB}.
 
 \begin{thebibliography}{10}
 
@@ -1657,6 +1657,9 @@ P.~Kagey, Open problem collection, {P}roblem 1, G4G14 gift exchange,
   \url{https://www.gathering4gardner.org/g4g14gift/G4G14-PeterKagey-OpenishProblems.pdf},
   2020.
 
+\bibitem{kauers2011}
+M.~Kauers and P.~Paule, {\em The Concrete Tetrahedron}, Springer, 2011.
+
 \bibitem{massey1969}
 J.~L. Massey, Shift-register synthesis and {BCH} decoding, {\em IEEE Trans.
   Inform. Theory} {\bf 15} (1969), 122--127.
@@ -1680,7 +1683,7 @@ S.~Neuwirth, The size of bipartite graphs with girth eight, preprint,
 
 \bibitem{pemmasaniExtremal}
 A.~Pemmasani, The maximum size of a blackout that keeps every lattice rectangle
-  identifiable, in preparation, 2026.
+  identifiable, preprint, arXiv:XXXX.XXXXX, 2026.
 
 \bibitem{repo}
 A.~Pemmasani, rectangle-blackouts repository,
@@ -1700,14 +1703,10 @@ R.~P. Stanley, {\em Enumerative Combinatorics, Vol. 1}, Cambridge University
   commit \texttt{ace272f},
   \url{https://github.com/the-omega-institute/trureturing/pull/8084}, 2026.
 
-\bibitem{wilf1995}
-H.~S. Wilf, The problem of the kings, {\em Electron. J. Combin.} {\bf 2}
-  (1995), Paper R3.
-
 \end{thebibliography}
 
 \noindent 2020 {\it Mathematics Subject Classification}: Primary 05A15; Secondary
-05A16, 05B40, 52C05, 68Q45, 68R15.
+05A16, 05B30, 05B40, 05C35, 52C05, 68Q45, 68R15.
 
 \noindent \emph{Keywords:} blackout, lattice rectangle, rational generating function,
 transfer matrix, finite automaton, regular language.
@@ -1717,7 +1716,6 @@ transfer matrix, finite automaton, regular language.
 \seqnum{A002620},
 \seqnum{A033638},
 \seqnum{A228286},
-\seqnum{A322284},
 \seqnum{A338885},
 \seqnum{A397315},
 \seqnum{A398448},

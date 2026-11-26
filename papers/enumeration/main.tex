@@ -35,11 +35,12 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\seqnum}[1]{\href{https://oeis.org/#1}{\rm \underline{#1}}}
-\newcommand{\pres}{P_S}
-\newcommand{\kA}{\mathsf{A}}
-\newcommand{\kB}{\mathsf{B}}
-\newcommand{\kC}{\mathsf{C}}
-\newcommand{\kE}{\mathsf{E}}
+\newcommand{\kA}{\mathsf{K}^{1}}
+\newcommand{\kB}{\mathsf{K}^{2}}
+\newcommand{\kC}{\mathsf{K}^{3}}
+\newcommand{\kE}{\mathsf{K}^{4}}
+\newcommand{\kM}{\mathsf{M}}
+\newcommand{\tb}{\bar\theta}
 
 \title{Counting the Maximum Blackouts That Keep Every Lattice Rectangle Identifiable}
 \author{Arjun Pemmasani\\
@@ -55,15 +56,18 @@ USA\\
 
 \begin{abstract}
 Black out points of an $h\times m$ grid so that every lattice rectangle, tilted
-or not, is still determined by its white corners. Kagey asked for the largest
-number of black points. We count the blackouts that attain it. On two rows
-there are $m2^{m-1}$ of them. On three rows we find the exact number, with a
-closed form, a rational generating function, and the count up to symmetry. On
-four rows a finite automaton accepts the maximum blackouts. With computer help
-we obtain their generating function, which is rational with a denominator of
-degree $420$, and the growth rate $3.35199\ldots$ of their number. For every
-fixed height the generating function of the counts is rational. We also prove
-a conjecture on the largest entry in each row of the sequence A338885.
+or not, is still determined by its white corners. Kagey asked for the maximum
+number of black points, which is known for $h\le6$, and we count the blackouts
+that attain it. On $3$ rows we prove by hand a closed form for their number
+$a_3(m)$ and its rational generating function, so that
+$a_3(m)\sim\frac4{81}m^23^m$. This is the law $a_h(m)\sim c\,m^{q_h}\rho_h^m$
+with $q_h=\lfloor h^2/4\rfloor$, which we prove on $2$, $3$, and $4$ rows,
+with $\rho_2=2$, $\rho_3=3$, and $\rho_4=3.35199\ldots$, and we ask whether it
+holds for every height $h$. On $4$ rows we prove that the generating function
+is rational by a certificate, which checks a recurrence fitted to computed
+values on every state of the finite automata that accept these blackouts. Both
+proofs first reduce validity, a condition on all pairs of rectangles, to a test
+on a few consecutive columns, so that a transfer matrix counts the blackouts.
 \end{abstract}
 
 \input{sections/sec1_intro}
@@ -71,16 +75,18 @@ a conjecture on the largest entry in each row of the sequence A338885.
 \input{sections/sec3_two}
 \input{sections/sec4_three}
 \input{sections/sec5_four}
-\input{sections/sec6_five}
 \input{sections/sec7_height}
 \input{sections/sec8_verify}
 \input{sections/sec9_end}
+
+\appendix
+\input{sections/appA_classes}
 
 \bibliographystyle{jis}
 \bibliography{enumeration}
 
 \noindent 2020 {\it Mathematics Subject Classification}: Primary 05A15; Secondary
-05A16, 05B40, 52C05, 68Q45, 68R15.
+05A16, 05B30, 05B40, 05C35, 52C05, 68Q45, 68R15.
 
 \noindent \emph{Keywords:} blackout, lattice rectangle, rational generating function,
 transfer matrix, finite automaton, regular language.
@@ -90,7 +96,6 @@ transfer matrix, finite automaton, regular language.
 \seqnum{A002620},
 \seqnum{A033638},
 \seqnum{A228286},
-\seqnum{A322284},
 \seqnum{A338885},
 \seqnum{A397315},
 \seqnum{A398448},

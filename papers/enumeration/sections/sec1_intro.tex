@@ -1,78 +1,167 @@
 \section{Introduction}\label{sec:intro}
 
-Start with an $h\times m$ grid and black out some of its points.
-The game master chooses a rectangle (tilted ones are allowed) and tells
-you which of its corners are white. Can you recover all four corners?
-Kagey~\cite{kagey001,kageyG4G14} asks how many points can be blacked out
-while keeping the answer unique for every rectangle.
-Such a set is a \emph{valid blackout} (Definition~\ref{def:valid}).
-One round is shown in Figure~\ref{fig:game}.
+Black out some points of an $h\times m$ grid. A game master chooses a lattice
+rectangle, tilted or not, and tells you which of its corners are white. Can you
+always recover the rectangle? If so, the set of black points is a \emph{valid
+blackout} (Definition~\ref{def:valid}), and Figure~\ref{fig:game} shows one
+round. Kagey~\cite{kagey001,kageyG4G14} asks for the maximum size $f(h,m)$ of a
+valid blackout. Put $q_h=\lfloor h^2/4\rfloor$. The companion
+paper~\cite{pemmasaniExtremal} proves that $f(h,m)\le m+q_h$ for $m\ge3$ and
+finds $f(h,m)$ for every $h\le6$, and we use from it only the statements of
+Theorem~\ref{thm:imports}, for $4$ and $5$ rows.
+
+The valid blackouts that attain the maximum are the extremal objects of the
+problem. We call them \emph{maximum blackouts}, and we write $a_h(m)$ for
+their number on the $h\times m$ grid, counted as sets of points. For the
+axis-aligned rectangles alone the extremal objects are known. A blackout
+separates them when its row-column graph has girth at least $8$
+(Lemma~\ref{lem:girth}), and in this form the bound $f(h,m)\le m+q_h$ is due to
+Neuwirth~\cite[Theorem~1(ii) and Proposition~17]{neuwirth2001}. For $h\ge4$
+the companion paper shows that a blackout that attains it is a complete
+bipartite graph on the rows, with parts of sizes $\lfloor h/2\rfloor$ and
+$\lceil h/2\rceil$ and each edge subdivided by a column, together with columns
+of $1$ black point (Theorem~\ref{thm:imports}(b)). Its columns may come in any
+order. So whenever $f(h,m)=m+q_h$, the count $a_h(m)$ measures how many of
+these column orders and rows of the singleton columns the tilted rectangles
+allow. On $3$ rows the share of the maximum blackouts that have no column that
+is black in rows $1$ and $3$ tends to $1$, and on $4$ rows almost all maximum
+blackouts use the same $4$ pairs of rows in their columns with $2$ black
+points. Counting them also belongs with the transfer-matrix enumerations of
+configurations on grids of fixed height, such as independent
+sets~\cite{calkinwilf1998,euler2005} and dominating sets~\cite{mertens2024}.
 
 \begin{figure}[t]
 \centering
-\resizebox{0.8\textwidth}{!}{\input{figs/game.tex}}
-\caption{One round on a largest valid blackout of the $3\times4$ grid. Points are
+\resizebox{0.58\textwidth}{!}{\input{figs/game.tex}}
+\caption{One round on a maximum blackout of the $3\times4$ grid. Points are
 (column, row). Gray crossed circles are black. Panel (c) shows the red rectangle,
-and (d) its yellow corners. The three yellow corners fix the fourth by
-Lemma~\ref{lem:threecorners}.}
+and (d) its yellow corners. The $3$ yellow corners determine the fourth.}
 \label{fig:game}
 \end{figure}
 
-Write $f(h,m)$ for the largest size of a valid blackout, and $a_h(m)$ for the
-number of valid blackouts of that size. We call them \emph{optima}. The
-values $f(h,m)$ form the table \seqnum{A397315} of the OEIS~\cite{oeis}, and
-the counts $a_h(m)$ form the table \seqnum{A399580}. The companion
-paper~\cite{pemmasaniExtremal} is about $f$. It proves the bound
-$f(h,m)\le m+\lfloor h^2/4\rfloor$ with its cases of equality, shows that
-equality holds for all large $m$, finds the order of the least such width, and
-gives $f(h,m)$ for every $h\le6$. This paper is about the counts. It uses from
-the companion paper only the statements listed in Theorem~\ref{thm:imports},
-and the companion paper uses nothing from this one.
+The smallest case shows what is counted. On the $2\times3$ grid a blackout is
+valid when at most $1$ column is entirely black, so a maximum blackout has $4$
+black points, namely $1$ full column and $1$ black point in each of the other
+$2$ columns. There are $3$ choices for the full column and $2$ for each other
+column, so $a_2(3)=12$. In the same way $a_2(m)=m\,2^{m-1}$ for every $m\ge3$
+(Proposition~\ref{thm:strip}), where the factor $m$ counts the positions of
+the full column and $2^{m-1}$ counts the choices in the other columns.
 
-Put $q_h=\lfloor h^2/4\rfloor$. We record a blackout by the set of black rows
-of each column, read from left to right. The results are as follows.
+We have $2$ main results. The first is for $3$ rows and is proved by hand
+(Theorem~\ref{thm:threecount}). For every $m\ge4$,
+\[
+a_3(m)=4(m-1)(3m+2)\,3^{m-5}+E_m,
+\]
+where $E_m$ is the number of maximum blackouts with a column that is black in
+rows $1$ and $3$. We give $E_m$ in closed form, and $E_m\sim Cm^2(1+\sqrt3)^m$
+with an explicit constant $C$. The generating function
+$\sum_{m\ge1}a_3(m)z^m$ is rational with the reduced denominator
+$(1-3z)^3(1-2z-2z^2)^3(1+2z^2)^3$. The second result is for $4$ rows and is
+computer-assisted (Theorem~\ref{thm:fourgfexact}). The generating function
+$\sum_{m\ge6}a_4(m)z^m$ is a rational function with a numerator of degree $444$
+and a reduced denominator of degree $420$, so $a_4(m)$ satisfies a linear
+recurrence of order $420$ for every $m\ge445$.
 
-\begin{enumerate}[(1),leftmargin=*]
-\item \emph{Two rows.} We have $a_2(m)=m2^{m-1}$ for $m\ge3$ (\seqnum{A001787}).
-Up to symmetry the optima are counted by \seqnum{A322284}, by a bijection with
-placements of kings (Theorem~\ref{thm:strip} and Proposition~\ref{prop:kings}).
-\item \emph{Three rows.} We find $a_3(m)$ in closed form
-(Theorem~\ref{thm:threecount}). For $m\ge4$ it is $4(m-1)(3m+2)\,3^{m-5}+E_m$,
-where $E_m$ counts the optima with a column black in rows $1$ and $3$ and has
-order $m^2(1+\sqrt3)^m$. So $a_3(m)\sim\frac4{81}m^23^m$. These sequences are
-\seqnum{A401223} and \seqnum{A398448}. The series $\sum_{m\ge1}a_3(m)z^m$ is
-rational with denominator $(1-3z)^3(1-2z-2z^2)^3(1+2z^2)^3$
-(Theorem~\ref{thm:threegf}). The optima up to symmetry are counted in
-Theorem~\ref{thm:threeorbits}, which gives \seqnum{A401226}.
-\item \emph{Four rows.} For $m\ge4$ no valid blackout hides all $4$ corners of a
-rectangle (Theorem~\ref{thm:hidden}). For $m\ge6$ a finite automaton with $6$
-columns of memory accepts exactly the optima
-(Proposition~\ref{prop:fourautomaton}). With computer help we find the generating function of $a_4(m)$
-(\seqnum{A401224}). It is rational with a reduced denominator of degree $420$, and
-$a_4(m)\sim c\,m^4\rho_4^m$, where $\rho_4=3.35199\ldots$ is algebraic of
-degree $20$ (Theorem~\ref{thm:fourgfexact} and Corollary~\ref{cor:fourgrowth}).
-\item \emph{Five rows.} Two transfer counters give $a_5(m)$ for $8\le m\le23$
-(\seqnum{A401225}, Table~\ref{tab:fivevalues}).
-\item \emph{Fixed height.} For every $h$ the valid column words form a regular
-language, $f(h,m)-m$ is ultimately periodic in $m$, and $\sum_{m\ge1}a_h(m)z^m$
-is rational (Theorems~\ref{thm:regular} and~\ref{thm:rational}). The proof does
-not use the companion paper.
-\item \emph{Tilted rectangles.} A tilted lattice rectangle whose bounding box has
-height $n$ has width at most $\lfloor n^2/4\rfloor+1$. This proves a conjecture
-of Kagey in \seqnum{A338885}, that the largest entry of its row $n$ is
-\seqnum{A033638}$(n)$ (Remark~\ref{cor:oeisconj}).
-\end{enumerate}
+In both results, and on $2$ rows,
+\begin{equation}\label{eq:theme}
+a_h(m)\sim\gamma_h\,m^{q_h}\rho_h^m
+\end{equation}
+with $\rho_2=2$, $\rho_3=3$, and $\rho_4=3.35199\ldots$
+(Corollary~\ref{cor:fourgrowth}). By a theorem of the companion paper, stated
+here as Theorem~\ref{thm:imports}, a valid blackout with $m+q_h$ points on
+$h\ge4$ rows has $q_h$ columns with $2$ black points and $1$ black point in
+every other column. These $q_h$ columns can be placed in about $m^{q_h}/q_h!$
+ways, and every other column has at most $h$ choices, which
+suggests~\eqref{eq:theme}. We ask whether it holds for every $h$
+(Section~\ref{sec:open}). The rest of the paper supports the $2$ theorems.
+Section~\ref{sec:strip} treats $2$ rows as a warm-up, and
+Section~\ref{sec:height} records that $\sum_ma_h(m)z^m$ is rational for every
+fixed $h$, by the standard argument with regular languages.
 
-Statements that rest on a computation are marked as computer-assisted, and
-Section~\ref{sec:verify} names the programs and the stored evidence.
+\paragraph{The proofs.} Both proofs read a blackout as a word with one letter
+for each column, namely the set of its black rows. Validity compares every pair
+of rectangles, however far apart they are, so it is a condition on the whole
+word, and we make it local for maximum blackouts. The axis-aligned rectangles
+force a maximum blackout to consist of columns with $1$ black point and a
+bounded number of columns with more (Proposition~\ref{prop:threeclass} and
+Theorem~\ref{thm:imports}), and a word of this form already separates the
+axis-aligned rectangles. A tilted rectangle fits in $3$ consecutive columns on
+$3$ rows and in $4$ on $4$ rows (Lemma~\ref{lem:tilted-narrow}), and whether it
+shares its white corners with an axis-aligned rectangle depends only on the
+letters of the columns of these corners and on the pairs of rows that are black
+together in some column (Lemma~\ref{lem:rival}). So a maximum blackout is a
+word in which every short window passes a test, and such words are counted by
+a transfer matrix~\cite[Section~4.7]{stanley2012},
+\cite[Proposition~V.6]{flajolet2009}.
 
-\paragraph{Related work.} The value $f(3,m)=m+2$ was also proved
-in Lean by the Omega Institute~\cite{trureturing2026}. The row bound
-$f(h,m)\le m+q_h$ of the companion paper is, in graph form, due to
-Neuwirth~\cite[Theorem~1(ii) and Proposition~17]{neuwirth2001}. Counting
-configurations on a grid of fixed height by a transfer matrix is a standard
-method~\cite[Section~4.7]{stanley2012}, \cite[Proposition~V.6]{flajolet2009}.
-Examples are the independent sets of grid
-graphs~\cite{calkinwilf1998,euler2005}, the nonattacking kings of
-Wilf~\cite{wilf1995}, and the dominating sets of grids and king graphs counted
-by Mertens~\cite{mertens2024}.
+On $3$ rows the test reads $3$ letters (Lemma~\ref{lem:windows}), and at most
+$2$ letters have more than $1$ black row, so they cut the word into at most $3$
+runs with small rational generating functions, and the count is done by hand.
+On $4$ rows the test needs the last $6$ letters, and the automata have between
+$55575$ and $138095$ states. We compute $a_4(m)$ for $m\le1500$, fit a
+recurrence of order $420$ with the Berlekamp--Massey
+algorithm~\cite{massey1969}, and then prove it. For each $n$ we take the vector
+whose entry at a state is the number of words of length $n$ that lead from
+this state to acceptance. We check in integer arithmetic that the recurrence
+holds for these vectors at one index, and since each vector is the transition
+matrix applied to the one before it, it holds at every later index.
+
+\paragraph{What is new.} In the transfer-matrix counts of independent sets and
+dominating sets cited above, the condition is local from the start. Here $2$
+steps come before the transfer matrix, and they are the new part of the
+method. We find the form of the maximum blackouts, in Section~\ref{sec:three}
+for $3$ rows and from the companion paper for $4$ rows, and we reduce validity
+to a test on windows (Lemma~\ref{lem:windows}, and
+Proposition~\ref{thm:hidden} with Lemma~\ref{lem:fourmemory}). The certificate
+on the states of the automata is a rigorous form of the standard method that
+guesses a recurrence from computed values and then proves
+it~\cite{kauers2011}. The value $f(3,m)=m+2$ was proved in Lean by the
+Omega Institute~\cite{trureturing2026}. Statements that rest on a computation are marked
+as computer-assisted, and Section~\ref{sec:verify} names the programs.
+Table~\ref{tab:values} lists $f(h,m)$ and $a_h(m)$ for $h\le5$, with their
+OEIS~\cite{oeis} entries.
+
+\begin{table}[!htb]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r|rrrr@{}}
+\multicolumn{5}{c}{$f(h,m)$}\\
+\toprule
+$m\backslash h$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$2$ & $4$ & $4$ & $5$ & $6$\\
+$3$ & $4$ & $5$ & $6$ & $7$\\
+$4$ & $5$ & $6$ & $7$ & $8$\\
+$5$ & $6$ & $7$ & $8$ & $10$\\
+$6$ & $7$ & $8$ & $10$ & $11$\\
+$7$ & $8$ & $9$ & $11$ & $12$\\
+$8$ & $9$ & $10$ & $12$ & $14$\\
+$9$ & $10$ & $11$ & $13$ & $15$\\
+$10$ & $11$ & $12$ & $14$ & $16$\\
+\bottomrule
+\end{tabular}\hspace{1.2em}
+\begin{tabular}{@{}r|rrrr@{}}
+\multicolumn{5}{c}{$a_h(m)$}\\
+\toprule
+$m\backslash h$ & $2$ & $3$ & $4$ & $5$\\
+\midrule
+$2$ & $1$ & $12$ & $32$ & $80$\\
+$3$ & $12$ & $53$ & $224$ & $892$\\
+$4$ & $32$ & $224$ & $316$ & $1810$\\
+$5$ & $80$ & $892$ & $1810$ & $8$\\
+$6$ & $192$ & $3420$ & $26$ & $76$\\
+$7$ & $448$ & $12704$ & $292$ & $1184$\\
+$8$ & $1024$ & $45864$ & $2118$ & $4$\\
+$9$ & $2304$ & $161992$ & $13332$ & $44$\\
+$10$ & $5120$ & $562912$ & $75398$ & $350$\\
+\bottomrule
+\end{tabular}
+\caption{The values of $f(h,m)$ (\seqnum{A397315}) and $a_h(m)$
+(\seqnum{A399580}). Each row is a width $m$ and each column a height $h\le5$,
+and transposing the grid gives $f(h,m)=f(m,h)$ and $a_h(m)=a_m(h)$. The
+columns $h=2$, $3$, $4$ of the counts are \seqnum{A001787} from $m=3$,
+\seqnum{A401223}, and \seqnum{A401224}, and the column $h=5$ is
+\seqnum{A401225} from $m=8$. The counts drop where $f(h,m)-m$ increases, at
+$m=6$ for $h=4$ and at $m=5$ and $m=8$ for $h=5$. The counts $a_4(m)$ and
+$a_5(m)$ with $m\ge4$ are computer-assisted.}
+\label{tab:values}
+\end{table}

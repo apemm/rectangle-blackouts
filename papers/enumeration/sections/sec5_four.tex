@@ -1,72 +1,93 @@
 \section{Four rows}\label{sec:four}
 
-Let $m\ge6$. Then $f(4,m)=m+4=m+q_4$ by Theorem~\ref{thm:imports}(c). So every
-optimum is an axis-valid blackout with $m+q_4$ points, and
-Theorem~\ref{thm:imports}(b) describes it. It has $4$ doubles and $m-4$
-singletons, and the row pairs of the doubles are the $4$ edges of a $4$-cycle
-on the rows. There are $3$ such cycles, one for each of the bipartitions
-$\{1,2\}\mid\{3,4\}$, $\{1,3\}\mid\{2,4\}$, and $\{1,4\}\mid\{2,3\}$. A
-\emph{candidate} is a word of singletons and doubles in which the doubles carry
-each edge of one of these cycles exactly once. Its pair set $F$ is the edge set
-of the cycle. There are $3\,(m)_4\,4^{m-4}$ candidates, where
-$(m)_4=m(m-1)(m-2)(m-3)$. Every candidate is axis-valid, and it hides no
-axis-aligned rectangle, since its doubles have different pairs. By
-Lemma~\ref{lem:tilted-narrow}, each tilted rectangle has span at most $3$.
+In this section we prove the second main result,
+Theorem~\ref{thm:fourgfexact}. We state what we use from the companion paper,
+show that validity is a test on $7$ consecutive columns, build the automata,
+and certify the generating function.
+
+\subsection{What we use from the companion paper}
+
+% TODO arXiv number (the entry pemmasaniExtremal in enumeration.bib has a placeholder)
+\begin{theorem}[{\cite{pemmasaniExtremal}}]\label{thm:imports}
+Let $m\ge3$.
+\begin{enumerate}[(a)]
+\item \textup{(Row bound.)} Every axis-valid blackout of the $h\times m$ grid has
+at most $m+q_h$ points. Hence $f(h,m)\le m+q_h$.
+\item \textup{(Equality.)} Let $h\ge4$. A blackout of the $h\times m$ grid with
+$m+q_h$ points is axis-valid if and only if every column is a singleton or a
+double, the $q_h$ doubles have distinct row pairs, and these pairs are the edges
+of a complete bipartite graph on the rows with parts of sizes $\lfloor h/2\rfloor$
+and $\lceil h/2\rceil$.
+\item \textup{(Values.)} We have $f(2,m)=m+1$ and $f(3,m)=m+2$. We have
+$f(4,4)=7$, $f(4,5)=8$, and $f(4,m)=m+4$ for $m\ge6$. We have $f(5,5)=10$,
+$f(5,6)=11$, $f(5,7)=12$, and $f(5,m)=m+6$ for $m\ge8$.
+\end{enumerate}
+\end{theorem}
+
+In the companion paper the values $f(4,4)$, $f(4,5)$, $f(5,6)$, and $f(5,7)$
+rest on computer searches, and $f(5,m)=m+6$ rests on a finite check that is
+also verified in Lean. Proposition~\ref{thm:strip} and
+Corollary~\ref{cor:threevalue} prove (c) again for $2$ and $3$ rows, so we use
+only (b) and the values of (c) for $4$ and $5$ rows.
+
+Let $m\ge6$. Then $f(4,m)=m+4=m+q_4$ by (c), so every maximum blackout is an axis-valid
+blackout with $m+q_4$ points, and (b) describes it. It has $4$ doubles and
+$m-4$ singletons, and the row pairs of the doubles are the $4$ edges of a
+$4$-cycle on the rows. There are $3$ such cycles, one for each of the
+bipartitions $\{1,2\}\mid\{3,4\}$, $\{1,3\}\mid\{2,4\}$, and
+$\{1,4\}\mid\{2,3\}$. A \emph{cycle word} is a word of singletons and doubles
+in which the doubles carry each edge of one of these cycles exactly once. Its
+pair set $F$ is the edge set of the cycle. There are $3\,(m)_4\,4^{m-4}$ cycle
+words, where $(m)_4=m(m-1)(m-2)(m-3)$. Every cycle word is axis-valid by (b),
+and it hides no axis-aligned rectangle, since its doubles have different
+pairs. So a maximum blackout is a cycle word in which no tilted rectangle collides
+with another rectangle, and by Lemma~\ref{lem:tilted-narrow} each tilted
+rectangle has span at most $3$.
 
 \subsection{Hidden rectangles}
 
-\begin{theorem}[no hidden rectangle]\label{thm:hidden}
+The empty presentation is the one case that Lemma~\ref{lem:rival} does not
+cover, and we remove it first.
+
+\begin{proposition}[no hidden rectangle]\label{thm:hidden}
 For $m\ge4$, no valid blackout of the $4\times m$ grid hides a rectangle.
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
-Suppose that a rectangle $R$ is hidden. We find two other rectangles
-$R_1\ne R_2$ with $C(R)=C(R_1)\triangle C(R_2)$. By Lemma~\ref{lem:diff} they
+Suppose that a rectangle $R$ is hidden. We find $2$ other rectangles
+$R_1\ne R_2$ with $R=R_1\triangle R_2$. By Lemma~\ref{lem:diff} they
 have the same presentation, so the blackout is not valid. If $R$ is
 axis-aligned with columns $x,y$, take a third column $w$ and let $R_1$ and $R_2$
 have the rows of $R$ and the columns $\{x,w\}$ and $\{y,w\}$. For the tilted
-rectangles, let $1\le i\le m-3$ and let $\mathsf Q_i$ be the axis-aligned
-rectangle with corners $(i,2)$, $(i,3)$, $(i+3,2)$, and $(i+3,3)$. Writing a
-rectangle for its corner set, we have
+rectangles, let $1\le i\le m-3$ and let $\kM_i$ be the axis-aligned
+rectangle with corners $(i,2)$, $(i,3)$, $(i+3,2)$, and $(i+3,3)$. Then
 \begin{equation}\label{eq:fourxor}
 \begin{gathered}
-\kC_i=\kA_i\,\triangle\,\mathsf Q_i,\qquad \kE_i=\kB_i\,\triangle\,\mathsf Q_i,\\
+\kC_i=\kA_i\,\triangle\,\kM_i,\qquad \kE_i=\kB_i\,\triangle\,\kM_i,\\
 D(i+1,1)=D(i,2)\,\triangle\,\kA_i,\qquad D(i+1,2)=D(i,1)\,\triangle\,\kE_i .
 \end{gathered}
 \end{equation}
-Each of the $3$ sets in an identity is the symmetric difference of the other
-$2$. The first line handles $\kA_i$, $\kB_i$, $\kC_i$, and $\kE_i$. For a
-diamond $D(j,1)$ or $D(j,2)$, use the second line with $i=j-1$ if $j\ge2$, and
-with $i=j$ if $j=1$. In the second case we need the column $j+3=4$, and
-$m\ge4$.
+Each of the $3$ sets in an identity
+is the symmetric difference of the other $2$. The first line handles $\kA_i$,
+$\kB_i$, $\kC_i$, and $\kE_i$. For a diamond $D(j,1)$ or $D(j,2)$, use the
+second line with $i=j-1$ if $j\ge2$, and with $i=j$ if $j=1$. In the second
+case we need the column $j+3=4$, and $m\ge4$.
 \end{proof}
 
 The condition $m\ge4$ is needed. On the $4\times3$ grid the blackout
 $\{(1,2),(2,1),(3,2),(2,3)\}$ is valid and hides $D(1,1)$.
 
-\begin{remark}[forbidden-block bound]\label{thm:foursurvival}
-A count of excluded blocks also bounds $a_4(m)$. Let $m\ge6$, and call $4$
-consecutive singleton columns of an optimum a \emph{block}, written as the word of
-its black rows. For each pair set $F$ at least $44$ of the $256$ words cannot
-occur. They are the words $2413$, $3412$, $2143$, and $3142$ of the corner rows of
-$\kC_i$, $\kA_i$, $\kE_i$, and $\kB_i$, the $16$ other words obtained from these by
-exchanging $2$ letters, and at least $24$ words obtained from them by changing $1$
-letter $r$ to $s$ with $\{r,s\}\in F$. Since at least $\lfloor m/4\rfloor-4$ disjoint
-blocks exist, this gives
-\[
-a_4(m)\le3\,(m)_4\,4^{m-4}\Bigl(\frac{53}{64}\Bigr)^{k},\qquad
-k=\max\bigl(0,\lfloor m/4\rfloor-4\bigr),
-\]
-so $a_4(m)=O\bigl(m^4\,212^{m/4}\bigr)$ and $212^{1/4}<3.816$. We omit the proof,
-since Corollary~\ref{cor:fourgrowth} gives the exact rate. The script
-\nolinkurl{four_row_block_words.py} lists the excluded words and checks them on
-all optima with $m\le10$.
-\end{remark}
+\subsection{The automata}
 
-\subsection{The automaton}
+A reader who moves through a cycle word from left to right and remembers the
+last $6$ letters can test validity, for $2$ reasons. By Lemma~\ref{lem:rival},
+whether a tilted rectangle that shows $1$ or $2$ corners collides with an
+axis-aligned one depends only on $F$ and on the letters of the columns of these
+corners. And $2$ tilted rectangles with the same nonempty presentation share a
+white corner and have span at most $3$, so both lie in $7$ consecutive columns.
 
-\begin{lemma}[six columns of memory]\label{lem:fourmemory}
-Let $m\ge6$. A candidate of the $4\times m$ grid is an optimum if and only if
+\begin{lemma}[$6$ columns of memory]\label{lem:fourmemory}
+Let $m\ge6$. A cycle word of length $m$ is a maximum blackout if and only if
 \begin{enumerate}[(i)]
 \item no tilted rectangle is hidden,
 \item no tilted rectangle that shows $1$ or $2$ corners has a rival in the sense
@@ -77,134 +98,158 @@ the same presentation.
 \end{lemma}
 
 \begin{proof}
-An optimum is valid, so (ii) and (iii) hold, and (i) holds by
-Theorem~\ref{thm:hidden}. Conversely, let a candidate satisfy (i) to (iii), and
-suppose that $2$ distinct rectangles have the same presentation $P$. They are not
-both axis-aligned, since a candidate is axis-valid. If $P$ is empty, both
-are hidden. One of them is tilted, which contradicts (i). So $P$ is not empty,
-and $|P|\le2$ by Lemma~\ref{lem:threecorners}. If one rectangle is
-axis-aligned, it is a rival of $P$, which contradicts (ii). If both are tilted,
-choose a column $c$ that meets $P$. Both rectangles have a corner in column $c$
-and span at most $3$, so they lie in the columns $c-3$ to $c+3$. This
-contradicts (iii). Hence the candidate is valid. It has $m+4$ points, so it is
-an optimum.
+A maximum blackout is valid, so (ii) and (iii) hold, and (i) holds by
+Proposition~\ref{thm:hidden}. Conversely, let a cycle word satisfy (i)
+to (iii), and suppose that $2$ distinct rectangles have the same presentation
+$Z$. They are not both axis-aligned, since a cycle word is axis-valid. If $Z$
+is empty, both are hidden, and one of them is tilted, which contradicts (i).
+So $Z$ is not empty, and $|Z|\le2$ by Lemma~\ref{lem:threecorners}. If one
+rectangle is axis-aligned, it is a rival of $Z$, which contradicts (ii). If
+both are tilted, choose a column $x$ that meets $Z$. Both rectangles have a
+corner in column $x$ and span at most $3$, so they lie in the columns $x-3$ to
+$x+3$, which contradicts (iii). Hence the cycle word is valid. It has $m+4$
+points, so it is a maximum blackout.
 \end{proof}
-
-By Lemma~\ref{lem:rival}, whether a set $P$ of $1$ or $2$ white points has a
-rival depends only on $F$ and on the letters of the columns that meet $P$. So
-the $3$ conditions can be tested while the word is read from left to right.
 
 \begin{proposition}[the automaton]\label{prop:fourautomaton}
 Let $F$ be the edge set of a $4$-cycle on the rows. The automaton $\mathcal A_F$
-reads words in the $4$ singleton letters and the $4$ pairs of $F$. A state
-$(u,U)$ records the last $6$ letters $u$ (all letters, if fewer than $6$ have
-been read) and the set $U\subseteq F$ of pairs read so far. The start state is
-the empty word with $U=\emptyset$. On reading a letter $y$, the automaton
-rejects if $y\in U$, or if some tilted rectangle in the word $uy$ that has a
-corner in the new column
+reads words in the $4$ singleton letters and the $4$ doubles of $F$. A state
+$(v,F')$ records the word $v$ of the last $6$ letters (all letters, if fewer
+than $6$ have been read) and the set $F'\subseteq F$ of the doubles read so
+far. The start state is the empty word with $F'=\emptyset$. On reading a letter
+$t$, the automaton rejects if $t\in F'$, or if some tilted rectangle in the word
+$vt$ that has a corner in the new column
 \begin{enumerate}[(1)]
 \item is hidden, or
 \item shows $1$ or $2$ corners and has a rival, or
-\item has the same presentation as another tilted rectangle in $uy$.
+\item has the same presentation as another tilted rectangle in $vt$.
 \end{enumerate}
-Otherwise it moves to the state given by $uy$ and $U\cup(\{y\}\cap F)$. A word
+Otherwise it moves to the state given by $vt$ and $F'\cup(\{t\}\cap F)$. A word
 is accepted if it is read to the end without rejection and the final state has
-$U=F$. For each $m\ge6$, the accepted words of length $m$ are exactly the optima
+$F'=F$. For each $m\ge6$, the accepted words of length $m$ are exactly the maximum blackouts
 of the $4\times m$ grid with pair set $F$.
 \end{proposition}
 
 \begin{proof}
-An accepted word contains each pair of $F$ exactly once, so it is a candidate
-with pair set $F$. A tilted rectangle has span at most $3$. When its last
-column is read, it lies in the last $4$ letters of $uy$, and it is tested for
-(1) and (2). Two tilted rectangles in $7$ consecutive columns both lie in $uy$
+The set $F'$ makes an accepted word contain each double of $F$ exactly once,
+so it is a cycle word with pair set $F$. A tilted rectangle has span at most $3$. When its last
+column is read, it lies in the last $4$ letters of $vt$, and it is tested for
+(1) and (2). Two tilted rectangles in $7$ consecutive columns both lie in $vt$
 when the later of their last columns is read, and they are compared in (3). So
 an accepted word of length $m\ge6$ satisfies the conditions of
-Lemma~\ref{lem:fourmemory} and is an optimum. Conversely, an optimum with pair
-set $F$ is a candidate, so no pair is read twice and the final state has $U=F$.
-It satisfies the conditions of Lemma~\ref{lem:fourmemory}, so no step rejects.
+Lemma~\ref{lem:fourmemory} and is a maximum blackout. Conversely, a maximum blackout with pair
+set $F$ is a cycle word, so no double is read twice and the final state has
+$F'=F$. It satisfies the conditions of Lemma~\ref{lem:fourmemory}, so no step
+rejects.
 \end{proof}
 
 \subsection{The generating function and the growth rate}
 
 The statements of this subsection are computer-assisted. For the $3$ pair sets
 the script \nolinkurl{four_row_certificate.py} builds $\mathcal A_F$ from
-Proposition~\ref{prop:fourautomaton}. The automata have
+Proposition~\ref{prop:fourautomaton}, and the automata have
 $60975$, $138095$, and $55575$ states. Write $a_F(m)$ for the number of words of
 length $m$ that $\mathcal A_F$ accepts, so that $a_4(m)=\sum_Fa_F(m)$ for
-$m\ge6$. At $m=12$ the pair sets of $\{1,2\}\mid\{3,4\}$, $\{1,3\}\mid\{2,4\}$,
-and $\{1,4\}\mid\{2,3\}$ give $114424$, $1785768$, and $137656$ optima. For
-$m\le10$ the counts agree with a test of every candidate against the definition.
+$m\ge6$. For $m\le10$ the counts agree with a test of every cycle word against
+Definition~\ref{def:valid}.
 
-\begin{theorem}[four-row generating function, computer-assisted]\label{thm:fourgfexact}
-There are coprime integer polynomials $P_4=26z^6-826z^7+\cdots$ of degree $444$
-and $Q_4$ of degree $420$ with $Q_4(0)=1$ and
+\begin{theorem}[$4$ rows, computer-assisted]\label{thm:fourgfexact}
+Let $P_4=26z^6-826z^7+\cdots$ of degree $444$ and $Q_4$ of degree $420$ with
+$Q_4(0)=1$ be the integer polynomials whose coefficients are listed in the
+ancillary file \nolinkurl{four_row_gf.txt}. Then
 \[
-\sum_{m\ge6}a_4(m)z^m=\frac{P_4(z)}{Q_4(z)}.
+\sum_{m\ge6}a_4(m)z^m=\frac{P_4(z)}{Q_4(z)},
 \]
-Write $Q_4=\sum_jq_jz^j$. The recurrence $\sum_{j=0}^{420}q_j\,a_4(n-j)=0$ holds for
-every $n\ge445$ and fails at $n=444$. Over the integers,
+and $P_4$ and $Q_4$ are coprime. With $Q_4=\sum_jq_jz^j$, the recurrence
+$\sum_{j=0}^{420}q_j\,a_4(n-j)=0$ holds for every $n\ge445$ and fails at
+$n=444$. Over the integers,
 \[
 Q_4=(1-z)^2(1+z)^2\,g_5^3\,\tilde g_5^3\,g_6^3\,g_{11}^5\,g_{17}^3\,g_{19}^3\,g_{20}^5\,g_{21}^5,
 \]
 where $g_d$ and $\tilde g_d$ are irreducible of degree $d$ with constant term $1$.
-Here $g_5=1+3z^2-2z^3+2z^4-z^5$, $\tilde g_5=1+z^2-z^5$,
-$g_6=1-z^2-z^5-2z^6$, and
+\end{theorem}
+
+The factors of $Q_4$ are in the same file.
+The coefficients of $P_4$ and $Q_4$ are also attached to the OEIS entry \seqnum{A401224}. The recurrence
+fails at $444$ since the coefficient of $z^{444}$ in $P_4$ is not zero, and all
+its indices are at least $24$, where $a_4$ counts maximum blackouts. The theorem gives no closed form,
+and we do not know a combinatorial meaning for the factors of $Q_4$.
+
+\begin{proof}
+We found $P_4$ and $Q_4$ from the values $a_4(m)$ with $m\le1500$ by the
+Berlekamp--Massey algorithm~\cite{massey1969}. We prove the
+recurrence on the automata $\mathcal A_F$, where a check at one index covers
+all later indices. For a state $s$ of $\mathcal A_F$ let $\nu_F(n)_s$ be the
+number of words of length $n$ that lead from $s$ to acceptance. Then $a_F(n)$
+is the entry of $\nu_F(n)$ at the start state, and $\nu_F(n+1)=T_F\nu_F(n)$
+for the transition matrix $T_F$. The script checks that the vector
+$\delta_F=\sum_jq_j\,\nu_F(445-j)$ is zero for each $F$. Applying
+$T_F^{\,n-445}$ gives $\sum_jq_j\,\nu_F(n-j)=0$, and so
+$\sum_jq_j\,a_F(n-j)=0$, for all $n\ge445$. The number $a_F(n)$ counts maximum blackouts
+only for $n\ge6$, and this recurrence uses only the indices $n-j\ge25$, so
+summing over $F$ gives the recurrence for $a_4$. The script also checks that
+the product of $Q_4$ and $\sum_{m=6}^{444}a_4(m)z^m$ agrees with $P_4$ up to
+$z^{444}$, which with the recurrence gives the generating function.
+
+Both checks are done modulo each of the $48$ largest primes below $2^{31}$. An
+entry of $\nu_F(n)$ counts words of length $n$ in $8$ letters, so it is at
+most $8^n$, and $a_4(m)\le3\cdot8^m$. Hence an entry of $\delta_F$ has absolute
+value at most $8^{445}\sum_j|q_j|$, and a difference tested for the numerator
+is at most $3\cdot8^{444}\sum_j|q_j|$ plus the largest coefficient of $P_4$ in
+absolute value. Since $\sum_j|q_j|<2^{120}$ and the coefficients of $P_4$ are
+less than $2^{124}$ in absolute value, both bounds are less than $2^{1455}$,
+while each prime exceeds $2^{30.99}$ and their product exceeds $2^{1487}$. So
+an integer of this size that vanishes modulo every prime is zero. The factorization and the coprimality were computed with
+SymPy~\cite{sympy2017}.
+\end{proof}
+
+The $3$ generating functions $\sum_ma_F(m)z^m$ are rational, with reduced
+denominators of degrees $162$, $153$, and $107$, and the factor $g_{20}$
+occurs only for the pair set of $\{1,3\}\mid\{2,4\}$.
+
+The factor $g_{20}$ is
 \begin{align*}
 g_{20}={}&1-4z+2z^2+z^3-3z^4+5z^5+z^6-3z^7+7z^8+2z^9+30z^{10}-7z^{11}+10z^{12}\\
 &+12z^{13}+2z^{14}+17z^{15}+26z^{16}+19z^{17}-26z^{18}-4z^{19}+8z^{20}.
 \end{align*}
-\end{theorem}
-
-\begin{proof}
-The polynomials $P_4$ and $Q_4$ were first found from the values $a_4(m)$ with
-$m\le1500$ by the Berlekamp--Massey algorithm~\cite{massey1969}. This is only a
-guess, so we certify it on the automata $\mathcal A_F$. For a state $s$ of
-$\mathcal A_F$ let $u_F(n)_s$ be the number of words of length $n$ that lead
-from $s$ to acceptance. Then $a_F(n)$ is the entry of $u_F(n)$ at the start
-state, and $u_F(n+1)=T_Fu_F(n)$ for the transition matrix $T_F$. The script
-checks that the vector $R_F=\sum_jq_j\,u_F(445-j)$ is zero for each $F$. Applying
-$T_F^{\,n-445}$ gives $\sum_jq_j\,a_F(n-j)=0$ for all $n\ge445$, and we sum over
-$F$. The number $a_F(n)$ counts optima only for $n\ge6$, and this recurrence
-uses only the indices $n-j\ge25$. The check is exact for the following reason. The script works modulo each
-of $48$ primes below $2^{31}$. An entry of $u_F(n)$ is at most $8^n$, so an entry
-of $R_F$ has absolute value at most $8^{445}\sum_j|q_j|$. This is less than half
-the product of the primes. So $R_F$ vanishes because it vanishes modulo every
-prime. The script also checks, modulo the same primes, that the product of
-$Q_4$ and $\sum_{m=6}^{444}a_4(m)z^m$ agrees with $P_4$ up to $z^{444}$. Here
-$a_4(m)\le3\cdot8^m$, so a coefficient of the product differs from the
-coefficient of $P_4$ by at most $3\cdot8^{444}\sum_j|q_j|$ plus the largest
-coefficient of $P_4$ in absolute value. This is again less than half the
-product of the primes, so the agreement is exact. The coefficient of
-$z^{444}$ in $P_4$ is not zero, so the recurrence fails at $444$. The
-factorization and the coprimality were computed with SymPy~\cite{sympy2017}.
-\end{proof}
-
-All coefficients of $P_4$ and $Q_4$ and all factors of $Q_4$ are in the
-ancillary file \nolinkurl{four_row_gf.txt}, which is also attached to the OEIS
-entry \seqnum{A401224}. The $3$ series $\sum_ma_F(m)z^m$ are rational, with
-reduced denominators of degrees $162$, $153$, and $107$. The factor $g_{20}$
-occurs only for the pair set of $\{1,3\}\mid\{2,4\}$.
 
 \begin{corollary}[growth, computer-assisted]\label{cor:fourgrowth}
 Let $\rho_4=3.351996777310\ldots$ be the largest real root of
 $x^{20}g_{20}(1/x)$. There is a polynomial $\pi$ of degree $4$ with
 $a_4(m)=\rho_4^m\,\pi(m)+O\bigl((1000/341)^m\bigr)$. Hence
-$a_4(m)\sim c\,m^4\rho_4^m$ with $c=8.16109707\ldots\times10^{-5}$, and almost all
-optima have the pair set of $\{1,3\}\mid\{2,4\}$.
+$a_4(m)\sim\gamma_4\,m^4\rho_4^m$ with $\gamma_4=8.16109707\ldots\times10^{-5}$.
 \end{corollary}
+
+So $a_4(m)$ has the form~\eqref{eq:theme} with $q_4=4$, and the order $5$ of
+the pole matches the $5$ runs of singletons that the $4$ doubles separate. A
+singleton has $4$ choices and $\rho_4<4$, so the tilted rectangles lower the
+exponential rate, and the share of the $3\,(m)_4\,4^{m-4}$ cycle words that
+are maximum blackouts decays like $(\rho_4/4)^m=0.83799\ldots^m$. On $3$ rows
+the rate $3$ equals the number of singleton letters, the share of the
+candidates that are valid tends to $\frac4{27}$, and only the blackouts counted by $E_m$ have the lower
+rate $1+\sqrt3=2.73205\ldots$. Almost all maximum blackouts
+have the pair set of $\{1,3\}\mid\{2,4\}$, the only one whose denominator
+$g_{20}$ divides.
 
 \begin{proof}
 We isolate the complex roots of every factor of $Q_4$ with exact rational
-bounds. The only root of modulus at most $0.341$ is $r=1/\rho_4=0.29832\ldots$.
+bounds. The only root of modulus at most $0.341$ is $z_0=1/\rho_4=0.29832\ldots$.
 It is a simple root of $g_{20}$, so it is a pole of order $5$ of $P_4/Q_4$,
-because $P_4$ and $Q_4$ are coprime. Write
-$P_4/Q_4=\sum_{j=1}^{5}c_j(1-z/r)^{-j}+T(z)$ with $c_5\ne0$. The series $T$
-has no pole of modulus at most $0.341$, so its coefficients are
-$O((1000/341)^m)$. Since $[z^m](1-z/r)^{-j}=\rho_4^m\binom{m+j-1}{j-1}$, we get
-$\pi(m)=\sum_jc_j\binom{m+j-1}{j-1}$ and $c=c_5/24$. Interval arithmetic gives
-$8.1610970775\times10^{-5}<c<8.1610970776\times10^{-5}$. The last claim holds
-because $g_{20}$ does not divide the denominators of the other $2$ pair sets.
-The order $5$ of the pole matches the $5$ runs of singletons that the $4$
-doubles separate.
+since $P_4$ and $Q_4$ are coprime. Hence there are constants $d_1,\dots,d_5$
+with $d_5\ne0$ such that
+$P_4/Q_4-\sum_{j=1}^{5}d_j(1-z/z_0)^{-j}$ has no pole of modulus at most
+$0.341$, and the coefficients of this difference are $O((1000/341)^m)$. Since
+$[z^m](1-z/z_0)^{-j}=\rho_4^m\binom{m+j-1}{j-1}$, we get
+$\pi(m)=\sum_jd_j\binom{m+j-1}{j-1}$ and $\gamma_4=d_5/24$. Interval arithmetic
+gives $8.1610970775\times10^{-5}<\gamma_4<8.1610970776\times10^{-5}$.
 \end{proof}
+
+\begin{remark}[$5$ rows]\label{rem:five}
+Let $m\ge8$. By Theorem~\ref{thm:imports}, $f(5,m)=m+6$, and a maximum blackout has $6$
+doubles, whose row pairs are the edges of a complete bipartite graph with parts
+of sizes $2$ and $3$, and $m-6$ singletons. The generating function of
+$a_5(m)$ is rational by Proposition~\ref{thm:rational}, and we do not know it.
+Two separately written transfer counters over the columns give $a_5(m)$ for
+$8\le m\le23$ (computer-assisted). These values are in \seqnum{A401225}, and
+Table~\ref{tab:values} shows them for $m\le10$.
+\end{remark}

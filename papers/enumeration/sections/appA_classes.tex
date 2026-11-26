@@ -1,0 +1,137 @@
+\section{The class generating functions on three rows}\label{app:classes}
+
+Here we prove Proposition~\ref{prop:classes}, with the notation of
+Section~\ref{sec:three} and the failing windows of Table~\ref{tab:windows}. A
+\emph{singleton string} is a word in the letters $a$, $b$, and $c$, possibly
+empty. The nonempty singleton strings with a given first letter have the
+generating function $z/\Phi$, and so do those with a given last letter.
+
+\subsection{\texorpdfstring{The class $AC$}{The class AC}}
+
+Write a word of the class as $UAVCW$ with singleton strings $U$, $V$, and $W$.
+By Table~\ref{tab:windows} only the windows centered on $A$ and on $C$ matter. A
+double has a black tip, so as a tip it behaves like $b$. Then the window $sAt$
+fails exactly for $st\in\{bb,bc,cb\}$, and $sCt$ fails exactly for
+$st\in\{bb,ba,ab\}$. The $2$ windows overlap when $V$ has at most $1$ letter and
+are independent otherwise, so we count by the length of $V$.
+
+If $V$ is empty, a nonempty $U$ must end in $a$ and a nonempty $W$ must start
+with $c$. This case contributes $z^2(1+z/\Phi)^2$.
+
+If $V$ is a single letter $t$, let $n_t$ be the number of letters allowed at the
+end of $U$ and $n'_t$ the number allowed at the start of $W$. Then
+$(n_a,n_b,n_c)=(3,1,2)$ and $(n'_a,n'_b,n'_c)=(2,1,3)$. The contribution is
+\[
+z^3\sum_t\Bigl(1+\frac{n_tz}{\Phi}\Bigr)\Bigl(1+\frac{n'_tz}{\Phi}\Bigr)
+=z^3\Bigl(3+\frac{12z}{\Phi}+\frac{13z^2}{\Phi^2}\Bigr).
+\]
+
+If $V$ has at least $2$ letters, its first letter and the last letter of $U$
+form one of $6$ allowed pairs, or $U$ is empty and the first letter of $V$ is
+free. This gives the factor $3+6z/\Phi=3(1-z)/\Phi$. The other end gives the
+same factor, and the letters of $V$ between its first and last are free. The
+contribution is $z^4(3+6z/\Phi)^2/\Phi=9z^4(1-z)^2/\Phi^3$.
+
+Adding the $3$ cases gives~\eqref{eq:GAC}. Since
+$[z^m]z^k\Phi^{-3}=\binom{m-k+2}23^{m-k}$, the coefficient of $z^m$ for $m\ge4$
+is~\eqref{eq:GACcoef}.
+
+\subsection{Restricted strings}\label{sec:threeruns}
+
+Call a singleton string \emph{restricted} if it has no $2$ letters $b$ at
+distance $2$. In the classes $AB$ and $X$ the windows $bsb$ fail, so every run
+is restricted. Whether a letter can be added at the end of a restricted string
+depends only on the letter $2$ places back. So the restricted strings are the
+paths of an automaton whose state is the pair of types of the last $2$
+letters, where $b$ has the type $1$ and the outer letters have the type $0$.
+
+For types $i$ and $j$, let $H_{ij}(z)$ be the generating function, by length,
+of the strings $y_1\cdots y_n$ with $n\ge0$ that can follow $2$ letters of
+types $i$ and $j$ in a restricted string. The letter after a run can restrict
+the last letter of the run, so we also record the type of the last letter.
+Write $H_{ij}=H_{ij}^0+H_{ij}^1$, where $H_{ij}^\beta$ counts the strings whose
+last letter has type $\beta$, and the empty string counts with the type $j$ of
+the letter before it. The first letter $y_1$ is outer, in $2$ ways, or it is
+$b$, which is allowed only if $i=0$. After $y_1$ the last $2$ types are $j,0$
+or $j,1$. Hence, for $\beta\in\{0,1\}$,
+\[
+H_{ij}^\beta=[j=\beta]+2z\,H_{j0}^\beta+[i=0]\,z\,H_{j1}^\beta .
+\]
+Solving these $2$ linear systems gives
+\begin{equation}\label{eq:hsol}
+\begin{aligned}
+\Psi H_{00}^0&=1+2z^2+2z^3,&\Psi H_{00}^1&=z+z^2,&\Psi H_{10}^0&=1,&\Psi H_{10}^1&=2z^2+2z^3,\\
+\Psi H_{00}&=1+z+3z^2+2z^3,&\Psi H_{01}&=1+z,&\Psi H_{10}&=1+2z^2+2z^3,&\Psi H_{11}&=1.
+\end{aligned}
+\end{equation}
+
+We read a run away from the double or triple next to it, as $w_1w_2\cdots w_n$
+with $n\ge1$. Put
+\begin{equation}\label{eq:runs}
+J_{ij}=zH_{ij}\qquad(i,j\in\{0,1\}).
+\end{equation}
+Then $J_{00}$ counts the restricted runs whose first letter $w_1$ is a given
+outer letter, and $J_{01}$ counts those with $w_1=b$, since a missing letter
+before $w_1$ restricts as little as a letter of type $0$. Likewise $J_{10}$ and
+$J_{11}$ count the same runs under the extra condition that $w_2$, if present,
+is outer, which is what a letter $b$ before $w_1$ would impose.
+
+\subsection{\texorpdfstring{The class $X$}{The class X}}
+
+We show that
+\begin{equation}\label{eq:GXruns}
+G_X(z)=z\bigl(1+4J_{10}+2J_{11}+2J_{10}^2+J_{11}^2\bigr),
+\end{equation}
+and~\eqref{eq:GX} follows from~\eqref{eq:hsol} and~\eqref{eq:runs}. Write the
+word as $UXW$. Both runs are restricted. The failing windows $bsX$ and $Xsb$ of
+Table~\ref{tab:windows} say that the second letter from $X$ is outer. The window
+centered on $X$ allows the neighbor pairs $ac$, $ca$, and $bb$, and there is no
+such window when $X$ is at an end of the word. So a run on one side only
+contributes $2J_{10}+J_{11}$, for either side, and runs on both sides
+contribute $2J_{10}^2+J_{11}^2$.
+
+\subsection{\texorpdfstring{The class $AB$}{The class AB}}
+
+Write a word of the class $AB$ as $UAVBW$. For a letter $t$ next to $A$ in
+$V$, let $\lambda_t$ count the strings $U$ that are allowed, including the
+empty one. For a letter $t$ next to $B$ in $V$, let $\mu_t$ count the strings
+$W$ that are allowed. By Table~\ref{tab:windows}, the window $bsA$ makes the
+second letter of $U$ from $A$ outer, and nothing restricts the second letter of
+$W$. The windows centered on $A$ allow the letters $a,b,c$ before $At$ for
+$t=a$, only $a$ for $t=b$, and $a,c$ for $t=c$. The windows centered on $B$
+allow only $c$ after $tB$ for $t=a$, the letters $b,c$ for $t=b$, and $a,b$
+for $t=c$. Hence
+\begin{equation}\label{eq:lr}
+\begin{aligned}
+(\lambda_a,\lambda_b,\lambda_c)&=(1+2J_{10}+J_{11},\ 1+J_{10},\ 1+2J_{10}),\\
+(\mu_a,\mu_b,\mu_c)&=(1+J_{00},\ 1+J_{00}+J_{01},\ 1+J_{00}+J_{01}).
+\end{aligned}
+\end{equation}
+We show that
+\begin{equation}\label{eq:GAB}
+\begin{aligned}
+G_{AB}(z)={}&z^2(1+2J_{10})(1+J_{00}+J_{01})+z^3(\lambda_a\mu_a+\lambda_b\mu_b+\lambda_c\mu_c)\\
+&+z^4\sum_{\sigma\in\{0,1\}}\bar\lambda_\sigma\bigl(H^0_{\sigma0}\,(\mu_a+\mu_c)+2H^1_{\sigma0}\,\mu_b\bigr),
+\end{aligned}
+\end{equation}
+where $\bar\lambda_0=\lambda_a+\lambda_c$ and $\bar\lambda_1=\lambda_b$.
+Substituting~\eqref{eq:hsol} and~\eqref{eq:runs} and expanding then
+gives~\eqref{eq:PB}.
+
+We sum over the first and the last letter of $V=v_1\cdots v_k$, and we split by
+the length $k$. For $k=0$ the windows $sAB$ and $ABt$ of
+Table~\ref{tab:windows} require $s\ne b$ and $t\ne a$, which gives the first
+term. For $k=1$ the window $Av_1B$ passes, and the windows centered on $A$ and
+$B$ give $\lambda_t\mu_t$ for $v_1=t$.
+
+Let $k\ge2$. The window $Av_1v_2$ makes $v_2$ outer, and the window
+$v_{k-1}v_kB$ passes. So $V$ is a restricted string whose second letter is
+outer, and its weight is $\lambda_{v_1}\mu_{v_k}$. Let $\sigma$ be the type of
+$v_1$. Summing $\lambda_{v_1}$ over the letters $v_1$ of type $\sigma$ gives
+$\bar\lambda_\sigma$. The string $v_3\cdots v_k$ follows $2$ letters of types
+$\sigma$ and $0$. If it is empty, then $v_k=v_2$ is outer and the $2$ choices
+give $\mu_a+\mu_c$. If it is not empty and $v_k$ is outer, there are $2$ choices
+for $v_2$, and $H^0_{\sigma0}$ counts each string $v_3\cdots v_{k-1}$ twice,
+once for each $v_k$. So the weight is again $H^0_{\sigma0}(\mu_a+\mu_c)$. If
+$v_k=b$, the $2$ choices for $v_2$ give $2H^1_{\sigma0}\mu_b$. This
+proves~\eqref{eq:GAB}.

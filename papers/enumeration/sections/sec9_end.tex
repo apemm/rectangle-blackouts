@@ -1,17 +1,31 @@
-\section{Open questions}\label{sec:open}
+\section{A remark on A338885 and open questions}\label{sec:open}
+
+\begin{remark}[the largest entry in each row of \seqnum{A338885}]\label{cor:oeisconj}
+Row $n$ of Kagey's triangle \seqnum{A338885} lists all $k$ such that some tilted
+lattice rectangle touches all $4$ sides of an $n\times k$ rectangle. For every
+$n\ge2$ the largest such $k$ is \seqnum{A033638}$(n)=q_n+1$, as Kagey conjectured in the entry.
+In~\eqref{eq:tilt-param} the bounding box has height $\eta_1+\eta_2=n$ and
+width $k=\xi_1+\xi_2$, and as in Lemma~\ref{lem:span},
+$k\le\eta_1\eta_2+1\le\lfloor n^2/4\rfloor+1$. For equality take
+$\eta_1=\lfloor n/2\rfloor$, $\eta_2=\lceil n/2\rceil$, and the perpendicular
+sides $(1,-\eta_1)$ and $(\eta_1\eta_2,\eta_2)$.
+\end{remark}
+
+The counts of maximum blackouts of the $3\times m$ grid up to symmetry are
+\seqnum{A401226}. We end with $3$ questions.
 
 \begin{enumerate}[(1),leftmargin=*]
-\item What is the rational series $\sum_m a_5(m)z^m$, and what is the growth rate
-of $a_5(m)$?
-\item Is $a_h(m)\sim c_h\,m^{q_h}\rho_h^m$ for every $h$, as it is for $2\le h\le4$?
-\item Remark~\ref{cor:oeisconj} settles the largest entry in each row of
-\seqnum{A338885}. Is its smallest entry in row $n$ equal to
-\seqnum{A228286}$(n)$, as conjectured there?
+\item Is $a_h(m)\sim\gamma_h\,m^{q_h}\rho_h^m$ for every $h$, as it is for
+$2\le h\le4$?
+\item What is the rational generating function $\sum_m a_5(m)z^m$, and what is
+the growth rate of $a_5(m)$?
+\item Is the smallest entry in row $n$ of \seqnum{A338885} equal to
+\seqnum{A228286}$(n)$, as conjectured in that entry?
 \end{enumerate}
 
 \section{Acknowledgments}\label{sec:ack}
 
 I thank Peter Kagey for posing the problem, and for discussing its early stages
-with me, including the uniqueness of the $5\times5$ optimum and the first
+with me, including the uniqueness of the $5\times5$ maximum blackout and the first
 graph-theoretic approach to the narrow grids. The design of Figure~\ref{fig:game} follows the figure in his posting of
 Problem 001~\cite{kagey001}.
