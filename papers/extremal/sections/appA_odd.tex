@@ -1,0 +1,93 @@
+\section{Odd heights}\label{sec:appendix}
+
+We prove Proposition~\ref{prop:polylog} for odd $h$, which completes the proof of
+Theorem~\ref{thm:threshold}(b).
+For odd $h$ the reflection $\rho(x,j)=(x,h+1-j)$ of the rows maps parity edges to parity
+edges and obstructions to obstructions. We use the sea rows $1$ and $g_1=h-1$, the sea rows
+$1$ and $g_2=h-3$, and their images under $\rho$, and we put $g_3=h-1$ and $g_4=h-3$.
+
+\begin{lemma}[four blocks]\label{lem:families}
+Let $h\ge9$ be odd and let $\mathcal F$ be a set of parity edges.
+\begin{enumerate}[(a)]
+\item There is a partition of $\mathcal F$ into sets $\mathcal E_1,\dots,\mathcal E_4$,
+some of which may be empty, such that the edges of $\mathcal E_i$ are good for $g_i$ for
+$i\le2$, and the edges of $\rho(\mathcal E_i)$ are good for $g_i$ for $i\ge3$.
+\item Put $\mathcal E_i'=\mathcal E_i$ for $i\le2$ and $\mathcal E_i'=\rho(\mathcal E_i)$
+for $i\ge3$. Suppose that for each $i$ there are an integer $N_i\ge1$ and columns in
+$\{1,\dots,N_i\}$ for the edges of $\mathcal E_i'$ such that no subset of $\mathcal E_i'$
+is bad for the sea rows $1$ and $g_i$. Then for every $m\ge N_1+N_2+N_3+N_4+24W_h$ there
+is a valid blackout of the $h\times m$ grid with $m+|\mathcal F|$ points.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Both $g=h-1$ and $g=h-3$ are even and satisfy $2g-1>h$, since $h\ge9$. We show that
+for every parity edge $e=\{r,s\}$, with $r$ odd, one of $e$ and $\rho(e)$ is
+good for $h-1$ or for $h-3$. For $g=h-1$, Definition~\ref{def:good} only involves $j=1$.
+So $e$ is good for $h-1$ unless $r=h$, or $r\ge3$ and $h-r$ is a perfect square, where
+$h-r$ is even. Suppose that $h-r=4\mu^2$ with $\mu\ge1$ and that $s\le h-3$. Then $e$ lies
+in the rows $1$ to $h-3$, and for $g=h-3$ the numbers $j(g-r+j)$ with $j=1,2,3$ are
+\[
+ 4\mu^2-2,\qquad 2(4\mu^2-1),\qquad 12\mu^2 .
+\]
+The first 2 are even and not divisible by $4$, and the third is 3 times a square. None is a
+perfect square, so $e$ is good for $h-3$. This leaves the edges with $r=h$ and the edges
+with $r=h-4\mu^2\ge3$ and $s=h-1$. If $r=h$, then $\rho(e)$ has the odd row $1$ and is good
+for $h-1$. In the last case $\rho(e)=\{1+4\mu^2,2\}$, where $1+4\mu^2\le h-2$. If
+$h-1-4\mu^2$ is not a perfect square, then $\rho(e)$ is good for $h-1$. Otherwise
+$h-(1+4\mu^2)=4\mu'^2$ with $\mu'\ge1$, and $\rho(e)$ is good for $h-3$ by the computation
+above.
+
+(b) Let $X_e\in\{1,\dots,N_i\}$ be the column of $e\in\mathcal E_i$ for $i\le2$, and the
+column of $\rho(e)$ for $i\ge3$. Define
+\[
+ s_1=1,\qquad s_{i+1}=s_i+N_i+8W_h,\qquad z=s_3-4W_h ,
+\]
+and define a blackout $Z$ of the strip as follows.
+\begin{itemize}
+\item For $e\in\mathcal E_i$, column $x_e=s_i-1+X_e$ is a double on $e$.
+\item For $e\in\mathcal E_i$ with $i\le2$ and $a\in A_e$, column $x_e+a$ is a singleton in
+row $1$ if $a<0$, and in row $g_i$ if $a>0$.
+\item For $e\in\mathcal E_i$ with $i\ge3$ and $a\in A_{\rho(e)}$, column $x_e+a$ is a
+singleton in row $h$ if $a<0$, and in row $h+1-g_i$ if $a>0$.
+\item Every other column $x$ is a singleton in row $1$ if $x<z$, and in row $h$
+if $x\ge z$.
+\end{itemize}
+Put $U_i=[s_i-2W_h,\,s_i+N_i-1+2W_h]$ and $I_i=[s_i-4W_h,\,s_i+N_i-1+4W_h]$. By
+Lemma~\ref{lem:onedouble}(a), the columns in the first 3 items for $\mathcal E_i$ lie in
+$U_i$. The intervals $I_1,\dots,I_4$ are disjoint, the intervals $I_1$ and $I_2$ lie to the
+left of column $z$, and $I_3$ and $I_4$ start at column $z$ or later. Hence $Z$ is well
+defined, and in the columns of $I_i$ it satisfies the hypotheses of Lemma~\ref{lem:block}
+for $i\le2$. For $i\ge3$ the reflected blackout $\rho(Z)$ satisfies them.
+
+We show that $Z$ contains no obstruction $Q$. By Lemma~\ref{lem:obswidth}, $Q$ lies in
+$2W_h+1$ consecutive columns. If $Q$ has a point in a column of some $U_i$, then $Q$ lies in
+the columns of $I_i$, which contradicts Lemma~\ref{lem:block} for $Z$ or for $\rho(Z)$.
+Otherwise every point of $Q$ lies in row $1$ and in a column $x<z$, or in row $h$ and in a
+column $x\ge z$. These points form a chain, so $Q$ is not a corner triple or a mixed
+quadruple by Lemma~\ref{lem:chain}. It is not a rival pair by Lemma~\ref{lem:rival}.
+
+All doubles of $Z$ lie in the columns $1$ to $s_4+N_4-1=N_1+N_2+N_3+N_4+24W_h$. For $m$ at
+least this number let $S$ be the set of points of $Z$ in the columns $1$ to $m$. Every
+column of $S$ is a singleton or a double, and the row pairs of the doubles are the edges of
+$\mathcal F$, so $|S|=m+|\mathcal F|$, and $S$ is valid by Lemma~\ref{lem:reduction}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:polylog} for odd $h$]
+Let $\mathcal F$ be the set of all parity edges, with the partition of
+Lemma~\ref{lem:families}(a). Fix $i$, and write $g=g_i$. The edges of $\mathcal E_i'$ are
+good for $g$. We place the normal ones by classes as in the proof for even $h$, in
+intervals of the lengths $\lceil c_2(w^2n_w+h^2\lambda_h^9)\rceil$. If some edges of
+$\mathcal E_i'$ are not normal, there are at most $7h$ of them, and Lemma~\ref{lem:placement}
+places them in one more interval of length $\lceil7c_0h\,\tmax(h)^2\rceil$. We put $8W_h$
+columns between consecutive intervals, so by Lemma~\ref{lem:separation} no subset of
+$\mathcal E_i'$ is bad. Let $N_i$ be the last column of the last interval, or $N_i=1$ if
+$\mathcal E_i$ is empty. The weights for the sea rows $1$ and $g$ are defined for all
+parity edges, so the estimate in the proof for even $h$ gives
+\[
+ N_i\le c_3\,h^2\lambda_h^{15}+7c_0h\,\tmax(h)^2+1+2h^2 .
+\]
+By~\cite[Theorem~315]{hardywright2008} there is a constant $K$ with
+$\tau(k)\le Kk^{1/4}$, so $\tmax(h)^2\le K^2h$. Now Lemma~\ref{lem:families}(b) gives the
+claim, with a larger constant $c_3$.
+\end{proof}

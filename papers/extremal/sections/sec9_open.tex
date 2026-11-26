@@ -1,16 +1,33 @@
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}[(1),leftmargin=*]
-\item \emph{The order of the threshold.} Theorem~\ref{thm:threshold} gives
-$q_h\le m_h\le h^{2+o(1)}$. Is $m_h=O(h^2)$? The known values are $m_4=6$, $m_5=8$, and
-$m_6=15$, and $m_7\le21$. What is $m_7$, and what is $f(7,m)$ for
-$9\le m\le20$?
-\item \emph{A lower bound.} The bound $m_h\ge q_h$ only counts the doubles. Is there a
-constant $c>1$ with $m_h\ge c\,q_h$ for all large $h$? Does $m_h/q_h$ tend to infinity?
+\item \emph{The order of the threshold.} Is $m_h=O(h^2)$? Our method does not give this,
+since every class of doubles gets an interval of more than $h^2$ columns besides its
+separator, and we bound the number of classes only by a multiple of $\log h$. The first height with unknown $m_h$ is $h=7$,
+where $13\le m_7\le21$.
+\item \emph{Windows.} Is $w(h)\le h$ for every $h\ge4$?
+\begin{conjecture}\label{conj:window}
+For every $h\ge4$ we have $w(h)=h$.
+\end{conjecture}
+By Proposition~\ref{prop:wvalues} this holds for $h\le12$, and it would give
+$m_h\ge q_h+h/4-O(1)$. Any bound $w(h)<q_h$ would give $m_h>q_h$, which we do not know for
+$h\ge13$. There is a version without the ends of the window. Call a set $P$ as in
+Definition~\ref{def:window} an \emph{interior window} if it satisfies (i) and (ii) and no
+3 points of $P$ are corners of a tilted rectangle whose fourth corner has a row from $1$
+to $h$, in any column. Let $w_{\mathrm{int}}(h)$ be the largest width of an interior
+window. The staircase with the points $(x,x)$ and $(x,x+1)$ for $1\le x\le h-1$ contains
+no 3 corners of a tilted rectangle at all, so $w_{\mathrm{int}}(h)\ge h-1$. The middle
+$k$ columns of a window of width $3k-2$ form an interior window, since the fourth corner
+of 3 points in these columns lies in a column of the window, so
+$w(h)\le3\,w_{\mathrm{int}}(h)$. A computer search without proof certificates finds
+$w_{\mathrm{int}}(h)=h-1$ for $5\le h\le11$. Is $w_{\mathrm{int}}(h)\le h-1$ for every
+$h\ge5$? This would give $m_h\ge q_h+h/12-O(1)$.
 \item \emph{Monotonicity.} Is $f(h,m+1)\ge f(h,m)+1$ for all $h\ge2$ and $m\ge3$? It would
-imply that the widths with $f(h,m)=m+q_h$ are exactly the widths $m\ge m_h$. We could not even prove that $f(h,m)$ is
-nondecreasing in $m$.
-\item \emph{Square grids.} What is the order of growth of $f(n,n)$, between $n^{6/5-o(1)}$
-and $n^{4/3}$? Theorem~\ref{thm:small} gives $f(n,n)\le2n$ for $n\le7$. What is the first
-$n$ with $f(n,n)>2n$?
+imply that the widths with $f(h,m)=m+q_h$ are the widths $m\ge m_h$. We could not even
+prove that $f(h,m)$ is nondecreasing in $m$.
+\item \emph{Square grids.} What is the order of growth of $f(n,n)$? For $n\ge3$,
+Lemma~\ref{lem:girth} and a bound of Neuwirth~\cite[Corollary~16]{neuwirth2001} give
+$f(n,n)<n^{4/3}+\tfrac23\,n$, which is the right order for axis-aligned rectangles
+alone~\cite{benson1966}. We know $f(n,n)\le2n$ for $n\le7$ and $f(8,8)\ge17$
+(Theorem~\ref{thm:small} and Section~S2 of the supplement).
 \end{enumerate}

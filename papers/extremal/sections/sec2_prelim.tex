@@ -1,22 +1,27 @@
 \section{Definitions and a criterion for validity}\label{sec:prelim}
 
+We fix the notation and then show that 2 rectangles with the same white corners leave one
+of 3 traces in the blackout, which are a short cycle in the row-column graph, a tilted
+rectangle with 3 black corners, and a black mixed pair (Lemma~\ref{lem:criterion}). Every
+construction in this paper is checked against these 3 traces.
+
 The $h\times m$ grid has $h$ rows and $m$ columns. The point $(i,j)$ lies in column $i$
 and row $j$, and $(1,1)$ is the top left point (Figure~\ref{fig:game}). A \emph{rectangle}
 has 4 grid points as corners and positive area, and $C(R)$ is the corner set of $R$. A
 rectangle is \emph{axis-aligned} if its sides follow the grid lines, and \emph{tilted}
-otherwise. A \emph{blackout} is a set $S$ of grid points, which we call black. The other
-points are white. The \emph{presentation} of a rectangle $R$ is the set $C(R)\setminus S$
-of its white corners. Column $i$ has the set $B_i=\{j:(i,j)\in S\}$ of \emph{black rows}.
-It is \emph{empty}, a \emph{singleton}, or a \emph{double} when $|B_i|$ is $0$, $1$, or
-$2$.
+otherwise. A \emph{blackout} is a set $S$ of grid points, which we call black, and the
+other points are white. The \emph{presentation} of a rectangle $R$ is the set
+$C(R)\setminus S$ of its white corners, which is what the game master tells us. Column $i$
+has the set $B_i=\{j:(i,j)\in S\}$ of \emph{black rows}, and it is \emph{empty}, a
+\emph{singleton}, or a \emph{double} when $|B_i|$ is $0$, $1$, or $2$.
 
 \begin{definition}\label{def:valid}
 A blackout $S$ is \emph{valid} if distinct rectangles have distinct presentations. We write
 $f(h,m)$ for the largest size of a valid blackout of the $h\times m$ grid.
 \end{definition}
 
-Transposing the grid gives $f(h,m)=f(m,h)$. A grid with 1 row has no rectangles, so
-$f(1,m)=m$. The $2\times2$ grid has 1 rectangle, so $f(2,2)=4$.
+Transposing the grid gives $f(h,m)=f(m,h)$. A grid with 1 row has no rectangles and the
+$2\times2$ grid has 1 rectangle, so $f(1,m)=m$ and $f(2,2)=4$.
 
 \begin{lemma}\label{lem:diff}
 Two rectangles $R_1$ and $R_2$ have the same presentation if and only if the set
@@ -25,8 +30,8 @@ valid.
 \end{lemma}
 
 \begin{proof}
-The 2 presentations agree exactly when every point that lies in just one of the sets
-$C(R_1)$ and $C(R_2)$ belongs to $S$.
+The 2 presentations agree when every point that lies in just one of the sets $C(R_1)$ and
+$C(R_2)$ is black, and only then.
 \end{proof}
 
 \begin{lemma}\label{lem:threecorners}
@@ -39,6 +44,10 @@ Three corners form a right triangle. Its right angle is at the corner $x$ adjace
 other 2 corners $y$ and $z$, and the fourth corner is $y+z-x$.
 \end{proof}
 
+Two rectangles with 2 common corners $p$ and $q$ come in 3 kinds, since $pq$ is a side or
+a diagonal of each. The next lemma treats the 2 kinds in which $pq$ plays the same role in
+both.
+
 \begin{lemma}\label{lem:compress}
 Let the rectangles $R_1\ne R_2$ have exactly 2 common corners $p$ and $q$. If $pq$ is a
 side of both or a diagonal of both, then $C(R_1)\triangle C(R_2)$ is the corner set of a
@@ -46,15 +55,21 @@ rectangle.
 \end{lemma}
 
 \begin{proof}
-Suppose first that $pq$ is a side of both. Then the other corners are $p+u,q+u$ and
-$p+v,q+v$, where $u\ne v$ are nonzero and perpendicular to $q-p$. These 4 points form a
-rectangle with sides $q-p$ and $v-u$. Suppose now that $pq$ is a diagonal of both, with
-midpoint $o$. Then the other corners are $o\pm u$ and $o\pm v$ with $|u|=|v|$ and
-$v\ne\pm u$. The segments from $o-u$ to $o+u$ and from $o-v$ to $o+v$ have the same
-midpoint and the same length. Hence they are the diagonals of a rectangle.
+Two segments with the same midpoint and the same length are the diagonals of a rectangle,
+and 2 translates of one segment by vectors perpendicular to it are opposite sides of a
+rectangle. Suppose first that $pq$ is a side of both. Then the other corners are $p+u,q+u$
+and $p+v,q+v$, where $u\ne v$ are nonzero and perpendicular to $q-p$, so these 4 points
+form a rectangle with sides $q-p$ and $v-u$. Suppose now that $pq$ is a diagonal of both,
+with midpoint $o$. Then the other corners are $o\pm u$ and $o\pm v$ with $|u|=|v|$ and
+$v\ne\pm u$, so the segments from $o-u$ to $o+u$ and from $o-v$ to $o+v$ are the diagonals
+of a rectangle.
 \end{proof}
 
 \subsection{Tilted rectangles}
+
+We describe a tilted rectangle by its leftmost corner and the 2 sides from it. The bound on
+its horizontal extent in Lemma~\ref{lem:span} is the reason why far apart columns do not
+interact.
 
 \begin{lemma}\label{lem:leftmost}
 A tilted rectangle $R$ has a unique corner $\ell=(x,r)$ in its smallest column. The sides
@@ -75,7 +90,7 @@ points up and the other down, which gives~\eqref{eq:tilt-param} and $ac=bd$. The
 statement follows from~\eqref{eq:tilt-param}.
 \end{proof}
 
-We call $a+c$ the \emph{span} of $R$.
+We call $a+c$ the \emph{span} of $R$, and we put $W_h=1+\lfloor(h-1)^2/4\rfloor$.
 
 \begin{lemma}\label{lem:span}
 Every tilted rectangle on $h$ rows has span $a+c\le W_h$.
@@ -97,17 +112,17 @@ Let $R$ be a tilted rectangle of the $h\times m$ grid.
 
 \begin{proof}
 (F1) follows from Lemma~\ref{lem:leftmost}, since a corner in row $1$ lies in the smallest
-row of $R$. (F3) holds because a vertical or a horizontal side would make $R$
-axis-aligned. For (F2), suppose that the 2 corners are adjacent. The other 2 corners are
-their translates by a nonzero vector $n=(n_1,n_2)$ perpendicular to the side. Staying in
-the grid requires $n_2\ge0$ at row $1$ and $n_2\le0$ at row $h$. Hence $n$ is horizontal
-and the side is vertical, a contradiction.
+row of $R$. (F3) holds since a vertical or a horizontal side would make $R$ axis-aligned.
+For (F2), suppose that the 2 corners are adjacent. The other 2 corners are their translates
+by a nonzero vector $n=(n_1,n_2)$ perpendicular to the side. Staying in the grid requires
+$n_2\ge0$ at row $1$ and $n_2\le0$ at row $h$, so $n$ is horizontal and the side is
+vertical, a contradiction.
 \end{proof}
 
 \subsection{Mixed pairs}
 
-By Lemma~\ref{lem:compress}, the remaining way for 2 rectangles to share 2 corners is the
-following.
+Lemma~\ref{lem:compress} leaves one way for 2 rectangles to share 2 corners, in which the
+segment between the common corners is a side of one rectangle and a diagonal of the other.
 
 \begin{definition}\label{def:mixed}
 A \emph{mixed pair} is a pair $(R_1,R_2)$ of rectangles with exactly 2 common corners $p$
@@ -138,11 +153,43 @@ a nonzero integer vector $n$ such that
 \end{lemma}
 
 \begin{proof}
-Name the common corners so that $p=A+n$ and $q=B+n$. Then $n$ is a nonzero integer vector
-perpendicular to the side $AB$. The diagonals $pq$ and $CD$ of $R_2$ have the same midpoint
-and the same length, which gives the next 2 equations. If $D-C=\pm(B-A)=\pm(q-p)$, then
-$\{C,D\}=\{p,q\}$.
+The side $pq$ of $R_1$ is the translate of the opposite side $AB$ by a nonzero integer
+vector $n$ perpendicular to $AB$, and we name the common corners so that $p=A+n$ and
+$q=B+n$. The diagonals $pq$ and $CD$ of $R_2$ have the same midpoint and the same length,
+which gives the next 2 equations. If $D-C=\pm(B-A)=\pm(q-p)$, then $\{C,D\}=\{p,q\}$.
 \end{proof}
+
+\subsection{Axis-aligned rectangles and the criterion}
+
+The \emph{row-column graph} $G_S$ of a blackout $S$ is the bipartite graph on the rows
+$r_1,\dots,r_h$ and the columns $c_1,\dots,c_m$ that joins $r_j$ to $c_i$ when the point
+$(i,j)$ is black. We call $S$ \emph{axis-valid} if distinct axis-aligned rectangles have
+distinct presentations. The next lemma turns this into a condition on $G_S$.
+
+\begin{lemma}\label{lem:girth}
+If $G_S$ has no cycle of length $4$ or $6$, then $S$ is axis-valid. The converse holds for
+$m\ge3$.
+\end{lemma}
+
+\begin{proof}
+Let $R_1\ne R_2$ be axis-aligned with the same presentation, so that
+$C(R_1)\triangle C(R_2)\subseteq S$. They cannot share opposite corners. Hence their common
+corners lie in one row or in one column, and by symmetry we can assume that they lie in one
+row $a$. With no common corner, $R_1$ is fully black, which gives a cycle of length $4$.
+With 2 common corners $(x,a)$ and $(y,a)$, the other rows $b\ne c$ of $R_1$ and $R_2$ give
+the cycle $r_b\,c_x\,r_c\,c_y$. With just 1 common corner $(x,a)$, write
+$R_1=\{x,y\}\times\{a,b\}$ and $R_2=\{x,z\}\times\{a,c\}$. Then $y\ne z$ and $b\ne c$, and
+the 6 black points give the cycle $r_a\,c_y\,r_b\,c_x\,r_c\,c_z$.
+
+Conversely, let $m\ge3$. A cycle $r_j\,c_i\,r_{j'}\,c_{i'}$ gives the rectangles
+$\{i,w\}\times\{j,j'\}$ and $\{i',w\}\times\{j,j'\}$ for a third column $w$, and both show
+only their white corners in column $w$. A cycle $r_a\,c_x\,r_b\,c_y\,r_c\,c_z$ gives the
+rectangles $\{x,y\}\times\{a,b\}$ and $\{y,z\}\times\{a,c\}$, which are black except
+possibly at their common corner $(y,a)$.
+\end{proof}
+
+The criterion sorts 2 rectangles with the same presentation by their number of common
+corners, which is at most 2 by Lemma~\ref{lem:threecorners}.
 
 \begin{lemma}[criterion]\label{lem:criterion}
 Let $S$ be a blackout of the $h\times m$ grid. Suppose that
@@ -155,15 +202,19 @@ Then $S$ is valid.
 \end{lemma}
 
 \begin{proof}
-Suppose that $R_1\ne R_2$ have the same presentation. By Lemma~\ref{lem:diff}, the set
-$D=C(R_1)\triangle C(R_2)$ is black. By (i) and Lemma~\ref{lem:girth} below, whose proof
-does not use this lemma, the rectangles are not both axis-aligned. By
-Lemma~\ref{lem:threecorners} they have at most 2 common corners. With no common corner,
-both rectangles are fully black. With 1 common corner, both have 3 black corners. One of
-them is tilted, so both cases contradict (ii). Suppose finally that they have 2 common
-corners $p$ and $q$. If $pq$ is a side of both or a diagonal of both, then $D$ is the
-corner set of a rectangle $R_3$ by Lemma~\ref{lem:compress}, and $R_3$ is fully black. If
-$R_3$ is tilted, this contradicts (ii). If $R_3$ is axis-aligned, its corners give a cycle
-of length $4$ in $G_S$, which contradicts (i). Otherwise $(R_1,R_2)$ or $(R_2,R_1)$ is a
-mixed pair with support $D$, which contradicts (iii).
+Suppose that $R_1\ne R_2$ have the same presentation, so the set
+$C(R_1)\triangle C(R_2)$ is black by Lemma~\ref{lem:diff}. By (i) and
+Lemma~\ref{lem:girth}, the rectangles are not both axis-aligned. With no common corner,
+both rectangles are fully black, and with 1 common corner, both have 3 black corners. One
+of them is tilted, so both cases contradict (ii). Suppose finally that they have 2 common
+corners $p$ and $q$. If $pq$ is a side of both or a diagonal of both, then
+$C(R_1)\triangle C(R_2)$ is the corner set of a fully black rectangle $R_3$ by
+Lemma~\ref{lem:compress}. If $R_3$ is tilted, this contradicts (ii), and if $R_3$ is
+axis-aligned, its corners give a cycle of length $4$ in $G_S$, which contradicts (i).
+Otherwise $(R_1,R_2)$ or $(R_2,R_1)$ is a mixed pair with a black support, which
+contradicts (iii).
 \end{proof}
+
+The conditions (ii) and (iii) are not necessary. For example, a valid blackout can contain
+3 corners of a tilted rectangle, as the blackout of Proposition~\ref{prop:four} does for
+$m=6$.

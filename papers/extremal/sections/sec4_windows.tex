@@ -1,0 +1,118 @@
+\section{Windows and the lower bound}\label{sec:windows}
+
+Why should equality need more than $q_h$ columns? By Theorem~\ref{thm:equality}, a valid
+blackout with $m+q_h$ points and $m=q_h$ would consist of doubles only. We show that
+doubles cannot stand next to each other for long. A run of consecutive doubles contains
+no 3 corners of a tilted rectangle of the run, and the longest set of columns with this
+property is the quantity $w(h)$ of the lower bound.
+
+\begin{definition}\label{def:window}
+Let $h\ge4$, and let $(\mathcal A,\mathcal B)$ be a partition of the rows $1,\dots,h$ with
+$|\mathcal A|=\lceil h/2\rceil$ and $|\mathcal B|=\lfloor h/2\rfloor$. A \emph{window} of
+width $k$ is a set $P$ of $2k$ points of the $h\times k$ grid with the following 3
+properties.
+\begin{enumerate}[(i)]
+\item Every column contains 2 points of $P$, one in a row of $\mathcal A$ and one in a row
+of $\mathcal B$.
+\item The $k$ row pairs of the columns are distinct.
+\item Every tilted rectangle of the $h\times k$ grid has at most 2 corners in $P$.
+\end{enumerate}
+We write $w(h)$ for the largest width of a window, over all such partitions. By (ii) we have
+$w(h)\le q_h$.
+\end{definition}
+
+A window is a necessary local condition. It asks nothing of the mixed pairs or of the
+columns outside the run.
+
+\begin{theorem}[lower bound]\label{thm:window}
+Let $h\ge4$ and $m\ge3$ with $f(h,m)=m+q_h$. Then
+\[
+ m\ \ge\ q_h+\Bigl\lfloor\frac{q_h-1}{w(h)}\Bigr\rfloor .
+\]
+Hence $m_h\ge q_h+\lfloor(q_h-1)/w(h)\rfloor$ for every $h\ge4$.
+\end{theorem}
+
+We show that every run of doubles in a valid blackout with $m+q_h$ points is a window, so
+it has at most $w(h)$ columns, and then we count the singletons between the runs.
+Property (iii) has 2 parts. A tilted rectangle with 3 black corners and a white corner in
+a double shows the same white corner as an axis-aligned rectangle, since every row pair
+across the 2 parts is taken by some double. A tilted rectangle with 4 black corners is
+excluded by the next lemma, which holds for every valid blackout.
+
+\begin{lemma}\label{lem:fullyblack}
+Let $h\ge4$ and $m\ge4$. In a valid blackout of the $h\times m$ grid, no tilted rectangle has
+4 black corners.
+\end{lemma}
+
+\begin{proof}
+Let $R$ be a tilted rectangle with black corners and diagonals $XZ$ and $YV$. In each case we
+give 2 distinct rectangles of the grid whose corner sets have the symmetric difference
+$C(R)$, so they have the same presentation by Lemma~\ref{lem:diff}.
+
+Suppose first that a diagonal, say $XZ$, is not parallel to an axis. Let $E$ and $F$ be the
+other 2 corners of the axis-aligned rectangle $R_1$ with the opposite corners $X$ and $Z$.
+They are grid points. The segments $XZ$, $YV$ and $EF$ have the same midpoint and the same
+length, and $\{E,F\}\ne\{Y,V\}$ since $R$ is tilted. So $Y,E,V,F$ are the corners of a
+rectangle $R_2$ with the diagonals $YV$ and $EF$, and
+$C(R_1)\triangle C(R_2)=\{X,Y,Z,V\}$.
+
+Suppose now that both diagonals are parallel to the axes. Then $R$ is a square with the
+corners $o\pm(d,0)$ and $o\pm(0,d)$ for a grid point $o$ and an integer $d\ge1$. Let $d\ge2$.
+The points $o+(1-d,1)$ and $o+(1,1-d)$ lie on 2 opposite sides of $R$. The segment between
+them is parallel to the side from $o-(d,0)$ to $o-(0,d)$, and it cuts $R$ into 2 rectangles
+with the sides $(d,-d)$ and $(1,1)$, and $(d,-d)$ and $(d-1,d-1)$. The symmetric difference
+of their corner sets is $C(R)$. Let $d=1$. Since $m\ge4$ and $h\ge4$, there are signs
+$s,t\in\{1,-1\}$ such that $o+(2s,t)$ and $o+(s,2t)$ are grid points. Put $u=(s,t)$ and
+$v=(s,-t)$, and write the corners of $R$ as $z$, $z+u$, $z+v$, $z+u+v$ with $z=o-(s,0)$.
+The translate $R+u$ and the rectangle with the corners $z$, $z+2u$, $z+v$, $z+2u+v$ lie in
+the grid, and the symmetric difference of their corner sets is $C(R)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Let $S$ be a valid blackout with $m+q_h$ points. By Theorem~\ref{thm:equality}, $q_h$ columns
+are doubles, the other $m-q_h$ columns are singletons, and the row pairs of the doubles are
+the edges of a complete bipartite graph with parts $\mathcal A$ and $\mathcal B$ as in
+Definition~\ref{def:window}. Also $m\ge q_h\ge4$ by Corollary~\ref{cor:small-m}.
+
+No tilted rectangle $R$ has 3 black corners and a white corner in a double. Let the white
+corner be $(x,\rho)$, and let $(x,\sigma)$ be the black point of column $x$ whose row is in
+the other part. Some double $z\ne x$ has the row pair $\{\rho,\sigma\}$. The axis-aligned
+rectangle $\{x,z\}\times\{\rho,\sigma\}$ then shows only the corner $(x,\rho)$, as $R$ does,
+which contradicts the validity of $S$. With Lemma~\ref{lem:fullyblack}, every tilted
+rectangle whose corners lie in doubles has at most 2 black corners.
+
+So every run of consecutive doubles is a window, and it has at most $w(h)$ columns. Hence
+there are at least $\lceil q_h/w(h)\rceil$ maximal runs. Consecutive maximal runs are
+separated by a singleton, so $m-q_h\ge\lceil q_h/w(h)\rceil-1=\lfloor(q_h-1)/w(h)\rfloor$.
+The last statement follows with $m=m_h$, since $m_h\ge q_h\ge4$.
+\end{proof}
+
+The bound improves on $m_h\ge q_h$ as soon as $w(h)<q_h$. We know $w(h)$ for 9 heights.
+
+\begin{proposition}\label{prop:wvalues}
+For every $h\ge4$ we have $w(h)\ge h$, and $w(h)=h$ for $4\le h\le12$.
+\end{proposition}
+
+\begin{proof}
+For even $h$ take the $h$ columns with the row pairs
+$\{1,2\},\{2,3\},\dots,\{h-1,h\},\{1,h\}$ in this order. For odd $h$ take the row pairs
+$\{1,h\},\{1,2\},\{2,3\},\dots,\{h-2,h-1\},\{1,h-1\}$. In both cases (i) and (ii) hold when
+the rows $1,2,\dots$ alternate between the 2 parts and, for odd $h$, the row $h$ is in the
+part that does not contain row $1$. All points except $(h,1)$ and $(1,h)$ lie on 2
+neighboring lines of direction $(1,1)$, and a short computation with dot products gives
+(iii). We give it in Section~S1 of the supplement. For $4\le h\le12$, the statement that a
+window of width $h+1$ exists, with the partition left free, is an unsatisfiable SAT instance
+with a checked LRAT certificate (Appendix~\ref{sec:verify}).
+\end{proof}
+
+The same instance for $h=13$ is also unsatisfiable, and its LRAT proof of $12$ GB was
+accepted by \texttt{lrat-check}. The second checker of Appendix~\ref{sec:verify} could not
+load a proof of this size, so we do not include $h=13$ in Proposition~\ref{prop:wvalues}.
+With this certificate, Theorem~\ref{thm:threshold}(a) gives $m_{13}\ge45$.
+
+With Theorem~\ref{thm:window} this gives
+\[
+ m_h\ \ge\ 4,\ 7,\ 10,\ 13,\ 17,\ 22,\ 27,\ 32,\ 38\qquad\text{for }h=4,5,\dots,12,
+\]
+while $q_h=4,6,9,12,16,20,25,30,36$. So $m_h>q_h$ for $5\le h\le12$, and $m_4=6>q_4$ by
+Theorem~\ref{thm:small}, while $m_5=8$ and $m_6=15$ show that the bound is not sharp.
