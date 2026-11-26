@@ -55,7 +55,74 @@ Mathlib `v4.33.1` (Lean `v4.33.1`).  All files compile with no `sorry`, no `axio
     doubles at least `2W_h + 2` columns apart, the blackout is valid and has `m + q` points.
     It is applied to `K_{⌊h/2⌋,⌈h/2⌉}`. `GeneralLocal.lean` holds the case analysis near one
     double.
-  - Not formalized: Lemma "leftmost corner" itself (only the row and span facts the collar
+  - `Problem001/Windows.lean` (proof): the steps of Proposition "window"
+    (`papers/extremal/drafts/window_conjecture.tex`). Lemma "fully black" (`tilt_not_subset`:
+    for `h, m ≥ 4` no tilted rectangle of the grid has four black corners under a valid
+    blackout), the three-black-corners step (`three_black_no_pair`: if a tilted rectangle shows
+    only `(x, ρ)`, no `σ ≠ ρ` and `z ≠ x` have `(x, σ)`, `(z, ρ)`, `(z, σ)` all black) and the
+    counting step (`runs_count`: `q` doubles with no `w + 1` in a row give
+    `m ≥ q + ⌊(q - 1)/w⌋`). `tilt_black_le_two` combines the first two, with the structure of
+    Theorem "equality" taken as hypotheses.
+  - `Problem001/Equality.lean` (proof): Theorem "equality" (`equality_structure`): for `h ≥ 4`,
+    `m ≥ 3` and an axis-valid `S ⊆ grid h m` with `m + ⌊h²/4⌋` points, every column has one or
+    two black rows, distinct doubles have distinct row pairs, and there is a set `A` of
+    `⌈h/2⌉` rows such that every double has one row in `A` and one outside, and every pair
+    `(r, s)` with `r ∈ A`, `s ∉ A` is the pair of a double. The equality case of Mantel's theorem
+    is Mathlib's `isTuranMaximal_iff_nonempty_iso_turanGraph` applied to the row graph of
+    `RowBound.lean`. Then `tilt_black_le_two_of_equality` (`tilt_black_le_two` without its two
+    structural hypotheses), the definition `IsWindow` of Definition "window", `window_of_run`
+    (a run of doubles, translated to columns `1..k`, is a window) and `window_lower_bound`
+    (Theorem "lower bound": if every window at height `h` has width at most `w ≥ 1`, a valid
+    blackout with `m + ⌊h²/4⌋` points has `m ≥ ⌊h²/4⌋ + (⌊h²/4⌋ - 1)/w`).
+  - `Problem001/WindowCNFGen.lean`, `Problem001/WindowCNF.lean` and
+    `Problem001/WindowCNFMain.lean` (definition, proof, and a program): the window CNF of
+    `research_archive/2026-11-15/scripts_window_sat/win.py` written in Lean. `windowCNF h k`
+    (core Lean only, in `WindowCNFGen.lean`) gives the clauses of `build(h, k)` with the
+    partition left free, in the same order and with the same variable numbers, including the
+    counter variables of PySAT's `CardEnc.equals` with `EncType.seqcounter` (PySAT 1.9: the
+    at-least half is the at-most counter on the negated inputs, and the counter variables are
+    numbered in order of first use). `windowCNF_satisfiable`: `IsWindow h k A P` implies
+    `Satisfiable (windowCNF h k)`. Its two steps are `seqAtMost_sat` (the counter variables set
+    to "at least `j` of the first `i` inputs" satisfy the counter clauses whenever at most `rhs`
+    inputs are true) and `rectList_tilt` (every entry of the rectangle list is a tilted rectangle
+    of the `h × k` grid). Then `no_window_of_unsat`, `width_le_of_unsat` (if
+    `windowCNF h (w + 1)` is unsatisfiable, every window has width at most `w`, through
+    `isWindow_restrict`) and `window_lower_bound_of_unsat` (`window_lower_bound` with that
+    hypothesis). `lake exe windowcnf OUTDIR 4 5 5 6 … 12 13` writes the DIMACS files.
+    For `(h, k) = (4, 5), …, (12, 13)` they are byte-identical to the files of `export_cnf.py`:
+    their SHA-256 hashes equal the `cnf_sha256` values in `window_certificates.json`. So the
+    LRAT proofs recorded there are proofs for the Lean-defined formula. What remains outside the
+    kernel is that the formula is unsatisfiable: the run of CaDiCaL's LRAT proofs through the
+    LRAT checkers, among them the compiled program built on
+    `Std.Tactic.BVDecide.LRAT.check`, on the printed files. The hash comparison itself also
+    rests on the compiled `windowcnf` program. The proofs, up to 1.46 GB, are not checked in
+    the kernel, so `w(h) = h` is still not a Lean theorem. The converse (a model gives a window)
+    is not proved.
+  - `Problem001/EqualityConverse.lean` (proof): the converse of Theorem "equality"
+    (`equality_converse`: for `S ⊆ grid h m`, conditions (a), (b), (c) as concluded by
+    `equality_structure` imply `AxisValid h m S`; the proof uses only (a), (b) and the
+    bipartition, through `axis_collision_cycle`, `axisValid_of_structure`), both directions
+    together for `m + ⌊h²/4⌋` points (`axisValid_iff_structure`), and Corollary "small m"
+    (`small_m_bound`: `h ≥ 4`, `3 ≤ m < ⌊h²/4⌋`, a valid blackout of the `h × m` grid has at most
+    `m + ⌊h²/4⌋ - 1` points; `m_h ≥ q_h` is not stated, since `m_h` is not defined here).
+  - `Problem001/ColumnLists.lean`, `SevenRows.lean`, `SixRows.lean` (kernel decision through
+    `boardOK`): the blackouts of Table S1 as lists of columns (`colsToPts`). Valid, with the
+    point counts: `7 × 7` (`14`), `7 × 8` (`16`) (`seven_lower_small`), `5 × 6`, `5 × 7`, `6 × 6`,
+    `6 × 7`, `6 × 9` (`small_lower_bounds`). The columns and `_card` theorems (number of points,
+    `⊆ grid`) are also given for `6 × 12`, `6 × 13`, `6 × 14`, `6 × 16`, `8 × 8` and for the
+    `7`-row boards `7 × 21`, …, `7 × 28`, `7 × 38`, but their validity is not proved: for these the
+    kernel decision through `boardOK` exceeded `6 GB` (checked with `lean -M 6144`, moduli
+    `31`, `53`, `101`, `211`, `1009`).
+  - `Problem001/SevenRowsCollar.lean` (proof): `collar_extend_left` (left padding with row `1`
+    or `h`, the analogue of `collar_extend`), and `seven_rows_large_of_test_board`: **if** the
+    test board `s7x38` (`S₂₈` with `W₇ = 10` singletons in row `7` on its left) is valid, then
+    `f(7, m) = m + 12` for every `m ≥ 28`. The validity of `s7x38` is the hypothesis and is
+    not proved here.
+  - Not formalized: the validity of the explicit blackouts named above whose kernel decision
+    exceeded the memory limit (so `f(7, m) = m + 12` for `m ≥ 21`, `f(6, m) ≥ m + 8` for
+    `12 ≤ m ≤ 14` and `f(8, 8) ≥ 17` are not Lean theorems), Lemma "sixbelow", the
+    spacing `W_h + 1` of Proposition "seas" (the development has `2W_h + 2`), the values of `w(h)`,
+    Lemma "leftmost corner" itself (only the row and span facts the collar
     proof uses), the rectangle counts, Sections 5–6, the generating functions, `f(5,5) ≤ 10`,
     and every SAT-based upper bound.
 

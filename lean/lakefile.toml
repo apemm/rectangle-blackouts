@@ -8,3 +8,7 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "KageyProblems"
+
+[[lean_exe]]
+name = "windowcnf"
+root = "KageyProblems.Problem001.WindowCNFMain"

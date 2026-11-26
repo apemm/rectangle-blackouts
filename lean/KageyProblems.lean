@@ -12,3 +12,11 @@ import KageyProblems.Problem001.Collar
 import KageyProblems.Problem001.CollarBoards
 import KageyProblems.Problem001.GeneralLocal
 import KageyProblems.Problem001.GeneralTheorem
+import KageyProblems.Problem001.Windows
+import KageyProblems.Problem001.Equality
+import KageyProblems.Problem001.WindowCNF
+import KageyProblems.Problem001.EqualityConverse
+import KageyProblems.Problem001.ColumnLists
+import KageyProblems.Problem001.SevenRows
+import KageyProblems.Problem001.SixRows
+import KageyProblems.Problem001.SevenRowsCollar
