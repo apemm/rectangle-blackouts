@@ -1,19 +1,20 @@
 \section{Definitions and a criterion for validity}\label{sec:prelim}
 
-We fix the notation and then show that 2 rectangles with the same white corners leave one
-of 3 traces in the blackout, which are a short cycle in the row-column graph, a tilted
-rectangle with 3 black corners, and a black mixed pair (Lemma~\ref{lem:criterion}). Every
-construction in this paper is checked against these 3 traces.
+When do 2 rectangles look the same? Lemma~\ref{lem:criterion} shows that they leave one of
+3 traces in the blackout, a short cycle in the row-column graph, a tilted rectangle with 3
+black corners, or a black mixed pair, so we check every construction in this paper against
+these 3 traces.
 
-The $h\times m$ grid has $h$ rows and $m$ columns. The point $(i,j)$ lies in column $i$
-and row $j$, and $(1,1)$ is the top left point (Figure~\ref{fig:game}). A \emph{rectangle}
-has 4 grid points as corners and positive area, and $C(R)$ is the corner set of $R$. A
-rectangle is \emph{axis-aligned} if its sides follow the grid lines, and \emph{tilted}
-otherwise. A \emph{blackout} is a set $S$ of grid points, which we call black, and the
-other points are white. The \emph{presentation} of a rectangle $R$ is the set
-$C(R)\setminus S$ of its white corners, which is what the game master tells us. Column $i$
-has the set $B_i=\{j:(i,j)\in S\}$ of \emph{black rows}, and it is \emph{empty}, a
-\emph{singleton}, or a \emph{double} when $|B_i|$ is $0$, $1$, or $2$.
+The $h\times m$ grid has $h$ rows and $m$ columns, and its point $(i,j)$ lies in column $i$
+and row $j$, with $(1,1)$ at the top left (Figure~\ref{fig:game}). A \emph{rectangle} has
+4 grid points as corners and positive area, and we write $C(R)$ for its corner set. We call
+$R$ \emph{axis-aligned} if its sides follow the grid lines and \emph{tilted} otherwise. A
+\emph{blackout} is a set $S$ of grid points, which we call black, and the other points are
+white. The game master tells us the \emph{presentation} $C(R)\setminus S$ of $R$, its set
+of white corners, so validity is a statement about presentations. Since our blackouts are
+built column by column, we record the set $B_i=\{j:(i,j)\in S\}$ of \emph{black rows} of
+column $i$, and we call the column \emph{empty}, a \emph{singleton}, or a \emph{double}
+when $|B_i|$ is $0$, $1$, or $2$.
 
 \begin{definition}\label{def:valid}
 A blackout $S$ is \emph{valid} if distinct rectangles have distinct presentations. We write
