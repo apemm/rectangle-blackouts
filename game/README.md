@@ -15,17 +15,18 @@ Here n is the smaller side and m the larger.
 - For n = 2 the maximum is m+1 (4 on 2 x 2), with m*2^(m-1) optima. Proved.
 - For n = 3 it is m+2. Proved.
 - For n = 4 it is 7 on 4 x 4, 8 on 4 x 5, and m+4 from m = 6 on. Proved.
-- On 5 x 5 it is 10 (8 optima, one orbit), on 5 x 6 it is 11, on 5 x 7 it is 12, and on 6 x 6 it
-  is 12, by an exhaustive computer search.
-- On 5 rows the maximum is m+6 for every m >= 8, and on 6 rows it is known at every width (see
-  the main README). Larger sizes are open. There the page gives the upper bound m + floor(n^2/4)
-  and its best blackout, a monotone staircase from one corner to the opposite one plus one more
-  point, which has n+m points. This is not always the maximum, since f(5,8) = 14.
+- By computer search, the maximum is 10 on 5 x 5 (8 optima, one orbit), 11 on 5 x 6, 12 on 5 x 7,
+  and m+6 on 5 x m for m >= 8. On 6 rows it is 12, 13, 15, 16 and 17 for m = 6 to 10, and it is 14
+  on 7 x 7 and 16 on 7 x 8 (18 optima).
+- The other sizes are open. There the page gives the upper bound m + floor(n^2/4) and the best
+  blackout known, which has 17 points on 8 x 8 and otherwise is a monotone staircase from one
+  corner to the opposite one plus one more point, with n+m points.
 
 **Show a maximum** uses the constructions from the paper in every orientation, a random choice
-among the two-row optima, a short random search on small grids, and the 5 x 5 orbit. On the
-larger grids it becomes **Show the best known** and searches for a staircase plus one point, and it
-keeps 1 stored example per size in case the search fails. Every blackout it offers is checked
+among the two-row optima, a short random search on small grids, the 5 x 5 orbit, and a stored
+maximum from the computer searches on the other known sizes. On the open sizes it becomes **Show
+the best known**, which searches for a staircase plus one point and keeps 1 stored example per
+size in case the search fails. Every blackout it offers is checked
 against all rectangles before it is shown.
 
 Your best valid blackout on each size is saved in the browser's local storage. If you find one

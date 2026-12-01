@@ -17,9 +17,14 @@
      Otherwise most is the largest blackout we know and bound is the proved upper bound. */
   var WAYS = {
     '2x2': 1, '3x3': 53, '3x4': 224, '3x5': 892, '3x6': 3420, '3x7': 12704, '3x8': 45864, '3x9': 161992,
-    '4x4': 316, '4x5': 1810, '4x6': 26, '4x7': 292, '5x5': 8
+    '4x4': 316, '4x5': 1810, '4x6': 26, '4x7': 292, '5x5': 8, '7x8': 18
   };
-  var COMPUTED = { '5x5': 10, '5x6': 11, '5x7': 12, '6x6': 12 };
+  var COMPUTED = {
+    '5x5': 10, '5x6': 11, '5x7': 12, '5x8': 14, '5x9': 15, '5x10': 16,
+    '6x6': 12, '6x7': 13, '6x8': 15, '6x9': 16, '6x10': 17, '7x7': 14, '7x8': 16
+  };
+  // Open sizes where a blackout with more than n + m points is known.
+  var BEST = { '8x8': 17 };
 
   function facts(rows, cols) {
     var n = Math.min(rows, cols), m = Math.max(rows, cols), key = n + 'x' + m;
@@ -28,32 +33,33 @@
     else if (n === 3) f.most = m + 2;
     else if (n === 4) f.most = m === 4 ? 7 : m === 5 ? 8 : m + 4;
     else if (COMPUTED[key]) { f.most = COMPUTED[key]; f.proved = false; }
-    else { f.exact = false; f.proved = false; f.most = n + m; f.bound = m + Math.floor(n * n / 4); }
+    else { f.exact = false; f.proved = false; f.most = BEST[key] || n + m; f.bound = m + Math.floor(n * n / 4); }
     return f;
   }
 
   /* Blackouts we hold, drawn with the smaller side as the rows ('#' blacked out).
-     5 x 5 is the representative from the paper: its 8 images under the symmetries of the square
-     are all 8 maximum blackouts. The others are a staircase plus one point, found by a search and
-     each checked against every rectangle; on 5 x 6, 5 x 7 and 6 x 6 they are maxima, and on the
-     larger grids they are the best we know. Whatever is taken from here is checked again below. */
+     5 x 5 is the representative from the paper, and its 8 images under the symmetries of the square
+     are all 8 maximum blackouts. On the other sizes up to 7 x 8 they are maxima, and on 8 x 8 the
+     best blackout known. Those with more than n + m points come from the SAT records in jis/data.
+     The rest are a staircase plus one point, the best we know on the larger grids. Whatever is
+     taken from here is checked again below. */
   var WITNESS = {
     '5x5': ['..###', '..#..', '.##..', '##...', '#...#'],
     '5x6': ['##....', '.##...', '..###.', '....##', '#....#'],
     '5x7': ['##....#', '.##....', '..###..', '....##.', '.....##'],
-    '5x8': ['##.....#', '.###....', '...###..', '.....##.', '......##'],
-    '5x9': ['####.....', '...####..', '......##.', '.......##', '#.......#'],
-    '5x10': ['####......', '...####...', '......###.', '........##', '#........#'],
+    '5x8': ['.####...', '##...#..', '.....##.', '..#...##', '#......#'],
+    '5x9': ['.#####...', '##....#..', '......##.', '...#...##', '#.......#'],
+    '5x10': ['#......##.', '##........', '........##', '.##......#', '..######..'],
     '6x6': ['###...', '..###.', '....##', '#....#', '.....#', '.....#'],
     '6x7': ['####...', '...###.', '.....##', '......#', '......#', '#.....#'],
-    '6x8': ['####....', '...###..', '.....##.', '......#.', '......#.', '#.....##'],
-    '6x9': ['##.......', '.##......', '..####...', '.....###.', '.......##', '#.......#'],
-    '6x10': ['##.......#', '.##.......', '..###.....', '....####..', '.......##.', '........##'],
-    '7x7': ['###....', '..###..', '....##.', '.....#.', '.....#.', '.....##', '#.....#'],
-    '7x8': ['##......', '.###....', '...##...', '....##..', '.....##.', '......##', '#......#'],
+    '6x8': ['###.....', '..#....#', '..##....', '...####.', '#.....#.', '......##'],
+    '6x9': ['#........', '##......#', '.##...#..', '..##.....', '...#...##', '....####.'],
+    '6x10': ['#.#......#', '....#..###', '...##.....', '......##..', '.###..#...', '.#......#.'],
+    '7x7': ['#####..', '.....#.', '.....##', '..#..#.', '...#...', '.....#.', '#.....#'],
+    '7x8': ['#......#', '#.......', '##......', '.#....#.', '.##.....', '..##...#', '...####.'],
     '7x9': ['##......#', '.##......', '..##.....', '...##....', '....###..', '......##.', '.......##'],
     '7x10': ['###.......', '..###.....', '....###...', '......##..', '.......##.', '........##', '#........#'],
-    '8x8': ['###.....', '..###...', '....###.', '......#.', '......#.', '......#.', '......##', '#......#'],
+    '8x8': ['.#.....#', '......##', '......#.', '#.....#.', '.....##.', '.....#..', '..####..', '###.....'],
     '8x9': ['###......', '..###....', '....###..', '......#..', '......#..', '......#..', '......###', '#.......#'],
     '8x10': ['###.......', '..##......', '...##.....', '....###...', '......##..', '.......##.', '........##', '#........#'],
     '9x9': ['###......', '..###....', '....###..', '......##.', '.......#.', '.......#.', '.......#.', '.......##', '#.......#'],
@@ -371,7 +377,7 @@
     while (!S && tries++ < 4) {
       var T = null;
       if (f.n === 2 && f.m > 2) T = images(twoRows(f.m), rows, cols)[Math.floor(Math.random() * 4)];
-      else if (f.n >= 5 && f.key !== '5x5') T = B.staircasePlusOne(rows, cols, Math.random, 250);
+      else if (f.n >= 5 && f.key !== '5x5' && target === f.n + f.m) T = B.staircasePlusOne(rows, cols, Math.random, 250);
       else if (rows * cols <= 30 && !(f.ways && f.ways <= 8)) T = B.findMaximum(rows, cols, target, Math.random, 400);
       if (fits(T) && fresh(T) && !B.confusable(this.rects, T).length) S = T;
     }
@@ -448,8 +454,7 @@
       return 'Valid. All ' + all + ' look different from one another' +
         (this.hintBox.open ? ', and there is room for ' + (most - size) + ' more.' : '. Can you black out more?') + saved;
     }
-    if (size > most) return 'Valid, and larger than any blackout we know on a ' + grid + ' grid. If it holds up, the conjecture that ' +
-      most + ' is the most is false.' + saved;
+    if (size > most) return 'Valid, and larger than any blackout we know on a ' + grid + ' grid.' + saved;
     if (size === most) return (this.shown ? 'The best blackout we know on this grid. ' : 'Valid, and as large as any blackout we know. ') +
       most + ' points on a ' + grid + ' grid, and all ' + all + ' still look different. Nobody has shown that ' + (most + 1) + ' is impossible.' + saved;
     return 'Valid. All ' + all + ' look different from one another' +
@@ -547,7 +552,7 @@
         (f.ways ? ' There ' + (f.ways === 1 ? 'is exactly one way' : 'are ' + num(f.ways) + ' ways') + ' to do it.' : '') + yours;
     } else {
       this.hint.textContent = 'Nobody knows the most for a ' + grid + ' grid. It is at most ' + f.bound +
-        ' (proved), the best blackout we know has ' + most + ' points, and we conjecture that ' + most + ' is the most.' + yours;
+        ' (proved), and the best blackout we know has ' + most + ' points.' + yours;
     }
     this.meter.style.setProperty('--fill', Math.min(1, size / most));
     this.meter.classList.toggle('is-over', size > (f.exact ? most : f.bound));
