@@ -133,8 +133,9 @@ that joins row $j$ to column $i$ when the point in column $i$ and row $j$ is bla
 $m\ge3$, the blackout distinguishes all axis-aligned rectangles if and only if $G_S$ has no
 cycle of length $4$ or $6$ (Lemma~\ref{lem:girth}). So this is the very unbalanced case of
 the extremal problem for bipartite graphs of girth $8$ with parts of sizes $h$ and
-$m$~\cite{decaenszekely1992,decaenszekely1997,gyori1997,Hoory2002,neuwirth2001}. It is a
-relative of the Zarankiewicz problem~\cite{kst1954,reiman1958}, and F\"uredi and
+$m$~\cite{decaenszekely1992,decaenszekely1997,Hoory2002,neuwirth2001}, and
+Gy\H{o}ri~\cite{gyori1997} bounded the number of edges in the unbalanced case for graphs
+without cycles of length $6$. It is a relative of the Zarankiewicz problem~\cite{kst1954,reiman1958}, and F\"uredi and
 Simonovits survey both~\cite{FurediSimonovits2013}. Put $q_h=\lfloor h^2/4\rfloor$. By a theorem of
 Neuwirth~\cite{neuwirth2001}, such a graph has at most $m+q_h$ edges
 (Theorem~\ref{thm:rowbound}), so $f(h,m)\le m+q_h$ for $m\ge3$, and for $m\ge q_h$ the
@@ -219,9 +220,10 @@ So we charge each double its own divisor count, a weight $u(e)$ that depends on 
 its edge $e$. The local lemma needs one bound for each event, so we sort the doubles into
 classes of nearly equal weight and give each class its own interval, whose length is
 proportional to the square of the weight times the size of the class. The total width is
-then governed by the sum of $u(e)^2$ over all doubles. This is a sum of squares of divisor
-functions at pairs of linear forms in the rows, and it is at most a constant times
-$h^2(\log h)^8(\log\log h)^{16}$ (Lemma~\ref{lem:moments}). The counts that involve a
+then governed by the sum of $u(e)^2$ over all doubles. By the Cauchy--Schwarz inequality
+this sum is at most a constant times a sum of fourth powers of divisor functions at linear
+forms in the rows, which is at most a constant times $h^2(\log h)^{15}$
+(Lemma~\ref{lem:moments}). The counts that involve a
 second double are averaged over its rows in the same way. Since the mean values of the powers
 of $\tau$ are powers of $\log$, we do not expect this method to give $m_h=O(h^2)$.
 
@@ -236,5 +238,4 @@ Section~\ref{sec:prelim} gives a criterion for validity, Section~\ref{sec:graph}
 row bound and the equality structure, Section~\ref{sec:windows} proves
 Theorem~\ref{thm:lower}, and Section~\ref{sec:threshold}, which does not depend on
 Section~\ref{sec:windows}, proves Theorem~\ref{thm:threshold}. Appendix~\ref{sec:general}
-gives the explicit construction, Appendix~\ref{sec:appendix} the case of odd $h$, and
-Appendix~\ref{sec:divisor} the bounds for divisor sums.
+gives the explicit construction, and Appendix~\ref{sec:appendix} the case of odd $h$.

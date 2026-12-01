@@ -1,7 +1,7 @@
 \section{The row bound and the equality structure}\label{sec:graph}
 
-The bound $m+q_h$ for axis-valid blackouts is due to Neuwirth. We give a proof since its
-cases of equality are what the rest of the paper uses.
+The bound $m+q_h$ for axis-valid blackouts is due to Neuwirth, and we give a proof since
+its cases of equality are what the rest of the paper uses.
 
 \begin{theorem}[row bound, Neuwirth~\cite{neuwirth2001}]\label{thm:rowbound}
 Let $m\ge3$. Every axis-valid blackout of the $h\times m$ grid has at most $m+q_h$ points.
@@ -70,10 +70,10 @@ $t=m$ and $e(H)=q_h$, so by the case of equality in Mantel's theorem $H$ is the 
 bipartite graph as in (c), for every choice of the trees. To prove (a) we change a tree in a column with 3 or more black
 rows and find a triangle. Suppose that $|B_i|\ge3$. Then $T_i$ has a vertex $v$ with 2
 neighbors $u$ and $w$, which lie in one part. Since $h\ge4$, the part of $v$ contains
-another vertex $z$. Replace the edge $vw$ of $T_i$ by $uw$. This gives another tree on
-$B_i$, and the new graph $H$ contains $uz$, $wz$, and $uw$, which contradicts
-Lemma~\ref{lem:H}. This proves (a). The tree edges are now the row pairs of the doubles,
-which gives (b) and (c).
+another vertex $z$. Replace the edge $vw$ of $T_i$ by $uw$, which gives another tree on
+$B_i$. Since $H$ is simple, only the edge $vw$ leaves it, so the new graph $H$ contains
+$uz$, $wz$, and $uw$, which contradicts Lemma~\ref{lem:H}. This proves (a), so the tree
+edges are the row pairs of the doubles, which gives (b) and (c).
 
 Conversely, assume (a) to (c). By (a) and (b), no 2 columns share 2 black rows, so $G_S$
 has no cycle of length $4$. A cycle $r_a\,c_x\,r_b\,c_y\,r_c\,c_z$ needs doubles on

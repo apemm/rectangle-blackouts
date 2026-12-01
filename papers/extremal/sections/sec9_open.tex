@@ -1,11 +1,11 @@
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}[(1),leftmargin=*]
-\item \emph{The order of the threshold.} Is $m_h=O(h^2)$? Our method does not give this.
-Its main loss is the second moment of the weight, which we bound by a constant times
-$h^2\lambda_h^8\ell_h^{16}$ (Lemma~\ref{lem:moments}), and a smaller loss is the
-separators of $8W_h$ columns between up to $13+\log_2h$ classes. Since the mean values of
-the powers of $\tau$ are powers of $\log$, we do not expect the method to give $O(h^2)$. The first
+\item \emph{The order of the threshold.} Is $m_h=O(h^2)$? The main loss of our method is the second
+moment of the weight, which we bound by a constant times $h^2\lambda_h^{15}$
+(Lemma~\ref{lem:moments}), and a smaller loss is the separators of $8W_h$ columns between
+up to $13+\log_2h$ classes. Since the mean values of the powers of $\tau$ are powers of
+$\log$, we do not expect the method to give $O(h^2)$. The first
 height with unknown $m_h$ is $h=7$, where $13\le m_7\le21$ (Section~S2 of the supplement).
 \item \emph{Windows.} Is $w(h)<q_h$ for every $h\ge5$? Is $w(h)=O(h)$? We have $w(h)=h$ for
 $4\le h\le12$ and $w(14)\ge15$ (Section~\ref{sec:windows}). Any bound $w(h)<q_h$ gives

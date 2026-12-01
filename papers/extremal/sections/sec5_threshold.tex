@@ -477,8 +477,7 @@ mean values of the divisor function enter, and $\tmax(h)^2$ becomes a power of $
 \subsection{Mean values of the divisor function}
 
 Beyond the worst case $\tmax(h)$, the facts about $\tau$ that this section uses are that $\tau(ab)\le\tau(a)\tau(b)$
-and that the mean of $\tau^j$ up to $x$ is at most a power of $1+\log x$, together with 2
-bounds for related sums that we prove in Appendix~\ref{sec:divisor}. Write
+and that the mean of $\tau^j$ up to $x$ is at most a power of $1+\log x$. Write
 $\lambda_h=1+\log h$.
 
 \begin{lemma}\label{lem:divisor}
@@ -507,7 +506,7 @@ range.
 \begin{lemma}[form sums]\label{lem:formsum}
 Let $F(r,s)=\alpha r+\beta s+\gamma$ with $\alpha,\beta\in\{0,\pm\frac12,\pm1\}$, not both
 $0$, and a real $\gamma$, and suppose that $|F(r,s)|\le h$ for all rows $r,s$. Then for
-$j\in\{1,2\}$
+$j\in\{1,2,4\}$
 \[
  \sum_{\{r,s\}}\tau_0(F(r,s))^j\le2h^2\lambda_h^{2^j-1},
 \]
@@ -521,18 +520,6 @@ them. By Lemma~\ref{lem:divisor} the sum over $r$ is at most $2h\lambda_h^{2^j-1
 are at most $h/2$ even rows $s$. The case $\beta\ne0$ is the same, with at most $(h+1)/2$
 odd rows $r$ and $(h+1)h\le2h^2$.
 \end{proof}
-
-The second moment of the weight in Lemma~\ref{lem:moments} below needs 2 more bounds,
-which we prove in Appendix~\ref{sec:divisor}. Lemma~\ref{lem:squares} there gives
-$\sum_{k\le x}\tau(k^2)^2\le x(1+\log x)^8$. Lemma~\ref{lem:shifted} there gives, for
-$\alpha\in\{\pm1,\pm2\}$ and every integer $\beta\ne0$ with $|\beta|\le X^2$,
-\[
- \sum_n\tau(n)^2\,\tau(|\alpha n+\beta|)^2\le C_Z\,X(1+\log X)^8\,\ell(X)^{16},
-\]
-where $C_Z$ is an absolute constant, $n$ runs over the integers with $1\le n\le X$ and
-$1\le|\alpha n+\beta|\le X^2$, and $\ell(X)=1+\log(1+\log X)$. We write $\ell_h=\ell(h)=1+\log\lambda_h$. With the worst case
-$\tau(n)\le\tmax(h)$ these sums would cost a factor $h^{o(1)}$, and the bound must hold
-uniformly in $\beta$, since the shifts that occur can have many small prime factors.
 
 \subsection{Sea factors and normal edges}
 
@@ -641,9 +628,7 @@ Lemma~\ref{lem:onedouble}(a) bounds $|A_e|$ by the worst case $\tmax(h)$ of
 Lemma~\ref{lem:count}. By~\eqref{eq:gT}, the private obstructions of $e$ are in fact counted
 by the numbers $\pi(F_1,F_2)$ for 2 factors $F_1,F_2$ in the rows $r,s,1,g$. So we bound
 $|A_e|$ by the sum of these numbers over all pairs of forms that such factors can take, and
-this sum is the weight of $e$. It takes $\tau$ of a product of 2 forms where a bound by
-$\tau_0(F_1)^2+\tau_0(F_2)^2$ would take the fourth power of $\tau$ at each form, and this
-is what makes its second moment small. Let $\mathcal L$ be the set of the forms $u-u'$ and
+this sum is the weight of $e$. Let $\mathcal L$ be the set of the forms $u-u'$ and
 $\frac12(u_1+u_2-u_3-u_4)$ with $u,u',u_i\in\{r,s,1,g\}$, as functions of $(r,s)$, in
 which each of $r$ and $s$ occurs at most once and at least one of them occurs. There are
 $38$ such forms. Their coefficients of $r$ and $s$ lie in $\{0,\pm\frac12,\pm1\}$ and are
@@ -675,47 +660,24 @@ $0$, and each translate has at most 3 other columns. This gives
 $|A_e|\le(4^3\cdot2\cdot3\cdot2+4^4\cdot8\cdot4\cdot3)\,u(e)\le2^{15}u(e)$.
 \end{proof}
 
-The second moment of the weight is a sum over the pairs of forms. For 2 forms with
-independent linear parts the values at an edge determine the edge, and for proportional
-forms the product is about a square. The remaining pairs differ by a constant, and they
-need Lemma~\ref{lem:shifted}.
+By the Cauchy--Schwarz inequality the second moment of the weight is at most a constant
+times a mean fourth power of $\tau$ at the forms of $\mathcal L$, which
+Lemma~\ref{lem:formsum} bounds.
 
 \begin{lemma}[moments]\label{lem:moments}
-There is an absolute constant $c_5$ such that for every $h\ge3$ the weights of all parity
-edges satisfy $\sum_eu(e)^2\le c_5\,h^2\lambda_h^8\ell_h^{16}$.
+For every $h\ge3$ the weights of all parity edges satisfy
+$\sum_eu(e)^2\le c_5\,h^2\lambda_h^{15}$, where $c_5=(1+38^2)(1+2\cdot38^2)$.
 \end{lemma}
 
 \begin{proof}
 By the Cauchy--Schwarz inequality,
 $u(e)^2\le(1+38^2)\bigl(1+\sum_{F_1,F_2}\pi(F_1(e),F_2(e))^2\bigr)$, and there are at
-most $h^2$ parity edges. So it suffices to bound $\sum_e\pi(F_1(e),F_2(e))^2$ by a constant
-times $h^2\lambda_h^8\ell_h^{16}$ for each pair. Write $F_i=a_ir+b_is+c_i$. There are 3
-kinds of pairs.
-
-\emph{The vectors $(a_1,b_1)$ and $(a_2,b_2)$ are linearly independent.} Then the map
-$e\mapsto(F_1(e),F_2(e))$ is injective. With $\pi\le\tau_0\tau_0$ and
-Lemma~\ref{lem:divisor}, the sum is at most $\bigl(2\sum_{k\le h}\tau(k)^2\bigr)^2\le
-4h^2\lambda_h^6$.
-
-\emph{We have $F_2=\rho F_1$ for a real $\rho$.} The coefficients lie in
-$\{0,\pm\frac12,\pm1\}$, so $|\rho|$ is $1$, $2$, or $\frac12$. Let $G$ be the one of
-$F_1,F_2$ with the smaller absolute value. If both values are nonzero integers, then
-$|F_1F_2|$ is $G^2$ or $2G^2$, so $\pi(F_1,F_2)\le2\tau_0(G^2)$. The proof of
-Lemma~\ref{lem:formsum} with Lemma~\ref{lem:squares} in place of Lemma~\ref{lem:divisor}
-gives $\sum_e\tau_0(G(e)^2)^2\le2h^2\lambda_h^8$.
-
-\emph{We have $(a_2,b_2)=\rho(a_1,b_1)$, and $\beta=F_2-\rho F_1$ is a nonzero constant.}
-Exchanging the 2 forms if necessary, we can assume that $|\rho|$ is $1$ or $2$. If no edge
-has both values in the nonzero integers, the sum is $0$. Otherwise $\beta$ is an integer,
-and $|\beta|\le|F_2|+2|F_1|\le3h\le h^2$. For such an edge put $n=|F_1(e)|$, so that
-$1\le n\le h$ and $F_2(e)=\alpha n+\beta$ with $\alpha=\rho$ or $\alpha=-\rho$. For each
-integer $k$ at most $h$ edges have $F_1(e)=k$, since a row with a nonzero coefficient in
-$F_1$ is then determined by the other row. So the sum is at most
-\[
- h\sum_{\alpha=\pm\rho}\ \sum_{n\le h}\tau(n)^2\,\tau_0(\alpha n+\beta)^2\le
- 2C_Z\,h^2\lambda_h^8\ell_h^{16}
-\]
-by Lemma~\ref{lem:shifted} with $X=h$, since $|F_2(e)|\le h\le h^2$.
+most $h^2$ parity edges. Since $\pi(x,y)\le\tau_0(x)\tau_0(y)$, we have
+$\pi(F_1,F_2)^2\le\frac12\bigl(\tau_0(F_1)^4+\tau_0(F_2)^4\bigr)$. Each form of
+$\mathcal L$ satisfies the hypotheses of Lemma~\ref{lem:formsum}, so
+$\sum_e\tau_0(F(e))^4\le2h^2\lambda_h^{15}$ for each $F\in\mathcal L$. Summing over
+the $38^2$ ordered pairs gives
+$\sum_eu(e)^2\le(1+38^2)(h^2+38^2\cdot2h^2\lambda_h^{15})\le c_5h^2\lambda_h^{15}$.
 \end{proof}
 
 Why classes? The condition of Lemma~\ref{lem:local} for an edge $e$ contains the sum over
@@ -830,7 +792,7 @@ lies in $2W_h+1$ consecutive columns by Lemma~\ref{lem:obswidth}, so (B3) fails 
 
 \begin{proposition}\label{prop:polylog}
 There is an absolute constant $c_3$ such that for every even $h\ge4$, every odd $h\ge9$,
-and every $m\ge c_3\,h^2\lambda_h^8\ell_h^{16}$ there is a valid blackout of the $h\times m$
+and every $m\ge c_3\,h^2\lambda_h^{15}$ there is a valid blackout of the $h\times m$
 grid with $m+q_h$ points.
 \end{proposition}
 
@@ -847,7 +809,7 @@ gives valid blackouts with $m+q_h$ points for every $m\ge N$, where $N$ is the l
 of $\mathcal I_J$. By~\eqref{eq:classes}, Lemma~\ref{lem:moments}, $J\le13+\log_2h\le
 13\lambda_h$, and $8W_h\le2h^2$,
 \[
- N\le c_2\sum_eu(e)^2+J\,(c_2h^2\lambda_h^3+1+2h^2)\le c_4\,h^2\lambda_h^8\ell_h^{16}
+ N\le c_2\sum_eu(e)^2+J\,(c_2h^2\lambda_h^3+1+2h^2)\le c_4\,h^2\lambda_h^{15}
 \]
 for an absolute constant $c_4$. So the proposition holds for even $h$ with every
 $c_3\ge c_4$.
@@ -864,15 +826,14 @@ Appendix~\ref{sec:appendix}, where we also fix $c_3$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:threshold}]
 By Theorem~\ref{thm:rowbound} we only need valid blackouts with $m+q_h$ points. For
-$h\ge3$ we have $\lambda_h\le2\log h$, and $\ell_h\le1+\log2+\log\log h\le20\log\log h$
-since $\log\log h\ge\log\log3>0.09$. So for the $h$ of Proposition~\ref{prop:polylog}
-these blackouts exist for $m\ge2^8\,20^{16}c_3\,\ubound$. For $h\in\{3,5,7\}$ they exist for
+$h\ge3$ we have $\lambda_h\le2\log h$. So for the $h$ of Proposition~\ref{prop:polylog}
+these blackouts exist for $m\ge2^{15}c_3\,\ubound$. For $h\in\{3,5,7\}$ they exist for
 $m\ge M_h$ by Proposition~\ref{thm:general}, where $M_h\le M_7=122$, and $\ubound$ is
 increasing in $h\ge3$. Hence the theorem holds with
-$C=\max\bigl(2^8\,20^{16}c_3,\;122/(9(\log3)^8(\log\log3)^{16})\bigr)$.
+$C=\max\bigl(2^{15}c_3,\;122/(9(\log3)^{15})\bigr)$.
 \end{proof}
 
 The constants are far from optimal. The constant $c_0$ of Lemma~\ref{lem:placement} is
-about $10^{11}$, and the constants of Lemma~\ref{lem:shifted} are much larger, while a
+about $10^{11}$, while a
 first-fit version of the placement gives valid blackouts with $m+q_h$ points of width
 $2919$ at $h=16$, where $M_{16}=3655$ (Section~S3 of the supplement).
