@@ -98,21 +98,36 @@ For even $h$ take the $h$ columns with the row pairs
 $\{1,2\},\{2,3\},\dots,\{h-1,h\},\{1,h\}$ in this order. For odd $h$ take the row pairs
 $\{1,h\},\{1,2\},\{2,3\},\dots,\{h-2,h-1\},\{1,h-1\}$. In both cases (i) and (ii) hold when
 the rows $1,2,\dots$ alternate between the 2 parts and, for odd $h$, the row $h$ is in the
-part that does not contain row $1$. All points except $(h,1)$ and $(1,h)$ lie on 2
-neighboring lines of direction $(1,1)$, and a short computation with dot products gives
-(iii). We give it in Section~S1 of the supplement. For $4\le h\le12$, the statement that a
-window of width $h+1$ exists, with the partition left free, is an unsatisfiable SAT instance
-with a checked LRAT certificate (Appendix~\ref{sec:verify}).
-\end{proof}
+part that does not contain row $1$. Let $P$ be the set of the $2h$ black points. Call
+$Q=(h,1)$ and, for odd $h$, $T=(1,h)$ \emph{exceptional}, and the other points of $P$
+\emph{regular}. The regular points lie on the 2 neighboring lines $y=x$ and $y=x+1$ for
+even $h$, and $y=x$ and $y=x-1$ for odd $h$.
 
-The same instance for $h=13$ is also unsatisfiable, and its LRAT proof of $12$ GB was
-accepted by \texttt{lrat-check}. The second checker of Appendix~\ref{sec:verify} could not
-load a proof of this size, so we do not include $h=13$ in Proposition~\ref{prop:wvalues}.
-With this certificate, Theorem~\ref{thm:threshold}(a) gives $m_{13}\ge45$.
+We prove (iii). Three corners of a tilted rectangle contain a right angle whose 2 sides
+are not parallel to the axes, and we show that $P$ has no such right angle whose fourth
+corner lies in the $h\times h$ grid. A vector $u$ between 2 regular points has the form
+$(t,t+\epsilon)$ with $\epsilon\in\{0,\pm1\}$, so if it is not parallel to an axis, its 2
+coordinates are both positive or both negative. Two such vectors are not perpendicular, so
+the right angle contains an exceptional point. The vectors from $Q$ to the other points
+have a first coordinate at most $0$ and a second coordinate at least $0$, so 2 of them are
+perpendicular only if one of them has a zero coordinate. Hence the vertex of the right
+angle is not $Q$, and in the same way it is not $T$. Let the vertex be a regular point
+$v=(x,y)$. If the sides end at $T$ and $Q$, their dot product is $(1-x)(h-x)+(h-y)(1-y)$.
+Both terms are at most $0$, and both vanish only for $v=(1,1)$, where a side is vertical.
+Otherwise the sides are $u$ and $Q-v$ or $T-v$, for a vector $u$ between regular points,
+and the fourth corner is $Q+u$ or $T+u$. The coordinates of $u$ have the same sign, so
+$Q+u$ has a column larger than $h$ or a row smaller than $1$, and $T+u$ has a column
+smaller than $1$ or a row larger than $h$. This proves (iii).
+
+For $4\le h\le12$, the statement that a window of width $h+1$ exists, with the partition
+left free, is an unsatisfiable SAT instance with a checked LRAT certificate
+(Appendix~\ref{sec:verify}).
+\end{proof}
 
 With Theorem~\ref{thm:window} this gives
 \[
  m_h\ \ge\ 4,\ 7,\ 10,\ 13,\ 17,\ 22,\ 27,\ 32,\ 38\qquad\text{for }h=4,5,\dots,12,
 \]
-while $q_h=4,6,9,12,16,20,25,30,36$. So $m_h>q_h$ for $5\le h\le12$, and $m_4=6>q_4$ by
-Theorem~\ref{thm:small}, while $m_5=8$ and $m_6=15$ show that the bound is not sharp.
+while $q_h=4,6,9,12,16,20,25,30,36$. So $m_h>q_h$ for $5\le h\le12$, which proves
+Theorem~\ref{thm:lower}. Also $m_4=6>q_4$, while $m_5=8$ and $m_6=15$
+(Table~\ref{tab:values}) show that the bound is not sharp.

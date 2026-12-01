@@ -1,5 +1,11 @@
 \begin{thebibliography}{10}
 
+\bibitem{AfzalyMcKayData}
+Narjess Afzaly and Brendan~D. McKay.
+\newblock Extremal graphs and {T}ur\'an numbers (combinatorial data).
+\newblock \url{https://users.cecs.anu.edu.au/~bdm/data/extremal.html}.
+\newblock Accessed 2026-11-29.
+
 \bibitem{alonspencer2016}
 N.~Alon and J.~H. Spencer.
 \newblock {\em The Probabilistic Method}.
@@ -23,6 +29,12 @@ L.~Cruz-Filipe, M.~J.~H. Heule, W.~A. Hunt, Jr., M.~Kaufmann, and
 \newblock In {\em Automated Deduction -- {CADE} 26}, volume 10395 of {\em
   Lecture Notes in Comput. Sci.}, pages 220--236. Springer, 2017.
 
+\bibitem{deBontridder2003}
+K.~M.~J. de~Bontridder, B.~V. Halld{\'o}rsson, M.~M. Halld{\'o}rsson, C.~A.~J.
+  Hurkens, J.~K. Lenstra, R.~Ravi, and L.~Stougie.
+\newblock Approximation algorithms for the test cover problem.
+\newblock {\em Math. Program. Ser. B}, 98:477--491, 2003.
+
 \bibitem{decaenszekely1997}
 D.~de~Caen and L.~A. Sz{\'e}kely.
 \newblock On dense bipartite graphs of girth eight and upper bounds for certain
@@ -32,18 +44,40 @@ D.~de~Caen and L.~A. Sz{\'e}kely.
 \bibitem{fnv2006}
 Z.~F{\"u}redi, A.~Naor, and J.~Verstra{\"e}te.
 \newblock On the {T}ur{\'a}n number for the hexagon.
-\newblock {\em Adv. Math.}, 203:476--496, 2006.
+\newblock {\em Adv. Math.}, 203(2):476--496, 2006.
+
+\bibitem{FurediSimonovits2013}
+Zolt{\'a}n F{\"u}redi and Mikl{\'o}s Simonovits.
+\newblock The history of degenerate (bipartite) extremal graph problems.
+\newblock In {\em Erd{\H o}s Centennial}, Bolyai Soc. Math. Stud., pages
+  169--264. Springer, 2013.
 
 \bibitem{hardywright2008}
 G.~H. Hardy and E.~M. Wright.
 \newblock {\em An Introduction to the Theory of Numbers}.
 \newblock Oxford University Press, 6th edition, 2008.
 
+\bibitem{Hoory2002}
+Shlomo Hoory.
+\newblock The size of bipartite graphs with a given girth.
+\newblock {\em J. Combin. Theory Ser. B}, 86:215--220, 2002.
+
+\bibitem{JanosikNadorNagySimon2026}
+M{\'a}t{\'e} J{\'a}nosik, Art{\'u}r N{\'a}dor, Zolt{\'a}n~L{\'o}r{\'a}nt Nagy,
+  and L{\'a}szl{\'o}~Bence Simon.
+\newblock Avoiding configurations of small size in the square grid.
+\newblock preprint, \url{https://arxiv.org/abs/2601.14465}, 2026.
+
 \bibitem{kagey001}
 P.~Kagey.
 \newblock Problem 001, {O}pen {P}roblem {C}ollection.
 \newblock \url{https://peterkagey.com/problems/001/}.
 \newblock Accessed October 2026.
+
+\bibitem{KarpovskyChakrabartyLevitin1998}
+Mark~G. Karpovsky, Krishnendu Chakrabarty, and Lev~B. Levitin.
+\newblock On a new class of codes for identifying vertices in graphs.
+\newblock {\em IEEE Trans. Inform. Theory}, 44(2):599--611, 1998.
 
 \bibitem{kst1954}
 T.~K{\H{o}}v{\'a}ri, V.~T. S{\'o}s, and P.~Tur{\'a}n.
@@ -69,6 +103,13 @@ S.~Neuwirth.
 A.~Pemmasani.
 \newblock rectangle-blackouts, code and data for this paper.
 \newblock \url{https://github.com/apemm/rectangle-blackouts}, 2026.
+
+\bibitem{supp}
+A.~Pemmasani.
+\newblock Supplement to ``{T}he maximum size of a blackout that keeps every
+  lattice rectangle identifiable''.
+\newblock Ancillary file of the arXiv version of this paper, and the file
+  \texttt{papers/extremal/supplement.pdf} of~\cite{repo}, 2026.
 
 \bibitem{reiman1958}
 I.~Reiman.

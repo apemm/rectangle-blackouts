@@ -1,16 +1,16 @@
 \section{The upper bound}\label{sec:threshold}
 
-In this section we prove Theorem~\ref{thm:threshold}(b). A \emph{parity edge} is a pair
+In this section we prove Theorem~\ref{thm:threshold}. A \emph{parity edge} is a pair
 $\{r,s\}$ of rows with $r$ odd and $s$ even. There are $q_h$ parity edges, and they are the
 edges of a complete bipartite graph as in Theorem~\ref{thm:equality}(c). Our blackouts have
 one double for each parity edge and a singleton in every other column. In a long interval
 of columns, which we call a \emph{block}, all singletons are black in one of 2 fixed rows,
 the \emph{sea rows} $1$ and $g$ of the block.
 
-We follow the plan given after Theorem~\ref{thm:threshold}. The columns of the doubles
-are chosen independently and uniformly at random in intervals, so that many doubles lie in
-the column range of one tilted rectangle. Two rectangles with the same presentation then
-need 2, 3, or 4 black points in a special position, which we call an obstruction
+We follow the plan given in the introduction. The columns of the doubles are chosen
+independently and uniformly at random in intervals, so that many doubles lie in the column
+range of one tilted rectangle. Two rectangles with the same presentation then need 2, 3,
+or 4 black points in a special position, which we call an obstruction
 (Table~\ref{tab:obstructions}), and we sort the obstructions by the number of doubles they
 meet. Those that meet no double lie in the 2 sea rows and do not exist
 (Lemma~\ref{lem:sea}). Those that meet 1 double cannot be avoided by moving the double, so
@@ -19,11 +19,9 @@ gadget (Lemma~\ref{lem:onedouble}). Those that meet 2, 3, or 4 doubles are the b
 of the random choice, and the local lemma finds columns that avoid them all
 (Lemma~\ref{lem:local}). This gives the uniform placement (Lemma~\ref{lem:placement}), and
 the placement by classes (Lemma~\ref{lem:classes}) brings the bound to a power of $\log h$.
-Lemma~\ref{lem:block} and Proposition~\ref{prop:polylog} put the pieces together. Write
+Lemma~\ref{lem:block} and Proposition~\ref{prop:polylog} put the pieces together, and the
+case of odd $h$ uses 4 blocks, which we treat in Appendix~\ref{sec:appendix}. Write
 $\tau(k)$ for the number of divisors of $k$.
-
-We state the lemmas with the ideas of their proofs. The proofs and some auxiliary lemmas
-are in Appendix~\ref{sec:appproofs}, in the same order.
 
 \subsection{Obstructions}
 
@@ -68,12 +66,113 @@ from, and the bound of Lemma~\ref{lem:count}.}
 \label{tab:obstructions}
 \end{table}
 
-Three facts about obstructions are proved in Appendix~\ref{sec:appproofs}. A blackout of
-the grid whose columns are singletons and doubles on distinct parity edges is valid if it
-contains no obstruction (Lemma~\ref{lem:reduction}). The points of an obstruction lie in
-$2W_h+1$ consecutive columns (Lemma~\ref{lem:obswidth}). No obstruction lies in the 2 rows
-$1$ and $g$ if $g$ is even and $2g-1>h$ (Lemma~\ref{lem:sea}), which is the condition on
-the sea rows of a block.
+\begin{lemma}[reduction]\label{lem:reduction}
+Let $S$ be a blackout of the $h\times m$ grid. Suppose that every column is a singleton or a
+double, that the doubles have distinct row pairs, and that these pairs are parity edges. If
+$S$ contains no obstruction, then $S$ is valid.
+\end{lemma}
+
+\begin{proof}
+We check the conditions of Lemma~\ref{lem:criterion}. The graph $G_S$ has no cycle of length
+$4$ since the doubles have distinct pairs. A cycle of length $6$ would need 3 doubles
+whose pairs form a triangle, and the parity edges form a bipartite graph. A tilted
+rectangle with 3 black corners gives a corner triple. Let $(R_1,R_2)$ be a mixed pair with
+common corners $p,q$ and black support $A,B,C,D$. If the side $AB$ is not vertical, the
+support is a mixed quadruple. Suppose that $AB$ is vertical. Then $A$ and $B$ are 2 black
+points of one column, so their rows form a parity edge. The side $pq$ of $R_1$ is vertical
+with the same 2 rows. Now $pq$ is a diagonal of $R_2$, so $R_2$ is tilted, and $\{C,D\}$ is
+a rival pair.
+\end{proof}
+
+\begin{lemma}\label{lem:obswidth}
+The points of an obstruction lie in $2W_h+1$ consecutive columns.
+\end{lemma}
+
+\begin{proof}
+For corner triples and rival pairs this holds since a tilted rectangle has span at most
+$W_h$ (Lemma~\ref{lem:span}). In a mixed pair $(R_1,R_2)$ with common corners $p,q$, at
+least one rectangle is tilted. If both are tilted, they share the corner $p$ and have span
+at most $W_h$. If $R_2$ is axis-aligned, its columns are those of $p$ and $q$, which are
+columns of $R_1$. If $R_1$ is axis-aligned and $pq$ is not vertical, then $pq$ is
+horizontal, and the columns of $R_1$ are again those of $p$ and $q$.
+\end{proof}
+
+A rival pair is governed by a Pythagorean equation. The vertical diagonal $pq$ has an odd
+integer length $\Lambda$, and the diagonal $CD$ has the same length and the same midpoint, so
+the differences of the columns and of the rows of $C$ and $D$ are the legs of a right
+triangle with hypotenuse $\Lambda$.
+
+\begin{lemma}[rival pairs]\label{lem:rival}
+Let $\{C,D\}$ be a rival pair with $C$ in row $c$, $D$ in row $c'$, and $c\le c'$. Then
+$c'-c$ is odd, and there is an integer $j\ge1$ with
+\[
+ c-j\ge1,\qquad c'+j\le h,\qquad 4j(c'-c+j)=(C_x-D_x)^2 ,
+\]
+where $C_x$ and $D_x$ are the columns of $C$ and $D$. In particular, no point of a rival
+pair lies in row $1$ or in row $h$, and the 2 points lie in rows of different parity.
+\end{lemma}
+
+\begin{proof}
+Let $R$ and $pq$ be as in Definition~\ref{def:obstruction}(3), and let $\Lambda$ be the
+length of $pq$, which is an odd integer. Put $\delta=C_x-D_x$ and $d=c'-c$, so that
+$\Lambda^2=\delta^2+d^2$. Here $\delta\ne0$, since $CD$ is not vertical, and so
+$\Lambda>d$. The rows of $p$ and $q$ are $\frac12(c+c'-\Lambda)$ and
+$\frac12(c+c'+\Lambda)$. They are integers, so $\Lambda-d$ is even. Write $\Lambda=d+2j$
+with $j\ge1$. Then $d$ is odd, the rows of $p$ and $q$ are $c-j$ and $c'+j$, and
+$\delta^2=\Lambda^2-d^2=4j(d+j)$.
+\end{proof}
+
+The next 2 lemmas give blackouts without obstructions. The first one is the reason for
+the conditions that the second sea row $g$ is even and $2g-1>h$, so $g=h$ is excluded when
+$h$ is odd.
+
+\begin{lemma}[two sea rows]\label{lem:sea}
+Let $g$ be an even integer with $2\le g\le h$ and $2g-1>h$. No obstruction has all its
+points in the rows $1$ and $g$.
+\end{lemma}
+
+\begin{proof}
+Suppose that 3 corners of a tilted rectangle $R$ lie in the rows $1$ and $g$. Then 2 of
+them lie in one row $y_0$, and they are opposite by (F3). So no other corner lies in row
+$y_0$, and the third corner lies in the other row $y_1$. The center of $R$ is in row $y_0$,
+so the fourth corner is in row $2y_0-y_1$. This row is $2-g<1$ or $2g-1>h$, a
+contradiction.
+
+Let $\{A,B,C,D\}$ be a mixed quadruple in the rows $1$ and $g$, and let $n=(n_1,n_2)$ be as
+in Lemma~\ref{lem:mixedeq}. Write $B-A=(x,y)$, where $x\ne0$. The equation $C+D=A+B+2n$
+shows that the rows of $C$ and $D$ have the same sum modulo $2$ as the rows of $A$ and
+$B$. Since $1+g$ is odd, either both pairs lie in one row each, or both pairs meet both
+rows. In the first case $y=0$, so $n_1x=0$ gives $n_1=0$, and $D-C$ is horizontal with
+$|D-C|=|x|$. Then $D-C=\pm(B-A)$, a contradiction. In the second case the row sums are
+equal, so $n_2=0$. Then $n_1x=0$ gives $n=0$, a contradiction.
+
+By Lemma~\ref{lem:rival}, a rival pair has no point in row $1$ and does not lie in one row.
+\end{proof}
+
+A \emph{chain} is a set of points of $\ZZ^2$ in which any 2 points $P,P'$ satisfy $P\le P'$
+or $P'\le P$ in both coordinates. The gadget of a double will be a chain.
+
+\begin{lemma}[chains]\label{lem:chain}
+A chain contains no corner triple and no mixed quadruple.
+\end{lemma}
+
+\begin{proof}
+Let $Q_0,Q_1,Q_2$ be a corner triple with the right angle at $Q_0$. The vectors $Q_1-Q_0$
+and $Q_2-Q_0$ are sides of a tilted rectangle, so all their coordinates are nonzero. In a
+chain, each of them has 2 positive or 2 negative coordinates. Then their dot product is not
+$0$, a contradiction.
+
+Let $\{A,B,C,D\}$ be a mixed quadruple in a chain, with $n$ as in
+Lemma~\ref{lem:mixedeq}. We can name the points so that $A\le B$ and $C\le D$. We measure
+the position of a point along the side $AB$ by $\varphi(P)=(P-A)\cdot U$ with $U=B-A$, so
+that $\varphi(A)=0$ and $\varphi(B)=|U|^2$. The equations $C+D=A+B+2n$ and $n\cdot U=0$
+give $\varphi(C)+\varphi(D)=|U|^2$. Also $|\varphi(D)-\varphi(C)|=|(D-C)\cdot U|<|U|^2$,
+since $|D-C|=|U|$ and $D-C\ne\pm U$. Hence $0<\varphi(P)<|U|^2$ for $P\in\{C,D\}$. The
+coordinates of $U$ are nonnegative. So a point $P\le A$ has $\varphi(P)\le0$, and a point
+$P\ge B$ has $\varphi(P)\ge|U|^2$. Since the 4 points form a chain, we get
+$A\le C\le D\le B$. Then $0\le D-C\le B-A$ in both coordinates, and $|D-C|=|B-A|$ forces
+$D-C=B-A$, a contradiction.
+\end{proof}
 
 Finally we count obstructions with given rows. In each case one column difference is a
 divisor of a fixed nonzero integer, and it determines the others up to a bounded number of
@@ -89,7 +188,8 @@ lies in column $0$. Here $k=(y_1-y_0)(y_2-y_0)$.
 \item Consider the quadruples $(A,B,C,D)$ that form a mixed quadruple with side $AB$ and
 diagonal $CD$, with these points in the rows $y_0,y_1,y_2,y_3$ and with $A$ in column $0$.
 Put $y=y_1-y_0$, $t=y_3-y_2$, and $n_2=\frac12(y_2+y_3-y_0-y_1)$. If $y\ne0$, there are at
-most $4\tau_0(n_2y)$ of them, and none unless $n_2$ is an integer. If $y=0$, there are at most $4\tau_0(t^2)$ of them.
+most $4\tau_0(n_2y)$ of them, and none unless $n_2$ is an integer. If $y=0$, there are at
+most $4\tau_0(t^2)$ of them.
 \item There are at most $2\tau_0(d^2)$ rival pairs $\{C,D\}$ with $C=(0,y_0)$ and $D$ in row
 $y_1$, where $d=y_1-y_0$.
 \end{enumerate}
@@ -97,7 +197,26 @@ The integers $k$, $n_2y$, $t^2$, and $d^2$ have absolute value at most $h^2$, so
 these numbers is at most $4\tmax(h)$.
 \end{lemma}
 
-\noindent\emph{Proof.} See Appendix~\ref{sec:appproofs}.
+\begin{proof}
+(a) Write $Q_1-Q_0=(x_1,y_1-y_0)$ and $Q_2-Q_0=(x_2,y_2-y_0)$. All 4 coordinates are
+nonzero, and $x_1x_2=-k$. So $k\ne0$, $x_1$ is a positive or negative divisor of $k$, and
+$x_1$ determines $x_2$.
+
+(b) Let $n=(n_1,n_2)$ be as in Lemma~\ref{lem:mixedeq}, and write $B-A=(x,y)$ and
+$D-C=(z,t)$. The second coordinate of $n$ is the number $n_2$ of the statement, and
+$|n_2|\le h-1$ since $A+n$ lies in the strip. We have $x\ne0$, $n_1x=-n_2y$, and
+$x^2+y^2=z^2+t^2$. Suppose first that $y\ne0$. Then $n_2\ne0$, since otherwise $n=0$. So $x$
+is a positive or negative divisor of the nonzero integer $n_2y$. Each such $x$ determines
+$n_1$ and allows at most 2 values of $z$. Suppose now that $y=0$. Then $n_1=0$ and
+$x^2-z^2=t^2$. Here $t\ne0$, since otherwise $D-C=\pm(B-A)$. Hence $|x|-|z|$ is a positive
+divisor of $t^2$, and it determines $|x|$ and $|z|$, where $z=0$ is allowed. This gives at
+most $4\tau(t^2)$ pairs $(x,z)$. In both cases $x$, $z$, and $n$ determine $B=A+(x,y)$ and
+then $C$ and $D$, by $C+D=A+B+2n$.
+
+(c) By Lemma~\ref{lem:rival}, the column $\delta$ of $D$ satisfies $\delta^2+d^2=\Lambda^2$
+with $d\ne0$ and an integer $\Lambda$. Then $\Lambda-|\delta|$ is a positive divisor of
+$d^2$, and it determines $|\delta|$.
+\end{proof}
 
 \subsection{One double}
 
@@ -132,7 +251,22 @@ $g$.
 \end{enumerate}
 \end{lemma}
 
-\noindent\emph{Proof.} See Appendix~\ref{sec:appproofs}.
+\begin{proof}
+(a) In a private obstruction every point lies in one of the 4 rows $r,s,1,g$. By
+Lemma~\ref{lem:count}(a), there are at most $4^3\cdot2\tmax(h)$ corner triples with rows
+in this set, up to horizontal translations. Each of them has at most 3 translates with a
+point in column $0$, and each translate has at most 2 other columns. This gives at most
+$768\,\tmax(h)$ elements of $A_e$. In the same way, Lemma~\ref{lem:count}(b) gives at most
+$4^4\cdot4\tmax(h)\cdot4\cdot3=12288\,\tmax(h)$ elements. The bound on $|a|$ is
+Lemma~\ref{lem:obswidth}.
+
+(b) Since $r,s\le g$, the gadget is a chain, so this is Lemma~\ref{lem:chain}.
+
+(c) Let $\{(0,c),D\}$ be such a rival pair. By Lemma~\ref{lem:rival}, $D$ is not in row
+$1$. So $D$ is in row $g$, and $c$ is odd, that is $c=r<g$. Lemma~\ref{lem:rival} gives
+an integer $j$ with $1\le j\le\min(r-1,h-g)$ such that $4j(g-r+j)$ is a perfect square.
+Then $j(g-r+j)$ is a perfect square, which contradicts Definition~\ref{def:good}.
+\end{proof}
 
 \subsection{Many doubles}
 
@@ -152,15 +286,146 @@ mixed quadruple $Q$ with the following 2 properties. Every point of $Q$ in a col
 with $e\in L$ lies in a row of $e$, and every other point of $Q$ lies in row $1$ or $g$.
 For every $e\in L$, at least one point of $Q$ lies in column $X_e$.
 \end{enumerate}
-These conditions only depend on the differences of the columns. The local lemma
-gives columns without bad sets as soon as, for every edge, the bad vectors of differences
-that involve it are few compared with the length of the interval
-(Lemma~\ref{lem:local}). With the worst case of Lemma~\ref{lem:count} an interval of
-length $c_0\,|\mathcal E|\,\tmax(h)^2$ suffices, for an absolute constant $c_0$
-(Lemma~\ref{lem:placement}).
+These conditions only depend on the differences of the columns. Fix an edge $e_0\in L$,
+and let $G_L$ be the number of integer vectors $(\delta_e)_{e\in L}$ with $\delta_{e_0}=0$
+that are bad as columns. The local lemma needs only a bound on these numbers.
+
+\begin{lemma}[local lemma]\label{lem:local}
+Let $\mathcal E$ be a set of parity edges that are good for $g$, and let $N\ge1$ be an
+integer such that
+\[
+ \sum_{L\ni e}G_L\,N^{-(|L|-1)}\le\frac1{16}\qquad\text{for every }e\in\mathcal E,
+\]
+where the sum is over the sets $L\subseteq\mathcal E$ with $2\le|L|\le4$. Then there are
+columns $X_e\in\{1,\dots,N\}$ for $e\in\mathcal E$ such that $(X_e)_{e\in L}$ is not bad
+for any such $L$.
+\end{lemma}
+
+\begin{proof}
+Choose the $X_e$ independently and uniformly from $\{1,\dots,N\}$, and let $E_L$ be the
+event that $(X_e)_{e\in L}$ is bad. Each vector of differences $X_e-X_{e_0}$ has
+probability at most $N^{-(|L|-1)}$, so $\Pr(E_L)\le p_L=G_LN^{-(|L|-1)}$. The event $E_L$
+depends only on the variables $X_e$ with $e\in L$, so it is mutually independent of the
+family of all events $E_{L'}$ with $L'\cap L=\emptyset$. We apply the local lemma in its
+general form~\cite[Lemma~5.1.1]{alonspencer2016} with the weights $\theta_L=2p_L<1$. Every
+set $L$ has at most 4 elements, so the weights of the sets $L'$ that meet $L$ sum to at
+most $4\cdot2\cdot\frac1{16}=\frac12$. Thus
+\[
+ \theta_L\prod_{L'\cap L\ne\emptyset}(1-\theta_{L'})\ge\theta_L\Bigl(1-\sum_{L'\cap
+ L\ne\emptyset}\theta_{L'}\Bigr)\ge\frac{\theta_L}2=p_L\ge\Pr(E_L),
+\]
+and with positive probability no event $E_L$ occurs.
+\end{proof}
+
+To bound $G_L$ for (B3) we record which point of $Q$ lies in which double. If $Q$ is a
+corner triple, list its points as $(Q_0,Q_1,Q_2)$ with the right angle at $Q_0$. If $Q$ is
+a mixed quadruple, list them as $(A,B,C,D)$ with the side $AB$ and the diagonal $CD$. Give
+each point of the list a \emph{type}. A point in a column $X_e$ with $e\in L$ gets the type
+$(e,c)$, where $c\in e$ is its row, and we call it a point of $e$. This is well defined
+since the columns $X_e$ are distinct. Every other point gets its row, which is $1$ or $g$,
+as its type, and we call it a \emph{sea point}. There are at most 10 types, so there are
+at most $10^3+10^4$ lists of types. A list of types $T$ fixes the rows of the points. Let
+$\gamma_T$ be the number of lists of points $Q^*$ of the same kind that have these rows and
+their first point in column $0$, which Lemma~\ref{lem:count}(a) and (b) bounds.
+
+\begin{lemma}[bad vectors]\label{lem:badvectors}
+Let $L\subseteq\mathcal E$ with $2\le|L|\le4$. Then $G_L$ is at most the sum of the
+following 3 numbers, where the first 2 are present only for $L=\{e,f\}$.
+\begin{enumerate}[(G1)]
+\item $(|A_e|+1)(|A_f|+1)$, which bounds the vectors that are bad by (B1).
+\item $\sum_{c\in e,\,c'\in f}2\tau_0\bigl((c-c')^2\bigr)$, which bounds the vectors that
+are bad by (B2).
+\item $\sum_T\gamma_T$, where the sum is over the lists of types $T$ in which every
+$e\in L$ occurs, which bounds the vectors that are bad by (B3).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $|L|=2$ a vector is determined by the difference $X_f-X_e$. In (B1) this difference
+lies in $A_e^*-A_f^*$, which has at most $(|A_e|+1)(|A_f|+1)$ elements. In (B2), for each of
+the 4 choices of $c\in e$ and $c'\in f$, Lemma~\ref{lem:count}(c) applied to the translate
+of the rival pair by $-X_e$ columns allows at most $2\tau_0((c-c')^2)$ differences. In
+(B3) let $T$ be the list of types of $Q$, so that every $e\in L$ occurs in $T$. Then $Q$ is
+a horizontal translate of some $Q^*$ counted by $\gamma_T$. If it is the translate by $x$
+columns, then $X_e$ is $x$ plus the column of every point of $Q^*$ of type $(e,c)$, so
+$Q^*$ and $T$ determine all differences $X_e-X_{e_0}$.
+\end{proof}
+
+With the last sentence of Lemma~\ref{lem:count} this gives the uniform bound.
+
+\begin{lemma}[uniform placement]\label{lem:placement}
+There is an absolute constant $c_0$ with the following property. Let $\mathcal E$ be a
+nonempty set of parity edges that are good for $g$, and let
+$N\ge c_0\,|\mathcal E|\,\tmax(h)^2$ be an integer. Then there are columns
+$X_e\in\{1,\dots,N\}$ for $e\in\mathcal E$ such that $(X_e)_{e\in L}$ is not bad for any
+$L\subseteq\mathcal E$ with $2\le|L|\le4$.
+\end{lemma}
+
+\begin{proof}
+Write $\tmax=\tmax(h)$ and $\nu=|\mathcal E|$. By Lemmas~\ref{lem:badvectors}
+and~\ref{lem:onedouble}(a), (B1) contributes at most $2^{30}\tmax^2$ to $G_L$, and (B2)
+and (B3) contribute at most $16\tmax$ and $11000\cdot4\tmax$. So $G_L\le c_1\tmax^2$ for
+$|L|=2$ and $G_L\le c_1\tmax$ for $|L|\ge3$, with $c_1=2^{31}$. An edge $e$ lies in at most
+$\nu^{|L|-1}$ sets $L$ of a given size. Put $c_0=48c_1$. For $N\ge c_0\nu\tmax^2$ we get
+\[
+ \sum_{L\ni e}G_LN^{-(|L|-1)}\le c_1\Bigl(\frac{\nu\tmax^2}{N}+\frac{\nu^2\tmax}{N^2}
+ +\frac{\nu^3\tmax}{N^3}\Bigr)\le\frac{3c_1}{c_0}=\frac1{16},
+\]
+and Lemma~\ref{lem:local} applies.
+\end{proof}
 
 Columns without bad sets give a blackout without obstructions, whatever the other
-singletons are (Lemma~\ref{lem:block}). With one pair of sea rows this already gives blackouts.
+singletons are. We state this for an interval of columns, since for odd $h$ we will use
+several blocks with different sea rows. In a blackout of the strip we say that a column is
+a \emph{double on $e$} if it is black in the 2 rows of $e$ and in no other row, and a
+\emph{singleton in row $j$} if it is black only in row $j$.
+
+\begin{lemma}[one block]\label{lem:block}
+Let $\mathcal E$ be a set of parity edges that are good for $g$, and let
+$(X_e)_{e\in\mathcal E}$ be integers such that $(X_e)_{e\in L}$ is not bad for any
+$L\subseteq\mathcal E$ with $2\le|L|\le4$. Let $I\subseteq\ZZ$ be an interval and let $Z$
+be a blackout of the strip with the following 3 properties for every column $x\in I$.
+\begin{enumerate}[(1)]
+\item If $x=X_e$ for some $e\in\mathcal E$, then column $x$ is a double on $e$.
+\item If $x=X_e+a$ for some $e\in\mathcal E$ and $a\in A_e$, then column $x$ is a singleton
+in row $1$ if $a<0$, and in row $g$ if $a>0$.
+\item Otherwise column $x$ is a singleton in row $1$ or $g$.
+\end{enumerate}
+Then $Z$ contains no obstruction whose points all lie in columns of $I$.
+\end{lemma}
+
+The proof sorts an obstruction $Q$ by the set $L$ of the doubles it meets. For empty $L$ it
+is excluded by Lemma~\ref{lem:sea}, for $|L|=1$ by Lemma~\ref{lem:onedouble}, and for
+$|L|\ge2$ by (B2) and (B3). The condition (B1) makes the rules (1) and (2) consistent.
+
+\begin{proof}
+Since (B1) fails for all pairs, the columns $X_e$ are distinct, and (1) and (2) never apply
+to the same column or give 2 different rules for it. Let $Q$ be an obstruction in the
+columns of $I$ whose points are black. Let $L$ be the set of edges $e\in\mathcal E$ such
+that column $X_e$ contains a point of $Q$. By (1), a point of $Q$ in a column $X_e$ with
+$e\in L$ lies in a row of $e$. Every other point of $Q$ lies in a column that is not $X_f$
+for any $f\in\mathcal E$, since otherwise $f\in L$. By (2) and (3), it is the only black
+point of its column and lies in row $1$ or $g$.
+
+Suppose first that $Q$ is a rival pair. Its 2 points lie in different columns. If $L$ is
+empty, this contradicts Lemma~\ref{lem:sea}. If $L=\{e\}$, then $Q$ consists of a point
+$(X_e,c)$ with $c\in e$ and a point in row $1$ or $g$, and its translate by $-X_e$ columns
+contradicts Lemma~\ref{lem:onedouble}(c). If $L=\{e,f\}$, then $Q=\{(X_e,c),(X_f,c')\}$
+with $c\in e$ and $c'\in f$, so (B2) holds for $L$.
+
+Suppose now that $Q$ is a corner triple or a mixed quadruple. If $L$ is empty, this
+contradicts Lemma~\ref{lem:sea}. Suppose that $|L|\ge2$. Then $|L|\le4$, since $Q$ has at
+most 4 points. The columns $X_e$ with $e\in L$ are distinct, the first property in (B3) was
+shown at the start of the proof, and the second property is the definition of $L$. So (B3)
+holds for $L$, a contradiction. Suppose finally that $L=\{e\}$, and translate $Q$ by $-X_e$
+columns to an obstruction $Q'$. Then $Q'$ is private to $e$. Hence every point of $Q'$
+outside column $0$ lies in a column $a\in A_e$, and the corresponding point of $Q$ lies in
+column $X_e+a$. This column is not a column $X_f$, so (2) applies to it, and this point is
+in row $1$ if $a<0$ and in row $g$ if $a>0$. Thus $Q'$ is contained in the gadget
+$\Gamma_e$, which contradicts Lemma~\ref{lem:onedouble}(b).
+\end{proof}
+
+With one pair of sea rows this already gives blackouts.
 
 \begin{lemma}[one pair of sea rows]\label{lem:family}
 Let $g=h$ for an even $h\ge4$, or $g=h-1$ for an odd $h\ge5$. Let $\mathcal F$ be a set of
@@ -170,7 +435,17 @@ every $m\ge N$ there is a valid blackout of the $h\times m$ grid with $m+|\mathc
 points. For even $h$ every parity edge is good for $h$.
 \end{lemma}
 
-\noindent\emph{Proof.} See Appendix~\ref{sec:appproofs}.
+\begin{proof}
+Here $g$ is even and $2g-1>h$. For $g=h$ every parity edge $\{r,s\}$ is good, since
+$\min(r-1,h-g)=0$. Let $Z$ be the blackout of the strip in which column $X_e$ is a double
+on $e$, column $X_e+a$ with $a\in A_e$ is a singleton in row $1$ if $a<0$ and in row $g$ if
+$a>0$, and every other column is a singleton in row $1$. It satisfies the hypotheses of
+Lemma~\ref{lem:block} with $I=\ZZ$, so it contains no obstruction. For $m\ge N$ let $S$ be
+the set of points of $Z$ in the columns $1$ to $m$. Every column of $S$ is a singleton or a
+double. The doubles are the $|\mathcal F|$ columns $X_e\le N\le m$, and their row pairs are
+the edges of $\mathcal F$. Hence $|S|=m+|\mathcal F|$, and $S$ is valid by
+Lemma~\ref{lem:reduction}.
+\end{proof}
 
 Lemmas~\ref{lem:placement} and~\ref{lem:family} give $m_h\le c_0\,q_h\,\tmax(h)^2+1$ for
 even $h$. In the rest of the section we replace $\tmax(h)^2$ by a power of $\log h$.
@@ -188,14 +463,255 @@ $j\in\{0,1,2,3,4\}$ and every real $x\ge1$
 \]
 \end{lemma}
 
-\noindent\emph{Proof.} See Appendix~\ref{sec:appproofs}.
+\begin{proof}
+A divisor $d$ of $ab$ is the product of $\gcd(d,a)$ and $d/\gcd(d,a)$, and the second
+factor divides $b$. This gives the first claim. Put $S_j(x)=\sum_{k\le x}\tau(k)^j$ and
+$T_j(x)=\sum_{k\le x}\tau(k)^j/k$. We show $S_j(x)\le x(1+\log x)^{2^j-1}$ and
+$T_j(x)\le(1+\log x)^{2^j}$ by induction on $j$. For $j=0$ these are $\lfloor x\rfloor\le x$
+and the bound for the harmonic sum. By the first claim,
+$\tau(k)^{j+1}=\sum_{d\mid k}\tau(k)^j\le\sum_{dd'=k}\tau(d)^j\tau(d')^j$. Summing over
+$k\le x$ gives
+\[
+ S_{j+1}(x)\le\sum_{d\le x}\tau(d)^jS_j(x/d)\le x(1+\log x)^{2^j-1}T_j(x)
+ \qquad\text{and}\qquad T_{j+1}(x)\le T_j(x)^2 ,
+\]
+which completes the induction.
+\end{proof}
+
+All our sums over partners have the following form, in which one row runs over a full
+range.
+
+\begin{lemma}[form sums]\label{lem:formsum}
+Let $F(r,s)=\alpha r+\beta s+\gamma$ with $\alpha,\beta\in\{0,\pm\frac12,\pm1\}$, not both
+$0$, and a real $\gamma$, and suppose that $|F(r,s)|\le h$ for all rows $r,s$. Then for
+$j\in\{1,2\}$
+\[
+ \sum_{\{r,s\}}\tau_0(F(r,s))^j\le2h^2\lambda_h^{2^j-1},
+\]
+where the sum is over all parity edges.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha\ne0$, and fix $s$. As $r$ runs over the odd rows, the values $F(r,s)$ are
+distinct, so each integer $k$ with $1\le k\le h$ is the absolute value of at most 2 of
+them. By Lemma~\ref{lem:divisor} the sum over $r$ is at most $2h\lambda_h^{2^j-1}$. There
+are at most $h/2$ even rows $s$. The case $\beta\ne0$ is the same, with at most $(h+1)/2$
+odd rows $r$ and $(h+1)h\le2h^2$.
+\end{proof}
+
+The second moment of the weight in Lemma~\ref{lem:moments} below needs 3 more estimates.
+Write $\tau_k(n)$ for the number of $k$-tuples of positive integers with product $n$, so
+that $\tau_2=\tau$.
+
+\begin{lemma}[squares]\label{lem:squares}
+We have $\tau(k^2)^2\le\tau_9(k)$ for every positive integer $k$, and
+$\sum_{k\le x}\tau(k^2)^2\le x(1+\log x)^8$ for every real $x\ge1$.
+\end{lemma}
+
+\begin{proof}
+All the functions involved are multiplicative, so it suffices to compare them at a prime
+power $p^i$ with $i\ge1$. A $k$-tuple with product $p^i$ is a list of $k$ nonnegative
+exponents with sum $i$, so $\tau_k(p^i)=\binom{i+k-1}{k-1}$. Hence
+$\tau(p^{2i})=2i+1\le\frac12(i+1)(i+2)=\tau_3(p^i)$. Given a list $u$ of length $a$ and a
+list $v$ of length $b$, both with sum $i$, the northwest corner rule gives an $a\times b$
+matrix of nonnegative integers with row sums $u$ and column sums $v$, and the matrix
+determines $u$ and $v$. Its $ab$ entries are a list with sum $i$, so
+$\tau_a(p^i)\tau_b(p^i)\le\tau_{ab}(p^i)$. Thus $\tau(k^2)^2\le\tau_3(k)^2\le\tau_9(k)$.
+For the sum we show $\sum_{n\le x}\tau_k(n)\le x(1+\log x)^{k-1}$ by induction on $k$. The
+case $k=1$ is $\lfloor x\rfloor\le x$. Since $\tau_k(n)=\sum_{d\mid n}\tau_{k-1}(d)$, we get
+\[
+ \sum_{n\le x}\tau_k(n)\le x\sum_{d\le x}\frac{\tau_{k-1}(d)}d
+ \le x\Bigl(\sum_{d\le x}\frac1d\Bigr)^{k-1}\le x(1+\log x)^{k-1},
+\]
+where the middle step expands the power and keeps the products $d_1\cdots d_{k-1}\le x$.
+\end{proof}
+
+We also need the prime numbers, through Mertens' estimates~\cite[Chapter~XXII]{hardywright2008}.
+There is an absolute constant $C_M\ge1$ such that for every real $y\ge2$
+\begin{equation}\label{eq:mertens}
+ \sum_{p\le y}\frac1p\le\log(1+\log y)+C_M\qquad\text{and}\qquad
+ \sum_{p\le y}\frac{\log p}p\le\log y+C_M ,
+\end{equation}
+where $p$ runs over the primes. For a real $X\ge1$ put $\ell(X)=1+\log(1+\log X)$, and
+write $\ell_h=\ell(h)=1+\log\lambda_h$.
+
+\begin{lemma}[prime factors of a shift]\label{lem:shiftprimes}
+Let $X\ge3$, and let $\beta$ be a nonzero integer with $|\beta|\le X^2$. Then
+$\sum_{p\mid\beta}1/p\le\log\ell(X)+C_M+3$. Hence for every $E\ge0$
+\[
+ \prod_{p\mid\beta}\Bigl(1+\frac Ep\Bigr)\le e^{E(C_M+3)}\,\ell(X)^E .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $y=1+3\log X$. The number of primes that divide $\beta$ is at most
+$\log_2|\beta|\le2\log_2X<3\log X$, so the primes $p>y$ contribute less than
+$3\log X/y<1$. The primes $p\le y$ contribute at most $\log(1+\log y)+C_M$
+by~\eqref{eq:mertens}, and $1+\log y\le1+\log3+\log(1+\log X)\le3\,\ell(X)$, so
+$\log(1+\log y)\le\log3+\log\ell(X)$. The second claim follows from $1+t\le e^t$.
+\end{proof}
+
+Two forms whose linear parts in the rows are proportional, and which differ by a nonzero
+constant, lead in the second moment of the weight to a sum of 2 divisor functions at 2
+linear forms in one variable, and the constant can have many small prime factors. The next
+lemma bounds such sums uniformly in the constant. Bounds of this kind for multiplicative
+functions are classical, and we prove the case that we need by an elementary argument.
+Its proof splits the product of the 2 values into a part made of small primes and a rest,
+and uses that the values with a given small part lie in few residue classes.
+
+\begin{lemma}[shifted sums]\label{lem:shifted}
+There is an absolute constant $C_Z$ with the following property. Let $X\ge3$ be an integer,
+let $\alpha\in\{1,-1,2,-2\}$, and let $\beta$ be a nonzero integer with $|\beta|\le X^2$.
+Then
+\[
+ \sum_n\tau(n)^2\,\tau(|\alpha n+\beta|)^2\le C_Z\,X(1+\log X)^8\,\ell(X)^{16},
+\]
+where the sum is over the integers $n$ with $1\le n\le X$ and $1\le|\alpha n+\beta|\le X^2$.
+\end{lemma}
+
+\begin{proof}
+Below, $K_1,K_2,\dots$ are absolute constants. For $n$ in the sum put $n'=|\alpha n+\beta|$
+and $Y=nn'\le X^3$. Write $\Omega(k)$ for the number of prime factors of $k$ with
+multiplicity, so that $\tau(k)\le2^{\Omega(k)}$.
+
+We first split $Y$. List the prime factors of $Y$ with multiplicity as
+$p_1\le\dots\le p_J$, where among equal primes the copies that come from $n$ stand first,
+and let $j\ge0$ be maximal with $p_1\cdots p_j\le X$. Let $a_1$ be the product of the $p_i$
+with $i\le j$ that come from $n$, and $a_2$ the product of those that come from $n'$. Put
+$a=a_1a_2$ and $b=Y/a$. Then $a_1\mid n$, $a_2\mid n'$, $a\le X$, and
+\[
+ \tau(n)^2\tau(n')^2\le\tau(a_1)^2\,\tau(a_2)^2\,4^{\Omega(b)}
+\]
+by Lemma~\ref{lem:divisor}. If $b>1$, let $p=p_{j+1}$ be the smallest prime factor of $b$.
+Then $ap>X$, every prime factor of $a$ is at most $p$, and
+$\Omega(b)\le\log Y/\log p\le3\log X/\log p$.
+
+Next we count. Let $a_1,a_2\ge1$ with $a_1a_2\le X$, and put $e=\gcd(a_1,a_2)$. We claim
+that at most $4eX/(a_1a_2)$ integers $n\le X$ satisfy $a_1\mid n$ and
+$a_2\mid\alpha n+\beta$, and none unless $e\mid\beta$. Indeed $e$ divides $n$ and
+$\alpha n+\beta$, so $e\mid\beta$. Write $n=a_1k$ with $k\le X/a_1$, and put
+$d=\gcd(\alpha a_1,a_2)\le2e$. The congruence $\alpha a_1k\equiv-\beta$ modulo $a_2$ holds
+for $k$ in at most one residue class modulo $a_2/d$, and this class has at most
+$Xd/(a_1a_2)+1\le2Xd/(a_1a_2)$ elements up to $X/a_1$, since $a_1a_2\le X\le Xd$.
+
+Fix $\kappa=14$ and $P_0=\mathrm{e}^{8\kappa}$. Every $n$ in the sum is in one of the following 3
+cases, and we bound the contribution of each.
+
+\emph{Case 1. $b=1$, or $p>X^{1/2}$.} Then $\Omega(b)\le5$. By the count, these $n$
+contribute at most
+\[
+ 4^5\cdot4X\sum\frac{e\,\tau(a_1)^2\tau(a_2)^2}{a_1a_2},
+\]
+where the sum is over the pairs with $a_1a_2\le X$ and $e=\gcd(a_1,a_2)$ a divisor of
+$\beta$. We enlarge it by taking every divisor $e$ of $\beta$ and all $a_i=ek_i$ with
+$k_i\le X$. With $\tau(ek)\le\tau(e)\tau(k)$ and the bound for $T_2$ in the proof of
+Lemma~\ref{lem:divisor}, the contribution is at most
+\[
+ 4^6X(1+\log X)^8\sum_{e\mid\beta}\frac{\tau(e)^4}e .
+\]
+The last sum is at most $\prod_{p\mid\beta}(1+16/p+K_1/p^2)$, since
+$\sum_{i\ge2}(i+1)^4p^{-i}\le p^{-2}\sum_{i\ge2}(i+1)^42^{2-i}$, and by
+Lemma~\ref{lem:shiftprimes} it is at most $K_2\,\ell(X)^{16}$.
+
+\emph{Case 2. $P_0\le p\le X^{1/2}$.} Put $s=\lfloor\log X/\log p\rfloor$, so that
+$s\ge2$, $X^{1/(s+1)}<p\le X^{1/s}$, and $s\le\log X/(8\kappa)$. Put $y=X^{1/s}$ and
+$\delta=\kappa s/\log X$, so that $\delta\le1/8$, $\delta\log y=\kappa$, and
+$y^\delta=\mathrm{e}^\kappa$. Here $\Omega(b)<3(s+1)$, $a>X/p\ge X^{1/2}$, and every prime factor of
+$a$ is at most $y$. So $1\le(a_1a_2)^\delta X^{-\delta/2}$ with $X^{-\delta/2}=\mathrm{e}^{-\kappa
+s/2}$. By the count, the $n$ with a given $s$ contribute at most
+\[
+ 4^{3(s+1)}\cdot4X\,\mathrm{e}^{-\kappa s/2}\sum_e\sum_{k_1,k_2}
+ \frac{e\,\tau(ek_1)^2\tau(ek_2)^2}{e^2k_1k_2}(e^2k_1k_2)^\delta
+ \le4^{3(s+1)}\cdot4X\,\mathrm{e}^{-\kappa s/2}\,G\,H^2 ,
+\]
+where $e$ runs over the divisors of $\beta$ and $k_1,k_2$ over the positive integers, all
+with prime factors at most $y$, and
+\[
+ G=\sum_e\tau(e)^4e^{2\delta-1},\qquad H=\sum_k\tau(k)^2k^{\delta-1} .
+\]
+We bound $H$ by its Euler product. Since $1-\delta\ge7/8$, the terms with $i\ge2$ in
+$\sum_i(i+1)^2p^{-i(1-\delta)}$ are at most $K_3p^{-7/4}$, so
+$\log H\le4\sum_{p\le y}p^\delta/p+K_4$. For $p\le y$ we have
+$p^\delta-1\le\delta(\log p)\,p^\delta\le\delta\mathrm{e}^\kappa\log p$, so by~\eqref{eq:mertens}
+\[
+ \sum_{p\le y}\frac{p^\delta}p\le\log(1+\log y)+C_M+\delta\mathrm{e}^\kappa(\log y+C_M)
+ \le\log(1+\log X)+K_5 ,
+\]
+and $H\le K_6(1+\log X)^4$. For $G$, the factor of the Euler product at a prime
+$p\mid\beta$ with $p\le y$ is at most $1+16p^{2\delta}/p+K_7p^{-3/2}$, since
+$1-2\delta\ge3/4$. This is at most
+$(1+16/p)\bigl(1+16(p^{2\delta}-1)/p+K_7p^{-3/2}\bigr)$, and in the same way as for $H$ we
+have $\sum_{p\le y}(p^{2\delta}-1)/p\le2\mathrm{e}^{2\kappa}(\kappa+C_M)$. So
+$G\le K_8\prod_{p\mid\beta}(1+16/p)\le K_9\,\ell(X)^{16}$ by Lemma~\ref{lem:shiftprimes}.
+Since $3\log4<4.16$ and $\kappa/2=7$, the sum of $4^{3(s+1)}\mathrm{e}^{-\kappa s/2}$ over $s\ge2$ is
+at most $\sum_s\mathrm{e}^{4.16-2.84s}$, which is finite. So Case 2 contributes at most
+$K_{10}X(1+\log X)^8\ell(X)^{16}$.
+
+\emph{Case 3. $p<P_0$ and $p\le X^{1/2}$.} Again $a>X^{1/2}$, and now every prime factor of
+$a_1$ and of $a_2$ is less than $P_0$. At most $(1+\log_2X)^{\pi_0}$ integers up to $X$
+have this property, where $\pi_0$ is the number of primes below $P_0$. By the count and
+$e\le(a_1a_2)^{1/2}$, each pair $(a_1,a_2)$ has at most $4X(a_1a_2)^{-1/2}<4X^{3/4}$ values
+of $n$. By~\cite[Theorem~315]{hardywright2008} there is an absolute constant $K_{11}$ with
+$\tau(k)\le K_{11}k^{1/48}$, so $\tau(n)^2\tau(n')^2\le K_{11}^4Y^{1/24}\le K_{11}^4X^{1/8}$.
+So Case 3 contributes at most $4K_{11}^4X^{7/8}(1+\log_2X)^{2\pi_0}\le K_{12}X$.
+
+The 3 cases cover every $n$, and adding them gives the lemma.
+\end{proof}
 
 \subsection{Sea factors and normal edges}
 
-From now on $h-g\le3$, and $h\ge9$ if $g<h$, so that $g\ge6$ in the second case.
-The counts of Lemma~\ref{lem:count} are divisor functions of differences of rows. If 2
-points of an obstruction lie in the 2 sea rows, such a difference is $g-1$, and
-$\tau(g-1)$ can be large. The next lemma shows that this is rare.
+The sea rows that we use are $g=h$ for even $h$, and $g=h-1$ and $g=h-3$ for odd $h\ge9$
+(Appendix~\ref{sec:appendix}). So from now on $h-g\le3$, and $h\ge9$ if $g<h$, so that
+$g\ge6$ in the second case. The first condition keeps the rows that Lemma~\ref{lem:seafactor}
+below produces at most $7$ and the number of row sums there at most $3$, and $g\ge6$ means
+that the rows $2$ to $4$ are not sea rows.
+
+The counts of Lemma~\ref{lem:count} are divisor functions of products of differences of
+rows. For real numbers $x,y$ put $\pi(x,y)=\tau(|xy|)$ if $x$ and $y$ are nonzero integers,
+and $\pi(x,y)=0$ otherwise, so that $\pi(x,y)\le\tau_0(x)\tau_0(y)$ by
+Lemma~\ref{lem:divisor}. Consider a list of types as in Lemma~\ref{lem:badvectors}, or the
+types $(e,r)$, $(e,s)$, $1$, $g$ of the points of a private obstruction of $e=\{r,s\}$,
+where the points in column $0$ are the points of $e$. By Lemma~\ref{lem:count}, the number
+$\gamma_T$ is at most
+\begin{equation}\label{eq:gT}
+ 2\pi(y_1-y_0,\,y_2-y_0)\qquad\text{or}\qquad
+ 4\pi(y,n_2)+4\pi(t,t)
+\end{equation}
+for a corner triple or a mixed quadruple, where the last term is only present for $y=0$. We
+call $y_1-y_0$, $y_2-y_0$, $y$, $n_2$, and $t$ the \emph{factors} of the list. Each factor
+is a difference of the rows of 2 points, or half of a sum of the rows of 4 points with
+signs. So it is a linear function of the rows of the edges in the list, with the sea rows
+as constants. The points of an obstruction are distinct, and a double has only 2 black
+points, one in each of the 2 rows of its edge. So 2 points of a list in one column $X_e$
+lie in different rows of $e$, and each row of an edge belongs to at most one point of a
+factor. Hence no row of an edge cancels in a factor. Its coefficient
+is $\pm1$ in a difference and $\pm\frac12$ in $n_2$ if a point in this row occurs in the
+factor, and $0$ otherwise. A factor is a \emph{sea factor} if all its points
+are sea points. Its value is $0$ or $\pm(g-1)$, and $\tau(g-1)$ can be large, so we must
+exclude the sea factors. The factor $n_2$ is not a sea factor, since a list contains a point
+of an edge. We call a factor \emph{private to $e$} if it is not a sea factor and contains
+no point of an edge other than $e$. Table~\ref{tab:factors} shows how the 3 types of
+factors are bounded in the placement of a class (Lemma~\ref{lem:classes}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+factor & its points & bound\\
+\midrule
+private to $e$ & points of $e$ and sea points & $\pi(F_1,F_2)<u(e)$, definition of $u$\\
+with a partner & a point of an edge $f\ne e$ & sum over $f$, Lemma~\ref{lem:formsum}\\
+sea factor & sea points only & excluded or counted by Lemma~\ref{lem:seafactor}\\
+\bottomrule
+\end{tabular}
+\caption{The 3 types of factors of a list of types for an edge $e$ and its partners, and
+the bounds that the placement of a class uses for them.}
+\label{tab:factors}
+\end{table}
+
+If 2 points of an obstruction lie in the 2 sea rows, their difference is a sea factor
+$\pm(g-1)$. The next lemma shows that this is rare.
 
 \begin{lemma}[sea factors]\label{lem:seafactor}
 Let $Q$ be a corner triple or a mixed quadruple of the strip whose points lie in rows
@@ -213,7 +729,19 @@ in row $g$.
 In particular (a) and (b) do not occur for $g=h$.
 \end{lemma}
 
-\noindent\emph{Proof.} See Appendix~\ref{sec:appproofs}.
+\begin{proof}
+(a) The fourth corner is $Q_1+Q_2-Q_0$. If $Q_0$ is in row $g$ and $Q_1$ in row $1$, its row
+is $y_2+1-g\ge1$, so $y_2\ge g$, and then $y_2=g$ and the side $Q_0Q_2$ is horizontal. So
+$Q_0$ is in row $1$ and the fourth corner is in row $y_2+g-1\le h$, where $y_2\ne1$.
+
+(b) With $n$ as in Lemma~\ref{lem:mixedeq}, the points $A+n$ and $B+n$ lie in the rows
+$1+n_2$ and $g+n_2$ of the strip, in some order, so $0\le n_2\le h-g$, and $n_2\ne0$ as in
+the proof of Lemma~\ref{lem:count}(b). The rows of $C$ and $D$ have the sum $1+g+2n_2$. If
+one of them is $1$, the other is $g+2n_2>g$. If one of them is $g$, the other is $1+2n_2$.
+
+(c) The sum of the rows of $C$ and $D$ is twice the row of $A$ plus $2n_2$, which is even,
+and $1+g$ is odd.
+\end{proof}
 
 So sea factors only occur for odd $h$, and then only together with a point in a row at
 most $7$ or with 2 points of edges whose rows have one of at most 3 sums. We call a parity
@@ -224,55 +752,171 @@ sums is taken by at most $(h+1)/2$ of them.
 
 \subsection{Weights and classes}
 
-The \emph{weight} of a parity edge $e=\{r,s\}$ collects the divisor functions of all
-differences and half sums that can be formed from its 2 rows and the sea rows. Let $\mathcal L$ be the set of
-all forms $u-u'$ and $\frac12(u_1+u_2-u_3-u_4)$ with $u,u',u_i\in\{r,s,1,g\}$ that are not
-constant in $(r,s)$, and put
+Lemma~\ref{lem:onedouble}(a) bounds $|A_e|$ by the worst case $\tmax(h)$ of
+Lemma~\ref{lem:count}. By~\eqref{eq:gT}, the private obstructions of $e$ are in fact counted
+by the numbers $\pi(F_1,F_2)$ for 2 factors $F_1,F_2$ in the rows $r,s,1,g$. So we bound
+$|A_e|$ by the sum of these numbers over all pairs of forms that such factors can take, and
+this sum is the weight of $e$. It takes $\tau$ of a product of 2 forms where a bound by
+$\tau_0(F_1)^2+\tau_0(F_2)^2$ would take the fourth power of $\tau$ at each form, and this
+is what makes its second moment small. Let $\mathcal L$ be the set of the forms $u-u'$ and
+$\frac12(u_1+u_2-u_3-u_4)$ with $u,u',u_i\in\{r,s,1,g\}$, as functions of $(r,s)$, in
+which each of $r$ and $s$ occurs at most once and at least one of them occurs. There are
+$38$ such forms. Their coefficients of $r$ and $s$ lie in $\{0,\pm\frac12,\pm1\}$ and are
+not both $0$, and their absolute values are at most $h-1$ for all rows $r,s$. The
+\emph{weight} of a parity edge $e=\{r,s\}$ is
 \[
- v(e)=1+\sum_{\ell\in\mathcal L}\tau_0(\ell(r,s))^2 .
+ u(e)=1+\sum_{F_1,F_2\in\mathcal L}\pi\bigl(F_1(r,s),F_2(r,s)\bigr),
 \]
-Then $|\mathcal L|\le272$.
+where the sum is over ordered pairs. A factor of a list that is private to $e$ is a form of
+$\mathcal L$ in the 2 rows of $e$, since each row of $e$ belongs to at most one point of a
+factor. So $\pi(F_1,F_2)<u(e)$ for any 2 factors $F_1,F_2$ that are private to $e$, and
+in particular $\tau_0(F_1)\le\pi(F_1,F_1)<u(e)$. Since $\pi(x,y)\le\tmax(h)\le2h$ for
+$|x|,|y|\le h$, we have $u(e)\le1+38^2\cdot2h\le2^{12}h$.
 
 \begin{lemma}[private count]\label{lem:private}
-For every normal edge $e$ we have $|A_e|\le2^{15}\,v(e)$.
+For every normal edge $e$ we have $|A_e|\le2^{15}\,u(e)$.
 \end{lemma}
 
-\noindent\emph{Proof.} See Appendix~\ref{sec:appproofs}.
+\begin{proof}
+We repeat the proof of Lemma~\ref{lem:onedouble}(a) with the bound~\eqref{eq:gT}. Consider
+a private corner triple or mixed quadruple of $e$ and its list of types, and a nonzero term
+of~\eqref{eq:gT}. If a factor of this term is a sea factor, then its 2 points lie in the
+rows $1$ and $g$, and Lemma~\ref{lem:seafactor} gives a point of $e$ in a row at most $7$,
+or 2 points of $e$ whose rows have the sum $g+1+2n_2$, or a mixed quadruple that does not
+exist. For a normal edge the first 2 cases do not occur. So all factors of the nonzero
+terms are private to $e$, and~\eqref{eq:gT} is at most $8u(e)$. There are at most $4^3$
+and $4^4$ lists of types, each obstruction has at most 4 translates with a point in column
+$0$, and each translate has at most 3 other columns. This gives
+$|A_e|\le(4^3\cdot2\cdot3\cdot2+4^4\cdot8\cdot4\cdot3)\,u(e)\le2^{15}u(e)$.
+\end{proof}
+
+The second moment of the weight is a sum over the pairs of forms. For 2 forms with
+independent linear parts the values at an edge determine the edge, and for proportional
+forms the product is about a square. The remaining pairs differ by a constant, and they
+need Lemma~\ref{lem:shifted}.
 
 \begin{lemma}[moments]\label{lem:moments}
-The weights of all parity edges satisfy $\sum_ev(e)^2\le2^{18}h^2\lambda_h^{15}$. Moreover,
-for every $F$ as in Lemma~\ref{lem:formsum},
-\[
- \sum_f\tau_0(F(f))\,v(f)\le2^{10}h^2\lambda_h^{9},
-\]
-where the sum is over all parity edges $f=\{r,s\}$ and $F(f)=F(r,s)$.
+There is an absolute constant $c_5$ such that for every $h\ge3$ the weights of all parity
+edges satisfy $\sum_eu(e)^2\le c_5\,h^2\lambda_h^8\ell_h^{16}$.
 \end{lemma}
 
-\noindent\emph{Proof.} See Appendix~\ref{sec:appproofs}.
+\begin{proof}
+By the Cauchy--Schwarz inequality,
+$u(e)^2\le(1+38^2)\bigl(1+\sum_{F_1,F_2}\pi(F_1(e),F_2(e))^2\bigr)$, and there are at
+most $h^2$ parity edges. So it suffices to bound $\sum_e\pi(F_1(e),F_2(e))^2$ by a constant
+times $h^2\lambda_h^8\ell_h^{16}$ for each pair. Write $F_i=a_ir+b_is+c_i$. There are 3
+kinds of pairs.
+
+\emph{The vectors $(a_1,b_1)$ and $(a_2,b_2)$ are linearly independent.} Then the map
+$e\mapsto(F_1(e),F_2(e))$ is injective. With $\pi\le\tau_0\tau_0$ and
+Lemma~\ref{lem:divisor}, the sum is at most $\bigl(2\sum_{k\le h}\tau(k)^2\bigr)^2\le
+4h^2\lambda_h^6$.
+
+\emph{We have $F_2=\rho F_1$ for a real $\rho$.} The coefficients lie in
+$\{0,\pm\frac12,\pm1\}$, so $|\rho|$ is $1$, $2$, or $\frac12$. Let $G$ be the one of
+$F_1,F_2$ with the smaller absolute value. If both values are nonzero integers, then
+$|F_1F_2|$ is $G^2$ or $2G^2$, so $\pi(F_1,F_2)\le2\tau_0(G^2)$. The proof of
+Lemma~\ref{lem:formsum} with Lemma~\ref{lem:squares} in place of Lemma~\ref{lem:divisor}
+gives $\sum_e\tau_0(G(e)^2)^2\le2h^2\lambda_h^8$.
+
+\emph{We have $(a_2,b_2)=\rho(a_1,b_1)$, and $\beta=F_2-\rho F_1$ is a nonzero constant.}
+Exchanging the 2 forms if necessary, we can assume that $|\rho|$ is $1$ or $2$. If no edge
+has both values in the nonzero integers, the sum is $0$. Otherwise $\beta$ is an integer,
+and $|\beta|\le|F_2|+2|F_1|\le3h\le h^2$. For such an edge put $n=|F_1(e)|$, so that
+$1\le n\le h$ and $F_2(e)=\alpha n+\beta$ with $\alpha=\rho$ or $\alpha=-\rho$. For each
+integer $k$ at most $h$ edges have $F_1(e)=k$, since a row with a nonzero coefficient in
+$F_1$ is then determined by the other row. So the sum is at most
+\[
+ h\sum_{\alpha=\pm\rho}\ \sum_{n\le h}\tau(n)^2\,\tau_0(\alpha n+\beta)^2\le
+ 2C_Z\,h^2\lambda_h^8\ell_h^{16}
+\]
+by Lemma~\ref{lem:shifted} with $X=h$, since $|F_2(e)|\le h\le h^2$.
+\end{proof}
 
 Now let $\mathcal E$ be a set of normal edges. For $w=2^i$ with $i\ge0$, the \emph{class}
-$\mathcal C_w$ consists of the edges $e\in\mathcal E$ with $w\le v(e)<2w$, and we put
-$\nu_w=|\mathcal C_w|$. Since $\tau_0\le\tmax(h)\le2h$, we have $v(e)\le2^{11}h^2$, so
-at most $12+2\log_2h$ classes are nonempty. We note that
+$\mathcal C_w$ consists of the edges $e\in\mathcal E$ with $w\le u(e)<2w$, and we put
+$\nu_w=|\mathcal C_w|$. Since $u(e)\le2^{12}h$, at most $13+\log_2h$ classes are nonempty,
+and
 \begin{equation}\label{eq:classes}
- \sum_ww^2\nu_w\le\sum_{e\in\mathcal E}v(e)^2\qquad\text{and}\qquad
- \mathbf 1[f\in\mathcal C_w]\le\frac{v(f)}w .
+ \sum_ww^2\nu_w\le\sum_{e\in\mathcal E}u(e)^2 .
 \end{equation}
 
 \begin{lemma}[placement of a class]\label{lem:classes}
 There is an absolute constant $c_2$ with the following property. Let $\mathcal C_w$ be a
 class of a set of normal edges, and let
-$N\ge c_2\,(w^2\nu_w+h^2\lambda_h^{9})$ be an integer. Then there are columns
+$N\ge c_2\,(w^2\nu_w+h^2\lambda_h^3)$ be an integer. Then there are columns
 $X_e\in\{1,\dots,N\}$ for $e\in\mathcal C_w$ such that $(X_e)_{e\in L}$ is not bad for any
 $L\subseteq\mathcal C_w$ with $2\le|L|\le4$.
 \end{lemma}
 
 In the condition of Lemma~\ref{lem:local} for an edge $e$, the terms without a row of a
-partner are bounded by the weight of $e$, which is less than $2w$. The term $w^2\nu_w$ of $N$
-pays for them. The other terms are sums over the partners, and the term
-$h^2\lambda_h^9$ pays for them.
+partner are bounded by the weight of $e$, which is less than $2w$, and the term $w^2\nu_w$
+of $N$ pays for them. The other terms are sums over the partners. Where one factor of a
+term is private to $e$, the Cauchy--Schwarz inequality inside the class bounds the sum by
+the geometric mean of $w^2\nu_w$ and $h^2\lambda_h^3$, and the term $h^2\lambda_h^3$ pays
+for the rest.
 
-\noindent\emph{Proof.} See Appendix~\ref{sec:appproofs}.
+\begin{proof}
+Fix $e\in\mathcal C_w$. We bound $\sum_{L\ni e}G_LN^{-(|L|-1)}$ by a constant multiple of
+$1/c_2$, where the constant is absolute, and then Lemma~\ref{lem:local} applies for large
+$c_2$. Below, $c_*$ is an absolute constant that changes from line to line. We use the 3
+bounds of Lemma~\ref{lem:badvectors}.
+
+For (G1), Lemma~\ref{lem:private} gives $(|A_e|+1)(|A_f|+1)\le c_*w^2$ for every
+$f\in\mathcal C_w$, and $c_*w^2\nu_w/N\le c_*/c_2$. For (G2), the differences number at
+most $2\tau_0((c-c')^2)\le2\tau_0(c-c')^2$ for each of the 4 choices of $c\in e$ and
+$c'\in f$, by Lemma~\ref{lem:divisor}. We sum over all parity edges $f$, and
+Lemma~\ref{lem:formsum} gives at most $16h^2\lambda_h^3\le c_*N/c_2$.
+
+For (G3), fix the size $|L|\in\{2,3,4\}$ and a list of types for the edge $e$ and its
+$|L|-1$ partners. We sum $\gamma_T$ over the partners in $\mathcal C_w$ and treat the terms
+of~\eqref{eq:gT} separately. By Lemma~\ref{lem:seafactor}(c), the term $4\pi(t,t)$ is
+nonzero only if $t$ is not a sea factor. There are 4 cases.
+
+\emph{All factors of the term are private to $e$.} The term is at most $4u(e)<8w$, and
+there are at most $\nu_w^{|L|-1}$ choices of the partners. Since $N\ge c_2w^2\nu_w$ and
+$w\ge1$, the quotient by $N^{|L|-1}$ is at most $c_*/c_2$.
+
+\emph{One factor $F_1$ is private to $e$, and the other factor $F_2$ contains a row of a
+partner $f^*$.} The term is at most $4\tau_0(F_1)\tau_0(F_2)$, and $\tau_0(F_1)<u(e)<2w$.
+Fix the rows of all points of the list that are not points of $f^*$. Then
+$F_2=\alpha r^*+\beta s^*+\gamma$, where $r^*$ and $s^*$ are the odd and the even row of
+$f^*$ and $\gamma$ is fixed. Since no row cancels, $\alpha$ and $\beta$ lie in
+$\{0,\pm\frac12,\pm1\}$ and are not both $0$, and $|F_2|\le h$ for all rows since $F_2$ is a
+difference of 2 rows or half of a signed sum of 4 rows. So $F_2$ is a form as in
+Lemma~\ref{lem:formsum}, and by the Cauchy--Schwarz inequality
+\[
+ \sum_{f^*\in\mathcal C_w}\tau_0(F_2)\le\nu_w^{1/2}\Bigl(\sum_{f^*}\tau_0(F_2)^2\Bigr)^{1/2}
+ \le\nu_w^{1/2}\bigl(2h^2\lambda_h^3\bigr)^{1/2},
+\]
+where the second sum is over all parity edges. The other $|L|-2$ partners have at most
+$\nu_w^{|L|-2}$ choices. So the sum of the term over the partners is at most
+$8w\,\nu_w^{|L|-2}\nu_w^{1/2}(2h^2\lambda_h^3)^{1/2}\le12\,\nu_w^{|L|-2}(w^2\nu_w)^{1/2}
+(h^2\lambda_h^3)^{1/2}$. Since $N\ge c_2w^2\nu_w$ and
+$N\ge c_2(w^2\nu_w)^{1/2}(h^2\lambda_h^3)^{1/2}$, the quotient by $N^{|L|-1}$ is at most
+$12/c_2$.
+
+\emph{No factor is private to $e$ and none is a sea factor.} Then each factor contains a
+row of a partner, and the term is at most $4\tau_0(F_1)\tau_0(F_2)$, or $4\tau_0(t)^2$. We
+sum over all $(|L|-1)$-tuples of parity edges. If both factors contain a row of one partner,
+the Cauchy--Schwarz inequality and Lemma~\ref{lem:formsum} with $j=2$, applied to this
+partner with the others fixed, give at most $8q_h^{|L|-2}\cdot2h^2\lambda_h^3$. Otherwise
+no partner has a row in both factors. Take a partner $f_1$ with a row in $F_1$ and a
+partner $f_2$ with a row in $F_2$, and fix the other partners. Then $F_1$ does not depend
+on $f_2$ and $F_2$ does not depend on $f_1$, so the sum over $f_1$ and $f_2$ is the product
+of 2 sums, and Lemma~\ref{lem:formsum} with $j=1$ gives at most
+$4(2h^2\lambda_h)^2q_h^{|L|-3}\le c_*q_h^{|L|-2}h^2\lambda_h^3$, since $h^2\le5q_h$. Since $N\ge c_2h^2\lambda_h^3$ and $q_h\le h^2$, the quotient is at most
+$c_*/c_2$.
+
+\emph{A factor is a sea factor.} We apply Lemma~\ref{lem:seafactor}. In (a) the third
+point lies in a row from $2$ to $4$, so it is neither a sea point nor a point of a normal
+edge, and this case does not occur. In (b) the points $C$ and $D$ are not sea points, since
+the other one would lie in a row at most $7$. So they are points of 2 normal edges, and
+since $A$ and $B$ are sea points, $|L|=2$. The 2 edges are different, since the sum of the
+2 rows of a normal edge is not $g+1+2n_2$. So one of $C,D$ is a point of the partner $f$,
+and its row takes at most 3 values. Hence at most $3(h+1)/2$ partners $f$ contribute, each
+at most $4\tmax(h)\le8h$, and the quotient is at most $c_*/c_2$ since $N\ge c_2h^2$.
+\end{proof}
 
 Intervals of different classes do not interact if they are far apart.
 
@@ -284,28 +928,37 @@ intervals are more than $4W_h$ columns apart. Then no $L\subseteq\mathcal E$ wit
 $2\le|L|\le4$ is bad.
 \end{lemma}
 
-\noindent\emph{Proof.} See Appendix~\ref{sec:appproofs}.
+\begin{proof}
+Let $L$ contain edges $e$ and $f$ with columns in different intervals. Then (B1) fails for
+$L$, since $A_e^*$ and $A_f^*$ lie in $[-2W_h,2W_h]$ by Lemma~\ref{lem:onedouble}(a). A
+rival pair consists of 2 corners of a tilted rectangle, whose span is at most $W_h$, so
+(B2) fails. In (B3) the columns $X_e$ and $X_f$ contain points of one obstruction, which
+lies in $2W_h+1$ consecutive columns by Lemma~\ref{lem:obswidth}, so (B3) fails as well.
+\end{proof}
 
 \begin{proposition}\label{prop:polylog}
 There is an absolute constant $c_3$ such that for every even $h\ge4$, every odd $h\ge9$,
-and every $m\ge c_3\,h^2\lambda_h^{15}$ there is a valid blackout of the $h\times m$ grid
-with $m+q_h$ points.
+and every $m\ge c_3\,h^2\lambda_h^8\ell_h^{16}$ there is a valid blackout of the $h\times m$
+grid with $m+q_h$ points.
 \end{proposition}
 
 \begin{proof}[Proof for even $h$]
-Take $g=h$. All $q_h$ parity edges are good for $h$ and normal. Let
-$w_1<\dots<w_J$ be the numbers $w$ with a nonempty class $\mathcal C_w$, put
-$N_j=\lceil c_2(w_j^2\nu_{w_j}+h^2\lambda_h^9)\rceil$, and let $\mathcal I_1,\dots,\mathcal I_J$ be consecutive
-intervals of the lengths $N_1,\dots,N_J$, starting at column $1$, with $8W_h$ columns
-between $\mathcal I_j$ and $\mathcal I_{j+1}$. Lemma~\ref{lem:classes} gives columns in $\mathcal I_j$ for the edges
-of $\mathcal C_{w_j}$, since the conditions (B1) to (B3) are not affected by a translation.
+Take $g=h$. All $q_h$ parity edges are good for $h$ and normal. Let $w_1<\dots<w_J$ be the
+numbers $w$ with a nonempty class $\mathcal C_w$, put
+$N_j=\lceil c_2(w_j^2\nu_{w_j}+h^2\lambda_h^3)\rceil$, and let
+$\mathcal I_1,\dots,\mathcal I_J$ be consecutive intervals of the lengths $N_1,\dots,N_J$,
+starting at column $1$, with $8W_h$ columns between $\mathcal I_j$ and $\mathcal I_{j+1}$.
+Lemma~\ref{lem:classes} gives columns in $\mathcal I_j$ for the edges of
+$\mathcal C_{w_j}$, since the conditions (B1) to (B3) are not affected by a translation.
 By Lemma~\ref{lem:separation} no set of parity edges is bad, so Lemma~\ref{lem:family}
 gives valid blackouts with $m+q_h$ points for every $m\ge N$, where $N$ is the last column
-of $\mathcal I_J$. By~\eqref{eq:classes}, Lemma~\ref{lem:moments}, $J\le12+2\log_2h$, and
-$8W_h\le2h^2$,
+of $\mathcal I_J$. By~\eqref{eq:classes}, Lemma~\ref{lem:moments}, $J\le13+\log_2h\le
+13\lambda_h$, and $8W_h\le2h^2$,
 \[
- N\le c_2\sum_ev(e)^2+J\,(c_2h^2\lambda_h^9+1+2h^2)\le c_3\,h^2\lambda_h^{15}.
+ N\le c_2\sum_eu(e)^2+J\,(c_2h^2\lambda_h^3+1+2h^2)\le c_4\,h^2\lambda_h^8\ell_h^{16}
 \]
+for an absolute constant $c_4$. So the proposition holds for even $h$ with every
+$c_3\ge c_4$.
 \end{proof}
 
 For odd $h$ the row $g=h$ is not allowed in Lemma~\ref{lem:sea}, and no single even row
@@ -313,17 +966,21 @@ $g$ makes all parity edges good. We use 4 blocks, with the sea rows $\{1,h-1\}$,
 $\{1,h-3\}$, and their images $\{2,h\}$ and $\{4,h\}$ under the reflection of the rows. In
 each block the normal edges are placed by classes as above, and the at most $7h$ other
 edges get one more interval by Lemma~\ref{lem:placement}, whose length is of order
-$h\,\tmax(h)^2$. We give this proof in Appendix~\ref{sec:appendix}.
+$h\,\tmax(h)^2$. The weights, Lemma~\ref{lem:private}, Lemma~\ref{lem:moments} and
+Lemma~\ref{lem:classes} hold for each of these values of $g$. We give this proof in
+Appendix~\ref{sec:appendix}, where we also fix $c_3$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:threshold}(b)]
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
 By Theorem~\ref{thm:rowbound} we only need valid blackouts with $m+q_h$ points. For
-$h\in\{3,5,7\}$ they exist for $m\ge M_h$ by Proposition~\ref{thm:general}, where
-$M_h\le M_7=122$. For the other $h$ they exist for $m\ge c_3h^2\lambda_h^{15}$ by
-Proposition~\ref{prop:polylog}. Since $\lambda_h\le2\log h$ for $h\ge3$, the theorem holds
-with $C=2^{15}c_3+14$.
+$h\ge3$ we have $\lambda_h\le2\log h$, and $\ell_h\le1+\log2+\log\log h\le20\log\log h$
+since $\log\log h\ge\log\log3>0.09$. So for the $h$ of Proposition~\ref{prop:polylog}
+these blackouts exist for $m\ge2^8\,20^{16}c_3\,\ubound$. For $h\in\{3,5,7\}$ they exist for
+$m\ge M_h$ by Proposition~\ref{thm:general}, where $M_h\le M_7=122$, and $\ubound$ is
+increasing in $h\ge3$. Hence the theorem holds with
+$C=\max\bigl(2^8\,20^{16}c_3,\;122/(9(\log3)^8(\log\log3)^{16})\bigr)$.
 \end{proof}
 
-The constant $c_0$ of Lemma~\ref{lem:placement} is about $10^{11}$, while a first-fit
-version of the placement, which tests (B1) to (B3) directly, gives valid blackouts with
-$m+q_h$ points of width $2919$ at $h=16$, where $M_{16}=3655$ (Section~S3 of the
-supplement).
+The constants are far from optimal. The constant $c_0$ of Lemma~\ref{lem:placement} is
+about $10^{11}$, and the constants of Lemma~\ref{lem:shifted} are much larger, while a
+first-fit version of the placement gives valid blackouts with $m+q_h$ points of width
+$2919$ at $h=16$, where $M_{16}=3655$ (Section~S3 of the supplement).

@@ -16,17 +16,28 @@
 }
 
 \newcommand{\seqnum}[1]{\href{https://oeis.org/#1}{\underline{#1}}}
-\newcommand{\kA}{\mathsf{A}}
-\newcommand{\kB}{\mathsf{B}}
-\newcommand{\kC}{\mathsf{C}}
-\newcommand{\kE}{\mathsf{E}}
-\newcommand{\kD}{\mathsf{D}}
 \newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\strip}{\Sigma_h}
 \newcommand{\tmax}{{\tau^*}}
+% The width in the upper bound of the threshold theorem. It is set here only. The
+% exponents come from Lemma lem:moments (the squares give 8, Lemma lem:shifted gives 16).
+\newcommand{\ubound}{h^2(\log h)^8(\log\log h)^{16}}
 
-% TODO author: the style prints this line, so fill in the dates before submission.
-\dateline{TBD}{TBD}{TBD}
+% Set \arxivtrue for the arXiv version and \arxivfalse for the journal. The journal
+% style prints a journal footer and a dateline, which the arXiv version must not show.
+\newif\ifarxiv
+\arxivtrue
+\ifarxiv
+  \makeatletter
+  \renewcommand{\ps@plain}{\renewcommand{\@oddfoot}{\hfil\thepage\hfil}%
+    \renewcommand{\@evenfoot}{\hfil\thepage\hfil}}
+  \pagestyle{plain}
+  \def\the@dateline{\copy@right}
+  \makeatother
+\else
+  % Fill in the dates before submission to the journal.
+  \dateline{TBD}{TBD}{TBD}
+\fi
 \MSC{05C35, 05D40, 52C05, 68V05}
 \Copyright{The author. Released under the CC BY license (International 4.0).}
 
@@ -45,16 +56,16 @@ Black out some points of an $h\times m$ grid so that every rectangle with corner
 grid, tilted or not, can be recognized from those of its corners that are not blacked out.
 Kagey asked for the largest number $f(h,m)$ of such points. For axis-aligned rectangles
 alone this is an extremal problem for bipartite graphs, and by a theorem of Neuwirth the
-answer is $m+q_h$ with $q_h=\lfloor h^2/4\rfloor$ as soon as $m\ge q_h$. With tilted
-rectangles the order of the columns matters. We study the least width $m_h$ from which
-$f(h,m)=m+q_h$, and we prove that $m_h\le C\,h^2(\log h)^{15}$ for every $h\ge3$ and
-$m_h\ge q_h+\lfloor(q_h-1)/w(h)\rfloor$ for every $h\ge4$. Here $w(h)$ is the largest
-number of adjacent columns with 2 black points that the tilted rectangles allow. We show
-that $w(h)\ge h$, and certified computations give $w(h)=h$ for $4\le h\le12$, so $m_h>q_h$ for
-$5\le h\le12$. For $h\ge13$ we only know $m_h\ge q_h$. We conjecture that $w(h)=h$ for
-every $h$, which would give $m_h\ge q_h+h/4-O(1)$. For the upper bound we place the columns with 2 black points at
-random and use the local lemma, and the number of columns that we need is governed by
-averages of the divisor function. We also determine $f(h,m)$ for every $h\le6$.
+answer is $m+q_h$ with $q_h=\lfloor h^2/4\rfloor$ as soon as $m\ge q_h$, and for $h\ge4$
+it needs $q_h$ columns with 2 black points. The tilted rectangles see the order of the columns, and
+we ask from which width on they cost nothing. We prove that $f(h,m)=m+q_h$ for every
+$h\ge3$ and every $m\ge C\,\ubound$, where $C$ is an absolute constant. So the
+value for axis-aligned rectangles survives the tilted ones from a width that is within a
+power of $\log h$ of the necessary width $q_h$, while an explicit construction needs about
+$h^4/16$ columns. We place the columns with 2 black points at random and use the local
+lemma, and the number of columns that we need is governed by averages of the divisor
+function. In the other direction, a certified computation shows that for $5\le h\le12$ the
+tilted rectangles need more than $q_h$ columns.
 \end{abstract}
 
 \input{sections/sec1_intro}
@@ -72,9 +83,7 @@ figures follows the figure in his posting of Problem~001~\cite{kagey001}.
 
 \appendix
 \input{sections/sec4_seas}
-\input{sections/appC_proofs}
 \input{sections/appA_odd}
-\input{sections/appB_small}
 \input{sections/sec7_verify}
 
 \SquashBibFurther

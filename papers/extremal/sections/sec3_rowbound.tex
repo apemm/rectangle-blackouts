@@ -1,12 +1,32 @@
 \section{The row bound and the equality structure}\label{sec:graph}
 
-We prove that an axis-valid blackout has at most $m+q_h$ points and describe the blackouts
-that attain this bound. Every later section uses both results.
+The bound $m+q_h$ for axis-valid blackouts is due to Neuwirth, and what we add is the
+description of the blackouts that attain it. Every later section uses both results.
 
-\begin{theorem}[row bound]\label{thm:rowbound}
+\begin{theorem}[row bound, Neuwirth~\cite{neuwirth2001}]\label{thm:rowbound}
 Let $m\ge3$. Every axis-valid blackout of the $h\times m$ grid has at most $m+q_h$ points.
 Hence $f(h,m)\le m+q_h$.
 \end{theorem}
+
+By Lemma~\ref{lem:girth}, the row-column graph of an axis-valid blackout has no cycle of
+length $4$ or $6$, so Theorem~\ref{thm:rowbound} is a statement about such bipartite graphs
+with parts of sizes $h$ and $m$. Neuwirth~\cite[Proposition~17]{neuwirth2001} bounds their
+number of edges by $2^{1/3}(hm)^{2/3}$ if $\max(h,m)\le\lfloor\min(h,m)^2/4\rfloor$, and by
+$\lfloor\min(h,m)^2/4\rfloor+\max(h,m)$ otherwise, and he shows that the second bound is
+attained. For $m\ge3$ these bounds give at most $m+q_h$ edges, and fewer for
+$3\le m<q_h$. Let first $h\le m$. For $m>q_h$ the second bound is $m+q_h$. For $m\le q_h$
+the first bound applies, and it is below $m+q_h$ when $2h^2m^2<(m+q_h)^3$. The cubic
+$(m+q_h)^3-2h^2m^2$ in $m$ is concave for $m\le q_h$, and it is positive at $m=h$ and at
+$m=q_h-1$ when $h\ge5$, so the first bound is below $m+q_h$ for $h\le m<q_h$. At $m=q_h$
+it is at most $h^2/2\le2q_h+\frac12$, so the number of edges is at most $m+q_h$. For
+$3\le m<h$ the same computations with $h$ and $m$ exchanged bound the number of edges by
+$h+q_m$, which is less than $m+q_h$. Hence Theorem~\ref{thm:rowbound} follows from
+Neuwirth's Proposition~17 and Lemma~\ref{lem:girth}, and so does the bound $m+q_h-1$ for
+$3\le m<q_h$ in Corollary~\ref{cor:small-m} below.
+
+We still give a short proof of Theorem~\ref{thm:rowbound} by trees and Mantel's theorem,
+since its 2 lemmas and their cases of equality are what the proof of
+Theorem~\ref{thm:equality} uses.
 
 We contract each column to its black rows. If every column had at most 2 black rows, the
 pairs of the doubles would be the edges of a graph on the rows without triangles, and
@@ -50,13 +70,9 @@ $(h-\Delta)\Delta\le q_h$.
 Lemmas~\ref{lem:H} and~\ref{lem:mantel} give $|S|=t+e(H)\le m+q_h$.
 \end{proof}
 
-In graph terms, Theorem~\ref{thm:rowbound} bounds the number of edges of a bipartite graph
-without cycles of length $4$ and $6$ whose parts have $h$ and $m$ vertices.
-Neuwirth~\cite[Theorem~1(ii) and Proposition~17]{neuwirth2001} proved this bound for
-$m\ge q_h$ and showed that it is attained there. His proof also contracts the columns, and
-it bounds the edges at the columns with 2 or more black rows by a cubic
-inequality~\cite[Theorem~1(i)]{neuwirth2001}. We use trees and Mantel's theorem since we
-need the cases of equality, and the bound then holds for every $m\ge3$.
+Neuwirth's own proof also contracts the columns, and it bounds the edges at the columns
+with 2 or more black rows by a cubic inequality~\cite[Theorem~1(i)]{neuwirth2001}. He does
+not describe all the graphs that attain the bound, and this is the next theorem.
 
 \begin{theorem}[equality structure]\label{thm:equality}
 Let $h\ge4$ and $m\ge3$. A blackout of the $h\times m$ grid with $m+q_h$ points is

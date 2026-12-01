@@ -1,7 +1,7 @@
 \section{Odd heights}\label{sec:appendix}
 
 We prove Proposition~\ref{prop:polylog} for odd $h$, which completes the proof of
-Theorem~\ref{thm:threshold}(b).
+Theorem~\ref{thm:threshold}.
 For odd $h$ the reflection $\rho(x,j)=(x,h+1-j)$ of the rows maps parity edges to parity
 edges and obstructions to obstructions. We use the sea rows $1$ and $g_1=h-1$, the sea rows
 $1$ and $g_2=h-3$, and their images under $\rho$, and we put $g_3=h-1$ and $g_4=h-3$.
@@ -77,17 +77,24 @@ $\mathcal F$, so $|S|=m+|\mathcal F|$, and $S$ is valid by Lemma~\ref{lem:reduct
 Let $\mathcal F$ be the set of all parity edges, with the partition of
 Lemma~\ref{lem:families}(a). Fix $i$, and write $g=g_i$. The edges of $\mathcal E_i'$ are
 good for $g$. We place the normal ones by classes as in the proof for even $h$, in
-intervals of the lengths $\lceil c_2(w^2n_w+h^2\lambda_h^9)\rceil$. If some edges of
+intervals of the lengths $\lceil c_2(w^2\nu_w+h^2\lambda_h^3)\rceil$, where now $\nu_w$ is
+the number of normal edges of $\mathcal E_i'$ in the class $\mathcal C_w$. If some edges of
 $\mathcal E_i'$ are not normal, there are at most $7h$ of them, and Lemma~\ref{lem:placement}
 places them in one more interval of length $\lceil7c_0h\,\tmax(h)^2\rceil$. We put $8W_h$
 columns between consecutive intervals, so by Lemma~\ref{lem:separation} no subset of
 $\mathcal E_i'$ is bad. Let $N_i$ be the last column of the last interval, or $N_i=1$ if
 $\mathcal E_i$ is empty. The weights for the sea rows $1$ and $g$ are defined for all
-parity edges, so the estimate in the proof for even $h$ gives
+parity edges, Lemma~\ref{lem:moments} bounds their second moment for every $g$, and
+$u(e)\le2^{12}h$ bounds the number of classes as before, so the estimate in the proof for even $h$ gives
 \[
- N_i\le c_3\,h^2\lambda_h^{15}+7c_0h\,\tmax(h)^2+1+2h^2 .
+ N_i\le c_4\,h^2\lambda_h^8\ell_h^{16}+7c_0h\,\tmax(h)^2+1+2h^2 .
 \]
-By~\cite[Theorem~315]{hardywright2008} there is a constant $K$ with
-$\tau(k)\le Kk^{1/4}$, so $\tmax(h)^2\le K^2h$. Now Lemma~\ref{lem:families}(b) gives the
-claim, with a larger constant $c_3$.
+By~\cite[Theorem~315]{hardywright2008} there is an absolute constant $K$ with
+$\tau(k)\le Kk^{1/4}$, so $\tmax(h)^2\le K^2h$. With $24W_h\le6h^2$, $\lambda_h\ge1$, and $\ell_h\ge1$ we
+get
+\[
+ N_1+N_2+N_3+N_4+24W_h\le(4c_4+28c_0K^2+18)\,h^2\lambda_h^8\ell_h^{16}.
+\]
+Now Lemma~\ref{lem:families}(b) gives the claim with $c_3=4c_4+28c_0K^2+18$, which also
+satisfies $c_3\ge c_4$ for even $h$.
 \end{proof}

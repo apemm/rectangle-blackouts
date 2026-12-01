@@ -3,119 +3,223 @@
 Black out some points of an $h\times m$ grid, and call the other points white. Someone
 chooses a rectangle with corners in the grid, possibly a tilted one, and tells us which of
 its corners are white. How many points can we black out if this must always determine the
-rectangle? For the axis-aligned rectangles alone and $m\ge3$, the answer is the largest
-number of edges of a bipartite graph of girth at least $8$ with parts of sizes $h$ and $m$.
-From the width $\lfloor h^2/4\rfloor$ on, the extremal graph is known, and it does not see
-the order of the columns. The tilted rectangles see this order, so they turn an
-extremal problem for bipartite graphs of girth $8$ into the question which orders of the
-columns of the extremal graph are admissible. We call a blackout \emph{valid} if it
-determines every rectangle (Definition~\ref{def:valid}), and we write $f(h,m)$ for the
-largest size of a valid blackout. Figure~\ref{fig:game} shows one round. The problem is due
-to Kagey~\cite{kagey001}, and sequence \seqnum{A397315} of the OEIS~\cite{oeis} records
-the values of $f(h,m)$.
+rectangle? We call a blackout \emph{valid} if it determines every rectangle
+(Definition~\ref{def:valid}), and we write $f(h,m)$ for the largest size of a valid
+blackout. Figure~\ref{fig:game} shows one round. The problem is due to
+Kagey~\cite{kagey001}, and sequence \seqnum{A397315} of the OEIS~\cite{oeis} records the
+values of $f(h,m)$.
 
 \begin{figure}[ht]
 \centering
-\resizebox{0.5\textwidth}{!}{\input{figs/game.tex}}
+\resizebox{0.5\textwidth}{!}{%
+% Inlined from figs/game.tex, which figs/make_figures.py writes.
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,baseline=(current bounding box.north)]
+  \begin{scope}[xshift=0.000cm]
+    \draw[black,line width=0.36pt,dash pattern=on 1.35pt off 1.35pt] (1,-1) -- (4,-1) (1,-2) -- (4,-2) (1,-3) -- (4,-3) (1,-1) -- (1,-3) (2,-1) -- (2,-3) (3,-1) -- (3,-3) (4,-1) -- (4,-3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (1,-1) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (2,-1) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (3,-1) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (4,-1) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (1,-2) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (2,-2) circle (0.3);
+    \filldraw[fill=kyellow,draw=black,line width=0.54pt] (3,-2) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (4,-2) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (1,-3) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (2,-3) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (3,-3) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (4,-3) circle (0.3);
+    \node[lab] at (1,-0.45) {1};
+    \node[lab] at (2,-0.45) {2};
+    \node[lab] at (3,-0.45) {3};
+    \node[lab] at (4,-0.45) {4};
+    \node[lab] at (0.45,-1) {1};
+    \node[lab] at (0.45,-2) {2};
+    \node[lab] at (0.45,-3) {3};
+    \node[capt,anchor=north] at (2.50,-3.45) {(a) the point $(3,2)$};
+  \end{scope}
+  \begin{scope}[xshift=4.680cm]
+    \draw[black,line width=0.36pt,dash pattern=on 1.35pt off 1.35pt] (1,-1) -- (4,-1) (1,-2) -- (4,-2) (1,-3) -- (4,-3) (1,-1) -- (1,-3) (2,-1) -- (2,-3) (3,-1) -- (3,-3) (4,-1) -- (4,-3);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (1,-1) circle (0.3);
+    \draw[black,line width=0.54pt] (0.788,-0.788) -- (1.212,-1.212) (0.788,-1.212) -- (1.212,-0.788);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (2,-1) circle (0.3);
+    \draw[black,line width=0.54pt] (1.788,-0.788) -- (2.212,-1.212) (1.788,-1.212) -- (2.212,-0.788);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (3,-1) circle (0.3);
+    \draw[black,line width=0.54pt] (2.788,-0.788) -- (3.212,-1.212) (2.788,-1.212) -- (3.212,-0.788);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (4,-1) circle (0.3);
+    \draw[black,line width=0.54pt] (3.788,-0.788) -- (4.212,-1.212) (3.788,-1.212) -- (4.212,-0.788);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (1,-2) circle (0.3);
+    \draw[black,line width=0.54pt] (0.788,-1.788) -- (1.212,-2.212) (0.788,-2.212) -- (1.212,-1.788);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (2,-2) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (3,-2) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (4,-2) circle (0.3);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (1,-3) circle (0.3);
+    \draw[black,line width=0.54pt] (0.788,-2.788) -- (1.212,-3.212) (0.788,-3.212) -- (1.212,-2.788);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (2,-3) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (3,-3) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (4,-3) circle (0.3);
+    \node[lab] at (1,-0.45) {1};
+    \node[lab] at (2,-0.45) {2};
+    \node[lab] at (3,-0.45) {3};
+    \node[lab] at (4,-0.45) {4};
+    \node[lab] at (0.45,-1) {1};
+    \node[lab] at (0.45,-2) {2};
+    \node[lab] at (0.45,-3) {3};
+    \node[capt,anchor=north] at (2.50,-3.45) {(b) our blackout};
+  \end{scope}
+  \begin{scope}[xshift=9.360cm]
+    \draw[black,line width=0.36pt,dash pattern=on 1.35pt off 1.35pt] (1,-1) -- (4,-1) (1,-2) -- (4,-2) (1,-3) -- (4,-3) (1,-1) -- (1,-3) (2,-1) -- (2,-3) (3,-1) -- (3,-3) (4,-1) -- (4,-3);
+    \draw[kred,line width=2.55pt,line join=round] (2,-2) -- (3,-1) -- (4,-2) -- (3,-3) -- cycle;
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (1,-1) circle (0.3);
+    \draw[black,line width=0.54pt] (0.788,-0.788) -- (1.212,-1.212) (0.788,-1.212) -- (1.212,-0.788);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (2,-1) circle (0.3);
+    \draw[black,line width=0.54pt] (1.788,-0.788) -- (2.212,-1.212) (1.788,-1.212) -- (2.212,-0.788);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (3,-1) circle (0.3);
+    \draw[black,line width=0.54pt] (2.788,-0.788) -- (3.212,-1.212) (2.788,-1.212) -- (3.212,-0.788);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (4,-1) circle (0.3);
+    \draw[black,line width=0.54pt] (3.788,-0.788) -- (4.212,-1.212) (3.788,-1.212) -- (4.212,-0.788);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (1,-2) circle (0.3);
+    \draw[black,line width=0.54pt] (0.788,-1.788) -- (1.212,-2.212) (0.788,-2.212) -- (1.212,-1.788);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (2,-2) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (3,-2) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (4,-2) circle (0.3);
+    \filldraw[fill=kgray,draw=black,line width=0.54pt] (1,-3) circle (0.3);
+    \draw[black,line width=0.54pt] (0.788,-2.788) -- (1.212,-3.212) (0.788,-3.212) -- (1.212,-2.788);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (2,-3) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (3,-3) circle (0.3);
+    \filldraw[fill=white,draw=black,line width=0.54pt] (4,-3) circle (0.3);
+    \node[lab] at (1,-0.45) {1};
+    \node[lab] at (2,-0.45) {2};
+    \node[lab] at (3,-0.45) {3};
+    \node[lab] at (4,-0.45) {4};
+    \node[lab] at (0.45,-1) {1};
+    \node[lab] at (0.45,-2) {2};
+    \node[lab] at (0.45,-3) {3};
+    \node[capt,anchor=north] at (2.50,-3.45) {(c) the rectangle};
+  \end{scope}
+  \begin{scope}[xshift=14.040cm]
+    \draw[black,line width=0.36pt,dash pattern=on 1.35pt off 1.35pt] (1,-1) -- (4,-1) (1,-2) -- (4,-2) (1,-3) -- (4,-3) (1,-1) -- (1,-3) (2,-1) -- (2,-3) (3,-1) -- (3,-3) (4,-1) -- (4,-3);
+    \filldraw[fill=kyellow,draw=black,line width=0.54pt] (2,-2) circle (0.3);
+    \filldraw[fill=kyellow,draw=black,line width=0.54pt] (4,-2) circle (0.3);
+    \filldraw[fill=kyellow,draw=black,line width=0.54pt] (3,-3) circle (0.3);
+    \node[lab] at (1,-0.45) {1};
+    \node[lab] at (2,-0.45) {2};
+    \node[lab] at (3,-0.45) {3};
+    \node[lab] at (4,-0.45) {4};
+    \node[lab] at (0.45,-1) {1};
+    \node[lab] at (0.45,-2) {2};
+    \node[lab] at (0.45,-3) {3};
+    \node[capt,anchor=north] at (2.50,-3.45) {(d) what we are shown};
+  \end{scope}
+\end{tikzpicture}%
+}
 \caption{One round on a valid blackout of the $3\times4$ grid with $6$ points, which is
 the largest size. Points are (column, row). Gray crossed circles are black. Panel (c) shows
 the red rectangle, and (d) its white corners.}
 \label{fig:game}
 \end{figure}
 
+For the axis-aligned rectangles alone the question is an extremal problem for bipartite
+graphs. Record a blackout $S$ by its \emph{row-column graph} $G_S$, the bipartite graph
+that joins row $j$ to column $i$ when the point in column $i$ and row $j$ is black. For
+$m\ge3$, the blackout distinguishes all axis-aligned rectangles if and only if $G_S$ has no
+cycle of length $4$ or $6$ (Lemma~\ref{lem:girth}). Put $q_h=\lfloor h^2/4\rfloor$. By a
+theorem of Neuwirth~\cite{neuwirth2001}, such a graph has at most $m+q_h$ edges
+(Theorem~\ref{thm:rowbound}), so $f(h,m)\le m+q_h$ for $m\ge3$, and for $m\ge q_h$ he
+showed that the bound is attained by the following graph. There are $q_h$ columns with 2 black points, which we call
+\emph{doubles}, their row pairs are the edges of a complete bipartite graph on the rows
+with parts as equal as possible, and every other column is a \emph{singleton} with 1 black
+point. For $h\ge4$ every blackout with $m+q_h$ points that distinguishes the axis-aligned
+rectangles has this form (Theorem~\ref{thm:equality}), so it needs $m\ge q_h$.
+
+The row-column graph does not see the order of the columns, and the tilted rectangles do.
 For example, the 6 columns with the black rows $\{3,4\}$, $\{1,3\}$, $\{1\}$, $\{1\}$,
 $\{1,2\}$, $\{2,4\}$, in this order, form a valid blackout of the $4\times6$ grid with $10$
-points, which is the largest size (Proposition~\ref{prop:four}). After we exchange the
-first 2 columns, the axis-aligned rectangles are still determined. However, the tilted
-rectangle with the corners $(1,3)$, $(2,4)$, $(4,2)$, $(3,1)$ and the axis-aligned
-rectangle with the columns $4,5$ and the rows $1,2$ both have the single white corner
-$(4,2)$, so the new order is not admissible.
-
-Record a blackout $S$ by its \emph{row-column graph} $G_S$, the bipartite graph that joins
-row $j$ to column $i$ when the point in column $i$ and row $j$ is black. For $m\ge3$, the
-blackout distinguishes all axis-aligned rectangles if and only if $G_S$ has no cycle of
-length $4$ or $6$ (Lemma~\ref{lem:girth}). Put $q_h=\lfloor h^2/4\rfloor$. Such a graph has
-at most $m+q_h$ edges, so $f(h,m)\le m+q_h$ for $m\ge3$, and for $m\ge q_h$ the bound is
-attained by the following graph. There are $q_h$ columns with 2 black points, which we
-call \emph{doubles}, their row pairs are the edges of a complete bipartite graph on the
-rows with parts as equal as possible, and every other column is a \emph{singleton} with 1
-black point. The bound is a case of the Zarankiewicz problem and its relatives for bipartite
-graphs without short cycles. K\H{o}v\'ari, S\'os and Tur\'an~\cite{kst1954} and
-Reiman~\cite{reiman1958} bounded the number of edges of a bipartite graph without cycles of
-length $4$, and F\"uredi, Naor and Verstra\"ete~\cite{fnv2006} bounded it for graphs
-without cycles of length $6$. De Caen and Sz\'ekely~\cite{decaenszekely1997} bounded the
-number of edges of a bipartite graph of girth $8$, and Neuwirth~\cite{neuwirth2001} adapted
-their method. For $m\ge q_h$ the bound $m+q_h$ and the graph above are due to him. The bound
-for $3\le m<q_h$ (Theorem~\ref{thm:rowbound}) is a short argument from Mantel's theorem,
-and the fact that for $h\ge4$ every blackout that attains it has this form
-(Theorem~\ref{thm:equality}) is new as far as we know. The subject of this paper is the
-tilted rectangles.
-
-So the question for all rectangles is from which width on the doubles and the singletons
-of the extremal graph can be put in an order, with a row for each singleton, that also
-separates the tilted rectangles. For $h\ge3$ let $m_h$ be the least integer $M\ge1$ such
-that $f(h,m)=m+q_h$ for every $m\ge M$. We ask how far $m_h$ is from $q_h$.
-
-Our lower bound looks at doubles that stand next to each other. Let $w(h)$ be the largest
-number of consecutive doubles, with one black row in each part and distinct row pairs,
-such that no tilted rectangle inside these columns has 3 or more black corners
-(Definition~\ref{def:window}).
+points (Section~S2 of the supplement~\cite{supp}), which is the largest size by the row bound. After we
+exchange the first 2 columns, the axis-aligned rectangles are still determined. However,
+the tilted rectangle with the corners $(1,3)$, $(2,4)$, $(4,2)$, $(3,1)$ and the
+axis-aligned rectangle with the columns $4,5$ and the rows $1,2$ both have the single white
+corner $(4,2)$, so the new order is not valid. So the question for all rectangles is from
+which width on the doubles and the singletons of the extremal graph can be put in an
+order, with a row for each singleton, that also separates the tilted rectangles. For
+$h\ge3$ let $m_h$ be the least integer $M\ge1$ such that $f(h,m)=m+q_h$ for every $m\ge M$.
+By the above, $m_h\ge q_h$ for every $h\ge4$ (Corollary~\ref{cor:small-m}). We show that
+$m_h$ is at most $q_h$ times a power of $\log h$.
 
 \begin{theorem}[the threshold]\label{thm:threshold}
-For every $h\ge3$ the number $m_h$ exists.
-\begin{enumerate}[(a)]
-\item For every $h\ge4$ we have $m_h\ge q_h+\lfloor(q_h-1)/w(h)\rfloor$.
-\item There is an absolute constant $C$ such that $m_h\le C\,h^2(\log h)^{15}$ for every
-$h\ge3$.
-\end{enumerate}
+There is an absolute constant $C$ such that $f(h,m)=m+q_h$ for every $h\ge3$ and every
+$m\ge C\,\ubound$. Hence $m_h$ exists and $m_h\le C\,\ubound$ for
+every $h\ge3$.
 \end{theorem}
 
-Part (a) is Theorem~\ref{thm:window}, and part (b) is proved in
-Section~\ref{sec:threshold}. The lower bound is in terms of $w(h)$, and we know $h\le
-w(h)\le q_h$ for every $h\ge4$, with $w(h)=h$ for $4\le h\le12$ by a computation with
-checked certificates (Proposition~\ref{prop:wvalues}). So part (a) gives $m_h>q_h$ for
-$5\le h\le12$, while for $h\ge13$ we only prove $m_h\ge q_h$
-(Corollary~\ref{cor:small-m}). If $w(h)=h$ for every $h$, as we conjecture, then part (a)
-gives $m_h\ge q_h+h/4-O(1)$. The lower bound is not sharp, since $m_6=15$ while part (a)
-gives $m_6\ge10$, and whether $m_h=O(h^2)$ is open.
+This is proved in Section~\ref{sec:threshold}. Together with $m_h\ge q_h$ for $h\ge4$, it
+says that the
+value $m+q_h$ for the axis-aligned rectangles survives the tilted rectangles from a width
+that is within a power of $\log h$ of the width that is necessary. The explicit
+construction of Proposition~\ref{thm:general} below needs about $h^4/16$ columns, so the
+content of Theorem~\ref{thm:threshold} is the passage from $h^4$ to $h^2$ times a power of
+$\log h$. Whether $m_h=O(h^2)$ is open.
 
-For part (a), consider a run of consecutive doubles in a valid blackout with $m+q_h$
-points. Every row pair across the 2 parts is taken by a double. So if a tilted rectangle
-in the run had 3 black corners and 1 white corner, some axis-aligned rectangle would have
-the same single white corner, and a tilted rectangle with 4 black corners is excluded by a
-separate lemma. Hence the doubles come in runs of at most $w(h)$ columns with singletons
-between them.
+For some heights the width $q_h$ is not enough, and our second result shows this for
+$5\le h\le12$.
 
-For part (b) we use the odd and the even rows as the 2 parts, let the singletons be black
-in a few fixed rows, and choose the columns of the doubles independently at random. Two
-rectangles with the same white corners then need 2, 3, or 4 black points in a special
-position. For fixed rows the number of such positions is a divisor function of a product of
-2 row differences, since their column differences divide this product
-(Lemma~\ref{lem:count}). Let $\tmax(h)$ be the largest number of divisors of an integer
-from $1$ to $h^2$. With this worst case of the counts, the local lemma places the doubles
-in an interval whose length is a constant times $h^2\tmax(h)^2$ (Lemma~\ref{lem:placement}).
-Since $\tmax(h)=h^{o(1)}$~\cite[Theorem~315]{hardywright2008}, this already gives
-$m_h\le C\,h^2\tmax(h)^2=h^{2+o(1)}$, by the remark after Lemma~\ref{lem:family} for even
-$h$ and by Proposition~S3 of the supplement for odd $h\ge9$.
+\begin{theorem}[the lower bound]\label{thm:lower}
+For $5\le h\le12$ we have $m_h\ge q_h+\lfloor(q_h-1)/h\rfloor>q_h$.
+\end{theorem}
+
+This rests on a computation with checked certificates, and for $h\ge13$ the lower bound
+that we prove is $m_h\ge q_h$. For $h=13$ a certificate that only one of our 2 checkers
+could read gives $m_{13}\ge45$ (Section~S1 of the supplement). Theorem~\ref{thm:lower} comes from doubles that stand next
+to each other. Let
+$w(h)$ be the largest number of consecutive doubles, with one black row in each part and
+distinct row pairs, such that no tilted rectangle inside these columns has 3 or more black
+corners (Definition~\ref{def:window}). Consider a run of consecutive doubles in a valid
+blackout with $m+q_h$ points. Every row pair across the 2 parts is taken by a double. So if
+a tilted rectangle in the run had 3 black corners and 1 white corner, some axis-aligned
+rectangle would have the same single white corner, and a tilted rectangle with 4 black
+corners is excluded by a separate lemma. Hence the doubles come in runs of at most $w(h)$
+columns with singletons between them, and $m_h\ge q_h+\lfloor(q_h-1)/w(h)\rfloor$ for
+every $h\ge4$ (Theorem~\ref{thm:window}). We prove $h\le w(h)\le q_h$ for every $h\ge4$,
+and $w(h)=h$ for $4\le h\le12$ by a computation with checked LRAT certificates
+(Proposition~\ref{prop:wvalues}), which gives Theorem~\ref{thm:lower}. If $w(h)=h$ for every
+$h$, as we conjecture, then $m_h\ge q_h+h/4-O(1)$. This bound is not sharp either, since
+$m_6=15$ (Table~\ref{tab:values}) while it gives $m_6\ge10$.
+
+For Theorem~\ref{thm:threshold} we use the odd and the even rows as the 2 parts, let the
+singletons be black in a few fixed rows, and choose the columns of the doubles
+independently at random. Two rectangles with the same white corners then need 2, 3, or 4
+black points in a special position. For fixed rows the number of such positions is a
+divisor function of a product of 2 row differences, since their column differences divide
+this product (Lemma~\ref{lem:count}). Let $\tmax(h)$ be the largest number of divisors of
+an integer from $1$ to $h^2$. With this worst case of the counts, the local lemma places
+the doubles in an interval whose length is a constant times $h^2\tmax(h)^2$
+(Lemma~\ref{lem:placement}). Since $\tmax(h)=h^{o(1)}$~\cite[Theorem~315]{hardywright2008},
+this already gives $m_h\le C\,h^2\tmax(h)^2=h^{2+o(1)}$, by the remark after
+Lemma~\ref{lem:family} for even $h$ and by Section~S6 of the supplement for odd $h\ge9$.
 
 The difficulty is in the positions that involve only 1 double, which no choice of its
 column removes. We remove them by fixing the singletons in the columns near each double,
 and in the worst case we can only bound the number of these columns by a constant times
 $\tmax(h)$ (Lemma~\ref{lem:onedouble}). Two doubles whose fixed columns collide are a bad
-event, so the square of $\tmax(h)$ enters. However, for all but at most $7h$ doubles this
-bound is a divisor function of the 2 rows of the double and the fixed rows
-(Lemma~\ref{lem:private}). So we give each double a weight that bounds this function, sort
-the doubles into classes by their weight, and place each class at random in its own
-interval. Inside a class the collisions cost the square of the weight, whose mean over all
-doubles is at most a constant times $(\log h)^{15}$ (Lemma~\ref{lem:moments}), and every
-other divisor function is averaged over the rows of a second double. This gives part (b).
-The intervals of different classes are separated by $8W_h$ columns, where
-$W_h=1+\lfloor(h-1)^2/4\rfloor$ bounds the horizontal extent of a tilted rectangle on $h$
-rows (Lemma~\ref{lem:span}). We bound the number of classes only by a multiple of $\log h$,
-so a power of $\log h$ remains in this method.
+event, so the square of $\tmax(h)$ enters. For all but at most $28h$ doubles, at most $7h$ in
+each of the at most 4 blocks of fixed rows that we use, the bound of
+Lemma~\ref{lem:onedouble} is a sum of divisor functions of products of 2 differences of the rows of the double
+and the fixed rows (Lemma~\ref{lem:private}). So we give each double a weight that bounds
+this sum, sort the doubles into classes by their weight, and place each class at random in
+its own interval. Inside a class the collisions cost the square of the weight, and every
+other divisor function is averaged over the rows of a second double. So the width is
+governed by the second moment of the weight, which is a sum of $\tau^2$ at pairs of linear
+forms in the 2 rows. Pairs of forms with independent linear parts give the factor
+$(\log h)^6$, and pairs of proportional forms give the mean of $\tau(k^2)^2$, which is at
+most $(\log h)^8$ up to a constant. Pairs that differ by a constant give sums of
+$\tau(n)^2\tau(\alpha n+\beta)^2$ over $n\le h$, and our elementary bound for such shifted
+sums (Lemma~\ref{lem:shifted}) costs the further factor $(\log\log h)^{16}$. Hence the mean square of
+the weight over all doubles is at most a constant times $(\log h)^8(\log\log h)^{16}$
+(Lemma~\ref{lem:moments}). The intervals of different classes are separated by $8W_h$
+columns, where $W_h=1+\lfloor(h-1)^2/4\rfloor$ bounds the horizontal extent of a tilted
+rectangle on $h$ rows (Lemma~\ref{lem:span}).
 
-For $h=3,5,7$ part (b) rests on a construction that is explicit and can be checked by
-hand.
+For $h=3,5,7$ Theorem~\ref{thm:threshold} rests on a construction that is explicit and can
+be checked by hand.
 
 \begin{proposition}[explicit construction]\label{thm:general}
 Let $h\ge3$ and put $M_h=q_h+(q_h-1)W_h$. Then $f(h,m)=m+q_h$ for every $m\ge M_h$.
@@ -124,17 +228,13 @@ Let $h\ge3$ and put $M_h=q_h+(q_h-1)W_h$. Then $f(h,m)=m+q_h$ for every $m\ge M_
 Here consecutive doubles are $W_h+1$ columns apart, so that no tilted rectangle reaches 2
 of them, and the black row of the singletons switches between row $1$ and row $h$ at every
 double (Figure~\ref{fig:seas} in Appendix~\ref{sec:general}). This costs about $h^2/4$
-columns for each of the $q_h$ doubles, and part (b) of the theorem removes this cost up to
-a power of $\log h$.
+columns for each of the $q_h$ doubles.
 
-\begin{theorem}[small heights]\label{thm:small}
-For $2\le h\le6$ and $m\ge\max(h,3)$, the values of $f(h,m)-m$ are those in
-Table~\ref{tab:values}. Hence $m_4=6$, $m_5=8$, and $m_6=15$, while $q_h=4,6,9$.
-\end{theorem}
-
-Since $f(h,m)=f(m,h)$, $f(1,m)=m$, and $f(2,2)=4$, this determines $f(h,m)$ for every
-$h\le6$ and every $m$. The proof is in Appendix~\ref{sec:appsmall}, and the parts that
-rest on computations are described in Appendix~\ref{sec:verify}.
+For $h\le6$ we know $f(h,m)$ at every width, and Table~\ref{tab:values} gives the values.
+We prove them in Section~S2 of the supplement, by hand for $h\le3$ and for $f(4,m)$ with
+$m\ge6$, and with explicit blackouts and checked SAT certificates otherwise. They give
+$m_4=6$, $m_5=8$, and $m_6=15$, while $q_h=4,6,9$. With $f(h,m)=f(m,h)$, $f(1,m)=m$, and
+$f(2,2)=4$, this determines $f(h,m)$ for every $h\le6$ and every $m$.
 
 \begin{table}[ht]
 \centering
@@ -154,11 +254,31 @@ $m\ge15$\\
 \label{tab:values}
 \end{table}
 
-\paragraph{Related work and organization.} Shkredov and
-Solymosi~\cite{shkredovsolymosi2021} study a related problem for tilted right angles,
-namely colorings and dense subsets of a grid without tilted isosceles right triangles.
+\paragraph{Related work and organization.} The row bound is a case of the Zarankiewicz
+problem and the Tur\'an problem for even cycles in bipartite graphs, which F\"uredi and
+Simonovits survey~\cite{FurediSimonovits2013}. K\H{o}v\'ari, S\'os and
+Tur\'an~\cite{kst1954} and Reiman~\cite{reiman1958} bounded the number of edges of a
+bipartite graph without cycles of length $4$, and F\"uredi, Naor and
+Verstra\"ete~\cite{fnv2006} studied the graphs without cycles of length $6$. De Caen and
+Sz\'ekely~\cite{decaenszekely1997} bounded the number of edges of a bipartite graph of
+girth $8$, Neuwirth~\cite{neuwirth2001} adapted their method, and Hoory~\cite{Hoory2002}
+bounded the size of bipartite graphs of a given girth. Afzaly and
+McKay~\cite{AfzalyMcKayData} give tables of extremal graphs without short cycles. The bound
+$m+q_h$ for every $m\ge3$ follows from the work of Neuwirth (Section~\ref{sec:graph}), and
+what is new on the axis-aligned side is that for $h\ge4$ every blackout that attains it has
+the form above (Theorem~\ref{thm:equality}). Among problems on configurations in grids, the
+closest to ours is the work of J\'anosik, N\'ador, Nagy and
+Simon~\cite{JanosikNadorNagySimon2026}, who study the largest subsets of the $n\times n$
+grid that avoid a configuration of 4 points, such as a parallelogram, a trapezoid, a
+rhombus, a kite or 4 points on a circle. Our obstructions in Section~\ref{sec:threshold}
+are also small configurations of points that a set must avoid. Shkredov and
+Solymosi~\cite{shkredovsolymosi2021} study colorings and dense subsets of a grid without
+tilted isosceles right triangles. Identifying codes~\cite{KarpovskyChakrabartyLevitin1998}
+and test covers~\cite{deBontridder2003} are related in spirit, since they also ask that a
+hidden object be determined by what a chosen set shows, but they are not precedents for
+this problem.
+
 Section~\ref{sec:prelim} gives a criterion for validity, Section~\ref{sec:graph} proves the
-row bound and the equality structure, and Section~\ref{sec:windows} proves
-Theorem~\ref{thm:threshold}(a). Section~\ref{sec:threshold} proves
-Theorem~\ref{thm:threshold}(b), with the proofs of its lemmas in
-Appendix~\ref{sec:appproofs} and the case of odd $h$ in Appendix~\ref{sec:appendix}.
+row bound and the equality structure, Section~\ref{sec:windows} proves
+Theorem~\ref{thm:lower}, and Section~\ref{sec:threshold} proves
+Theorem~\ref{thm:threshold}, with the case of odd $h$ in Appendix~\ref{sec:appendix}.

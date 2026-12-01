@@ -1,22 +1,15 @@
 \section{Computer checks}\label{sec:verify}
 
-Three kinds of statements rest on computations, and the supplement and the
-repository~\cite{repo} hold the details. The explicit blackouts of
-Appendix~\ref{sec:appsmall} were checked from Definition~\ref{def:valid} by at least 2
-separately written programs. The upper bounds below the row bound in
-Table~\ref{tab:values} and the bounds $w(h)\le h$ of Proposition~\ref{prop:wvalues} are
-unsatisfiable SAT instances, $739$ and $9$ of them. For each instance
-CaDiCaL~\cite{biere2024} produced an LRAT proof, which was accepted by 2 checkers, the
-program \texttt{lrat-check} of drat-trim~\cite{cruzfilipe2017,wetzler2014} and the LRAT
-checker of the Lean core library. For the windows, a Python program and a program
-compiled from a Lean definition of the formula write identical files, and Section~S1 of
-the supplement describes them and the record of the certificates. The search
-on 4 rows in the proof of Theorem~\ref{thm:small} is a direct enumeration.
-
-A Lean development in the repository proves the row bound, the finite collar theorem, a
-form of Proposition~\ref{prop:seas} with a larger spacing, the values for $h=5$ and $h=6$
-at large widths, both directions of Theorem~\ref{thm:equality}, and
-Theorem~\ref{thm:window} in terms of an upper bound on the width of windows, together with
-the fact that the formula of each SAT instance for the windows is satisfiable whenever a
-window of that width exists. Section~S7
-of the supplement states what is formalized and what is not.
+The bounds $w(h)\le h$ of Proposition~\ref{prop:wvalues} are $9$ unsatisfiable SAT
+instances. For each instance CaDiCaL~\cite{biere2024} produced an LRAT proof, which was
+accepted by 2 checkers, the program \texttt{lrat-check} of
+drat-trim~\cite{cruzfilipe2017,wetzler2014} and the LRAT checker of the Lean core library.
+A Python program and a program compiled from a Lean definition of the formula write
+identical files, and Section~S1 of the supplement describes them and the record of the
+certificates. The values of Table~\ref{tab:values} rest on explicit blackouts, which were
+checked from Definition~\ref{def:valid} by at least 2 separately written programs, and on
+$739$ further instances with certificates checked in the same way, and Sections~S2, S4
+and~S5 of the supplement describe them. The repository~\cite{repo} holds the scripts and
+the records, and a Lean development in it proves, among other results, the row bound, both
+directions of Theorem~\ref{thm:equality}, and Theorem~\ref{thm:window} in terms of an upper
+bound on the width of windows (Section~S8 of the supplement).
