@@ -465,8 +465,25 @@ the edges of $\mathcal F$. Hence $|S|=m+|\mathcal F|$, and $S$ is valid by
 Lemma~\ref{lem:reduction}.
 \end{proof}
 
-Lemmas~\ref{lem:placement} and~\ref{lem:family} give $m_h\le c_0\,q_h\,\tmax(h)^2+1$ for
-even $h$, which is $h^{2+o(1)}$. The loss is in the proof of Lemma~\ref{lem:placement}.
+Together with the 4 blocks of Appendix~\ref{sec:appendix} this already gives the bound
+$h^{2+o(1)}$, since $\tmax(h)=h^{o(1)}$~\cite[Theorem~315]{hardywright2008}.
+
+\begin{proposition}[uniform bound]\label{prop:uniform}
+There is an absolute constant $C_0$ such that $m_h\le C_0\,h^2\tmax(h)^2$ for every
+$h\ge4$.
+\end{proposition}
+
+\begin{proof}
+For even $h$, Lemmas~\ref{lem:placement} and~\ref{lem:family}, applied to all $q_h$
+parity edges, give $m_h\le c_0\,q_h\,\tmax(h)^2+1$. For $h\in\{5,7\}$ we have
+$m_h\le M_7=122$ by Proposition~\ref{thm:general}. For odd $h\ge9$, partition the parity
+edges as in Lemma~\ref{lem:families}(a), apply Lemma~\ref{lem:placement} to each nonempty
+$\mathcal E_i'$ with $N_i=\lceil c_0|\mathcal E_i|\,\tmax(h)^2\rceil$, and put $N_i=1$ for
+empty $\mathcal E_i$. Then Lemma~\ref{lem:families}(b) gives
+$m_h\le c_0\,q_h\,\tmax(h)^2+8+6h^2$, since $W_h\le h^2/4$.
+\end{proof}
+
+The loss is in the proof of Lemma~\ref{lem:placement}.
 There the term (G1), the product of the numbers of fixed columns of 2 gadgets, was bounded
 by a constant times $\tmax(h)^2$, and (G2) and (G3) by a constant times $\tmax(h)$. Both
 are worst cases over the rows. In the rest of the section we replace $|A_e|$ by a weight
@@ -633,20 +650,25 @@ Lemma~\ref{lem:onedouble}(a) bounds $|A_e|$ by the worst case $\tmax(h)$ of
 Lemma~\ref{lem:count}. By~\eqref{eq:gT}, the private obstructions of $e$ are in fact counted
 by the numbers $\pi(F_1,F_2)$ for 2 factors $F_1,F_2$ in the rows $r,s,1,g$. So we bound
 $|A_e|$ by the sum of these numbers over all pairs of forms that such factors can take, and
-this sum is the weight of $e$. Let $\mathcal L$ be the set of the forms $u-u'$ and
+this sum is the weight of $e$. Let $\Phi$ be the set of the forms $u-u'$ and
 $\frac12(u_1+u_2-u_3-u_4)$ with $u,u',u_i\in\{r,s,1,g\}$, as functions of $(r,s)$, in
 which each of $r$ and $s$ occurs at most once and at least one of them occurs. There are
 $38$ such forms. Their coefficients of $r$ and $s$ lie in $\{0,\pm\frac12,\pm1\}$ and are
 not both $0$, and their absolute values are at most $h-1$ for all rows $r,s$. The
 \emph{weight} of a parity edge $e=\{r,s\}$ is
 \[
- u(e)=1+\sum_{F_1,F_2\in\mathcal L}\pi\bigl(F_1(r,s),F_2(r,s)\bigr),
+ u(e)=1+\sum_{F_1,F_2\in\Phi}\pi\bigl(F_1(r,s),F_2(r,s)\bigr),
 \]
 where the sum is over ordered pairs. A factor of a list that is private to $e$ is a form of
-$\mathcal L$ in the 2 rows of $e$, since each row of $e$ belongs to at most one point of a
+$\Phi$ in the 2 rows of $e$, since each row of $e$ belongs to at most one point of a
 factor. So $\pi(F_1,F_2)<u(e)$ for any 2 factors $F_1,F_2$ that are private to $e$, and
 in particular $\tau_0(F_1)\le\pi(F_1,F_1)<u(e)$. Since $\pi(x,y)\le\tmax(h)\le2h$ for
-$|x|,|y|\le h$, we have $u(e)\le1+38^2\cdot2h\le2^{12}h$.
+$|x|,|y|\le h$, we have $u(e)\le1+38^2\cdot2h\le2^{12}h$. For example, for $h=g=40$ the
+weights of the $400$ parity edges lie between $1297$ and $9033$, with median $5753$, and
+$\sum_eu(e)^2$ is $0.40$ times the value $400\cdot9033^2$ that the largest weight would
+give. For $h=g=100$ this factor is $0.33$, and the placement by classes below gains this
+factor over the worst case (the script \nolinkurl{papers/extremal/scripts/weights_example.py} in the
+repository~\cite{repo} computes these numbers).
 
 \begin{lemma}[private count]\label{lem:private}
 Assume~\eqref{eq:S}. For every normal edge $e$ we have $|A_e|\le2^{15}\,u(e)$.
@@ -666,7 +688,7 @@ $|A_e|\le(4^3\cdot2\cdot3\cdot2+4^4\cdot8\cdot4\cdot3)\,u(e)\le2^{15}u(e)$.
 \end{proof}
 
 By the Cauchy--Schwarz inequality the second moment of the weight is at most a constant
-times a mean fourth power of $\tau$ at the forms of $\mathcal L$, which
+times a mean fourth power of $\tau$ at the forms of $\Phi$, which
 Lemma~\ref{lem:formsum} bounds.
 
 \begin{lemma}[moments]\label{lem:moments}
@@ -679,8 +701,8 @@ By the Cauchy--Schwarz inequality,
 $u(e)^2\le(1+38^2)\bigl(1+\sum_{F_1,F_2}\pi(F_1(e),F_2(e))^2\bigr)$, and there are at
 most $h^2$ parity edges. Since $\pi(x,y)\le\tau_0(x)\tau_0(y)$, we have
 $\pi(F_1,F_2)^2\le\frac12\bigl(\tau_0(F_1)^4+\tau_0(F_2)^4\bigr)$. Each form of
-$\mathcal L$ satisfies the hypotheses of Lemma~\ref{lem:formsum}, so
-$\sum_e\tau_0(F(e))^4\le2h^2\lambda_h^{15}$ for each $F\in\mathcal L$. Summing over
+$\Phi$ satisfies the hypotheses of Lemma~\ref{lem:formsum}, so
+$\sum_e\tau_0(F(e))^4\le2h^2\lambda_h^{15}$ for each $F\in\Phi$. Summing over
 the $38^2$ ordered pairs gives
 $\sum_eu(e)^2\le(1+38^2)(h^2+38^2\cdot2h^2\lambda_h^{15})\le c_5h^2\lambda_h^{15}$.
 \end{proof}
@@ -692,39 +714,39 @@ order $(\log x)^{15}$~\cite{tenenbaum2015}.
 Why classes? The condition of Lemma~\ref{lem:local} for an edge $e$ contains the sum over
 the partners $f$ of $|A_e||A_f|/N$. If edges of very different weights shared an interval,
 the heaviest would set $N$ for all of them. In a class all weights agree up to a factor
-$2$, so for a class of $\nu$ edges with weights about $w$ this sum is at most a constant
-times $w^2\nu/N$, and the lengths $w^2\nu$ of all classes add up to at most the second
+$2$, so for a class of $\nu$ edges with weights about $\omega$ this sum is at most a constant
+times $\omega^2\nu/N$, and the lengths $\omega^2\nu$ of all classes add up to at most the second
 moment of the weight, as~\eqref{eq:classes} below shows.
 
-Now let $\mathcal E$ be a set of normal edges. For $w=2^i$ with $i\ge0$, the \emph{class}
-$\mathcal C_w$ consists of the edges $e\in\mathcal E$ with $w\le u(e)<2w$, and we put
-$\nu_w=|\mathcal C_w|$. Since $u(e)\le2^{12}h$, at most $13+\log_2h$ classes are nonempty,
+Now let $\mathcal E$ be a set of normal edges. For $\omega=2^i$ with $i\ge0$, the \emph{class}
+$\mathcal C_\omega$ consists of the edges $e\in\mathcal E$ with $\omega\le u(e)<2\omega$, and we put
+$\nu_\omega=|\mathcal C_\omega|$. Since $u(e)\le2^{12}h$, at most $13+\log_2h$ classes are nonempty,
 and
 \begin{equation}\label{eq:classes}
- \sum_ww^2\nu_w\le\sum_{e\in\mathcal E}u(e)^2 .
+ \sum_\omega\omega^2\nu_\omega\le\sum_{e\in\mathcal E}u(e)^2 .
 \end{equation}
 
 \begin{lemma}[placement of a class]\label{lem:classes}
 There is an absolute constant $c_2$ with the following property. Assume~\eqref{eq:S}, let
-$\mathcal C_w$ be a class of a set of normal edges, and let
-$N\ge c_2\,(w^2\nu_w+h^2\lambda_h^3)$ be an integer. Then there are columns
-$X_e\in\{1,\dots,N\}$ for $e\in\mathcal C_w$ such that $(X_e)_{e\in L}$ is not bad for any
-$L\subseteq\mathcal C_w$ with $2\le|L|\le4$.
+$\mathcal C_\omega$ be a class of a set of normal edges, and let
+$N\ge c_2\,(\omega^2\nu_\omega+h^2\lambda_h^3)$ be an integer. Then there are columns
+$X_e\in\{1,\dots,N\}$ for $e\in\mathcal C_\omega$ such that $(X_e)_{e\in L}$ is not bad for any
+$L\subseteq\mathcal C_\omega$ with $2\le|L|\le4$.
 \end{lemma}
 
-The term $w^2\nu_w$ of $N$ pays for the terms without a row of a partner, which the weight
+The term $\omega^2\nu_\omega$ of $N$ pays for the terms without a row of a partner, which the weight
 of $e$ bounds, and $h^2\lambda_h^3$ pays for the sums over the partners. Where one factor
 of a term is private to $e$, the Cauchy--Schwarz inequality inside the class bounds the sum
 by the geometric mean of the 2.
 
 \begin{proof}
-Fix $e\in\mathcal C_w$. We bound $\sum_{L\ni e}G_LN^{-(|L|-1)}$ by a constant multiple of
+Fix $e\in\mathcal C_\omega$. We bound $\sum_{L\ni e}G_LN^{-(|L|-1)}$ by a constant multiple of
 $1/c_2$, where the constant is absolute, and then Lemma~\ref{lem:local} applies for large
 $c_2$. Below, $c_*$ is an absolute constant that changes from line to line. We use the 3
 bounds of Lemma~\ref{lem:badvectors}.
 
-For (G1), Lemma~\ref{lem:private} gives $(|A_e|+1)(|A_f|+1)\le c_*w^2$ for every
-$f\in\mathcal C_w$, and $c_*w^2\nu_w/N\le c_*/c_2$. For (G2), the differences number at
+For (G1), Lemma~\ref{lem:private} gives $(|A_e|+1)(|A_f|+1)\le c_*\omega^2$ for every
+$f\in\mathcal C_\omega$, and $c_*\omega^2\nu_\omega/N\le c_*/c_2$. For (G2), the differences number at
 most $2\tau_0((c-c')^2)\le2\tau_0(c-c')^2$ for each of the 4 choices of $c\in e$ and
 $c'\in f$, by Lemma~\ref{lem:divisor}. We sum over all parity edges $f$, and
 Lemma~\ref{lem:formsum} gives at most $16h^2\lambda_h^3\le c_*N/c_2$.
@@ -733,7 +755,7 @@ For (G3) we first reduce the sum over the sets $L$ to sums over tuples of partne
 $k=|L|-1\in\{1,2,3\}$. A \emph{template} for $k$ is a list of types in which the edges are
 replaced by the symbols $0,1,\dots,k$, so that each point has the type $1$, $g$, or
 $(i,\text{odd})$ or $(i,\text{even})$ for a symbol $i$, and every symbol occurs. Given a
-template $\sigma$ and distinct partners $f_1,\dots,f_k\in\mathcal C_w\setminus\{e\}$, write
+template $\sigma$ and distinct partners $f_1,\dots,f_k\in\mathcal C_\omega\setminus\{e\}$, write
 $\sigma(e,f_1,\dots,f_k)$ for the list of types in which the symbol $0$ is replaced by $e$,
 the symbol $i$ by $f_i$, and odd and even by the odd and the even row of the edge. Every pair
 of a set $L\ni e$ and a list of types $T$ in (G3) arises in this way, since we can number
@@ -744,19 +766,19 @@ $10^3+10^4$ templates for each $k$, so
  \sum_{f_1,\dots,f_k}\gamma_{\sigma(e,f_1,\dots,f_k)},
 \]
 where $\sigma$ runs over the templates for $k$ and $(f_1,\dots,f_k)$ over the tuples of
-distinct edges of $\mathcal C_w\setminus\{e\}$. Hence it suffices to show that for each $k$
+distinct edges of $\mathcal C_\omega\setminus\{e\}$. Hence it suffices to show that for each $k$
 and each template the inner sum, divided by $N^k$, is at most $c_*/c_2$. Fix $k$ and
 $\sigma$, write $|L|=k+1$, and treat the terms of~\eqref{eq:gT} separately. By Lemma~\ref{lem:seafactor}(c), the term $4\pi(t,t)$ is
 nonzero only if $t$ is not a sea factor. By Table~\ref{tab:factors} each factor is private
 to $e$, contains a row of a partner, or is a sea factor, so the following 4 cases cover
 every term.
 
-\emph{All factors of the term are private to $e$.} The term is at most $4u(e)<8w$, and
-there are at most $\nu_w^{|L|-1}$ choices of the partners. Since $N\ge c_2w^2\nu_w$ and
-$w\ge1$, the quotient by $N^{|L|-1}$ is at most $c_*/c_2$.
+\emph{All factors of the term are private to $e$.} The term is at most $4u(e)<8\omega$, and
+there are at most $\nu_\omega^{|L|-1}$ choices of the partners. Since $N\ge c_2\omega^2\nu_\omega$ and
+$\omega\ge1$, the quotient by $N^{|L|-1}$ is at most $c_*/c_2$.
 
 \emph{One factor $F_1$ is private to $e$, and the other factor $F_2$ contains a row of a
-partner $f^*$.} The term is at most $4\tau_0(F_1)\tau_0(F_2)$, and $\tau_0(F_1)<u(e)<2w$.
+partner $f^*$.} The term is at most $4\tau_0(F_1)\tau_0(F_2)$, and $\tau_0(F_1)<u(e)<2\omega$.
 Fix the rows of all points of the list that are not points of $f^*$. Then
 $F_2=\alpha r^*+\beta s^*+\gamma$, where $r^*$ and $s^*$ are the odd and the even row of
 $f^*$ and $\gamma$ is fixed. Since no row cancels, $\alpha$ and $\beta$ lie in
@@ -764,14 +786,14 @@ $\{0,\pm\frac12,\pm1\}$ and are not both $0$, and $|F_2|\le h$ for all rows sinc
 difference of 2 rows or half of a signed sum of 4 rows. So $F_2$ is a form as in
 Lemma~\ref{lem:formsum}, and by the Cauchy--Schwarz inequality
 \[
- \sum_{f^*\in\mathcal C_w}\tau_0(F_2)\le\nu_w^{1/2}\Bigl(\sum_{f^*}\tau_0(F_2)^2\Bigr)^{1/2}
- \le\nu_w^{1/2}\bigl(2h^2\lambda_h^3\bigr)^{1/2},
+ \sum_{f^*\in\mathcal C_\omega}\tau_0(F_2)\le\nu_\omega^{1/2}\Bigl(\sum_{f^*}\tau_0(F_2)^2\Bigr)^{1/2}
+ \le\nu_\omega^{1/2}\bigl(2h^2\lambda_h^3\bigr)^{1/2},
 \]
 where the second sum is over all parity edges. The other $|L|-2$ partners have at most
-$\nu_w^{|L|-2}$ choices. So the sum of the term over the partners is at most
-$8w\,\nu_w^{|L|-2}\nu_w^{1/2}(2h^2\lambda_h^3)^{1/2}\le12\,\nu_w^{|L|-2}(w^2\nu_w)^{1/2}
-(h^2\lambda_h^3)^{1/2}$. Since $N\ge c_2w^2\nu_w$ and
-$N\ge c_2(w^2\nu_w)^{1/2}(h^2\lambda_h^3)^{1/2}$, the quotient by $N^{|L|-1}$ is at most
+$\nu_\omega^{|L|-2}$ choices. So the sum of the term over the partners is at most
+$8\omega\,\nu_\omega^{|L|-2}\nu_\omega^{1/2}(2h^2\lambda_h^3)^{1/2}\le12\,\nu_\omega^{|L|-2}(\omega^2\nu_\omega)^{1/2}
+(h^2\lambda_h^3)^{1/2}$. Since $N\ge c_2\omega^2\nu_\omega$ and
+$N\ge c_2(\omega^2\nu_\omega)^{1/2}(h^2\lambda_h^3)^{1/2}$, the quotient by $N^{|L|-1}$ is at most
 $12/c_2$.
 
 \emph{No factor is private to $e$ and none is a sea factor.} Then each factor contains a
@@ -821,13 +843,13 @@ grid with $m+q_h$ points.
 \end{proposition}
 
 \begin{proof}[Proof for even $h$]
-Take $g=h$. All $q_h$ parity edges are good for $h$ and normal. Let $w_1<\dots<w_J$ be the
-numbers $w$ with a nonempty class $\mathcal C_w$, put
-$N_j=\lceil c_2(w_j^2\nu_{w_j}+h^2\lambda_h^3)\rceil$, and let
+Take $g=h$. All $q_h$ parity edges are good for $h$ and normal. Let $\omega_1<\dots<\omega_J$ be the
+numbers $\omega$ with a nonempty class $\mathcal C_\omega$, put
+$N_j=\lceil c_2(\omega_j^2\nu_{\omega_j}+h^2\lambda_h^3)\rceil$, and let
 $\mathcal I_1,\dots,\mathcal I_J$ be consecutive intervals of the lengths $N_1,\dots,N_J$,
 starting at column $1$, with $8W_h$ columns between $\mathcal I_j$ and $\mathcal I_{j+1}$.
 Lemma~\ref{lem:classes} gives columns in $\mathcal I_j$ for the edges of
-$\mathcal C_{w_j}$, since the conditions (B1) to (B3) are not affected by a translation.
+$\mathcal C_{\omega_j}$, since the conditions (B1) to (B3) are not affected by a translation.
 By Lemma~\ref{lem:separation} no set of parity edges is bad, so Lemma~\ref{lem:family}
 gives valid blackouts with $m+q_h$ points for every $m\ge N$, where $N$ is the last column
 of $\mathcal I_J$. By~\eqref{eq:classes}, Lemma~\ref{lem:moments}, $J\le13+\log_2h\le

@@ -124,8 +124,10 @@ cover for the lattice rectangles in the sense of~\cite{deBontridder2003}, where 
 is a test that separates 2 rectangles if it is a corner of just one of them. Then
 $hm-f(h,m)$ is the least size of such a cover. Identifying
 codes~\cite{KarpovskyChakrabartyLevitin1998} are a related notion for the closed
-neighbourhoods of the vertices of a graph. The problem itself is recreational in origin, and we know no
-application of it.
+neighbourhoods of the vertices of a graph. The problem comes from a puzzle, and we know no
+application of it. What makes it interesting to us is that it imposes a geometric
+condition, which depends on the order of the columns, on an extremal problem for graphs
+whose extremal graphs are known, as the next 2 paragraphs explain.
 
 For the axis-aligned rectangles alone the question is an extremal problem for bipartite
 graphs. Record a blackout $S$ by its \emph{row-column graph} $G_S$, the bipartite graph
@@ -207,8 +209,7 @@ of such positions is a divisor function of a product of 2 row differences, since
 perpendicular sides make a product of 2 column differences equal to minus a product of 2
 row differences (Lemma~\ref{lem:count}). Let $\tmax(h)$ be the largest number of divisors of an integer
 from $1$ to $h^2$. If we bound every count by $\tmax(h)$, the local lemma already gives
-$m_h\le C\,h^2\tmax(h)^2$, by the remark after Lemma~\ref{lem:family} for even $h$ and by
-Section~S6 of the supplement for odd $h\ge9$. This is $h^{2+o(1)}$, since
+$m_h\le C\,h^2\tmax(h)^2$ (Proposition~\ref{prop:uniform}). This is $h^{2+o(1)}$, since
 $\tmax(h)=h^{o(1)}$~\cite[Theorem~315]{hardywright2008}.
 
 The square of $\tmax(h)$ comes from the positions that involve only 1 double, which no

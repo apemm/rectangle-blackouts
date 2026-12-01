@@ -223,7 +223,7 @@ in the columns of $S$, and its span is at most $W_h$.
 \begin{proof}
 We prove the first statement, and the others are proved in the same way. Put
 $S^*=S_{W_h,W_h}$, suppose that $S^*$ is valid, and put $U=S_{\lambda,\mu}$. Call a tilted
-rectangle \emph{weak} if it has 2 or more black corners. By (F1) of Lemma~44 of the paper,
+rectangle \emph{weak} if it has 2 or more black corners. By (F1) of Lemma~45 of the paper,
 a weak tilted rectangle of $U$ has a black corner outside the row $\sigma$, hence in a
 column $x$ with $1\le x\le m$. Its span is at most $W_h$ (Lemma~7 of the paper), so its
 columns lie between $1-W_h$ and $m+W_h$. Hence it is also a rectangle of the grid of
@@ -523,7 +523,7 @@ The uniform placement (Lemma~31 of the paper) needs a number of columns that is
 proportional to the number of doubles, so it also gives blackouts with fewer doubles in
 narrow grids, which the placement by classes does not. We use the notation of Section~5
 and Appendix~B of the paper, where $c_0$ is the constant of the uniform placement,
-$g_1,\dots,g_4$ and $\mathcal E_i'$ are as in the lemma on four blocks (Lemma~45 of the paper), and
+$g_1,\dots,g_4$ and $\mathcal E_i'$ are as in the lemma on four blocks (Lemma~46 of the paper), and
 $\tmax(h)=\max\{\tau(k):1\le k\le h^2\}$.
 
 \begin{proposition}\label{prop:partial}
@@ -547,7 +547,8 @@ $N_1+N_2+N_3+N_4+24W_h\le c_0(|\mathcal F|+4)\,\tmax(h)^2+4+6h^2$ since $W_h\le 
 \end{proof}
 
 With $\mathcal F$ the set of all $q_h$ parity edges, part (c) and part (a) give
-$m_h\le C\,h^2\tmax(h)^2$ for odd $h\ge9$ and for even $h\ge4$.
+$m_h\le C\,h^2\tmax(h)^2$ for odd $h\ge9$ and for even $h\ge4$, which is
+Proposition~34 of the paper.
 
 \begin{corollary}[every width]\label{cor:everywidth}
 There is an absolute constant $C'$ such that, for every $h\ge3$ and every $m\ge1$,
@@ -564,7 +565,7 @@ $\tmax(h)^2$ can be replaced by a power of $\log h$ here.
 We show the claim with $C'=2c_0$, and we let $k$ be the minimum in the claim. If $k=0$,
 the claim is $f(h,m)\ge m$, which holds by Lemma~\ref{lem:cross}. If $k\ge1$, then
 $m\ge2c_0\,k\,\tmax(h)^2$. If $h\le8$, then $m\ge2c_0\ge211=M_8\ge M_h$, and
-$f(h,m)=m+q_h$ by the explicit construction (Proposition~42 of the paper). If $h\ge10$ is
+$f(h,m)=m+q_h$ by the explicit construction (Proposition~43 of the paper). If $h\ge10$ is
 even, apply Proposition~\ref{prop:partial}(a) to any $k$ parity edges. Let $h\ge9$ be odd.
 An edge $\{r,s\}$ with $r$ odd is good for $h-1$ if $r\le h-2$ and $h-r$ is not a perfect
 square. There are $\frac{h-1}2$ odd rows $r\le h-2$, fewer than $\frac12\sqrt h$ of them
