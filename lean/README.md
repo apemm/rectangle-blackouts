@@ -56,7 +56,7 @@ Mathlib `v4.33.1` (Lean `v4.33.1`).  All files compile with no `sorry`, no `axio
     It is applied to `K_{⌊h/2⌋,⌈h/2⌉}`. `GeneralLocal.lean` holds the case analysis near one
     double.
   - `Problem001/Windows.lean` (proof): the steps of Proposition "window"
-    (`papers/extremal/drafts/window_conjecture.tex`). Lemma "fully black" (`tilt_not_subset`:
+    (Section 4 of the extremal paper). Lemma "fully black" (`tilt_not_subset`:
     for `h, m ≥ 4` no tilted rectangle of the grid has four black corners under a valid
     blackout), the three-black-corners step (`three_black_no_pair`: if a tilted rectangle shows
     only `(x, ρ)`, no `σ ≠ ρ` and `z ≠ x` have `(x, σ)`, `(z, ρ)`, `(z, σ)` all black) and the
@@ -76,7 +76,7 @@ Mathlib `v4.33.1` (Lean `v4.33.1`).  All files compile with no `sorry`, no `axio
     blackout with `m + ⌊h²/4⌋` points has `m ≥ ⌊h²/4⌋ + (⌊h²/4⌋ - 1)/w`).
   - `Problem001/WindowCNFGen.lean`, `Problem001/WindowCNF.lean` and
     `Problem001/WindowCNFMain.lean` (definition, proof, and a program): the window CNF of
-    `research_archive/2026-11-15/scripts_window_sat/win.py` written in Lean. `windowCNF h k`
+    `papers/extremal/scripts/window_sat/win.py` written in Lean. `windowCNF h k`
     (core Lean only, in `WindowCNFGen.lean`) gives the clauses of `build(h, k)` with the
     partition left free, in the same order and with the same variable numbers, including the
     counter variables of PySAT's `CardEnc.equals` with `EncType.seqcounter` (PySAT 1.9: the

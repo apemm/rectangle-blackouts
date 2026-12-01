@@ -8,3 +8,11 @@ __pycache__/
 *.blg
 *.synctex.gz
 .lake/
+
+# Working notes kept out of the repository
+research_archive/
+notes/
+papers/*/drafts/
+papers/*/removed/
+jis/removed/
+NOTES.md

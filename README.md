@@ -41,9 +41,11 @@ of maximum blackouts, q_h = floor(h^2/4), and W_h = 1 + floor((h-1)^2/4). Result
   f(6,m) = m+9 for every m >= 15. So f(h,m) is known for every h <= 6 and every m.
 - Seven rows (computer): f(7,m) = m+12 for every m >= 21. The widths 9 to 20 are open.
 - Every height: let m_h be the least width from which f(h,m) = m + q_h holds at every larger
-  width. Then q_h <= m_h <= C h^2 tau*(h)^2 for every h >= 4, where tau*(h) is the largest number
-  of divisors of an integer up to h^2. So m_h = h^(2+o(1)). The proof places the columns with 2
-  black points at random and uses the local lemma.
+  width. Then q_h <= m_h <= C h^2 (log h)^15 for every h >= 4. The proof places the columns with
+  2 black points at random, uses the local lemma, and places columns of similar divisor weight
+  together.
+- Windows (computer): m_h > q_h for 5 <= h <= 12, by checked LRAT certificates for w(h) <= h. On
+  14 rows there is a window of width 15, so w(h) = h fails at h = 14.
 - Every height, explicitly: f(h,m) = m + q_h for every h >= 3 and every m >= q_h + (q_h - 1) W_h,
   by the alternating boundary seas. The known values are m_4 = 6, m_5 = 8, m_6 = 15, and
   m_7 <= 21.
@@ -66,10 +68,6 @@ In the OEIS, f(h,m) is A397315 and f(n,n) is A398321. The counts a_h(m) are A399
 rows A001787 (2 rows), A401223 (3 rows), A401224 (4 rows) and A401225 (5 rows, from width 8).
 A401226 counts the three-row optima up to symmetry, and A398448 is E_m.
 
-The notes `notes/notes.pdf` (source `notes/notes.tex`) are a longer companion that walks through
-the results with small examples and about 25 figures. The figures are drawn by
-`notes/make_figures.py`, which checks every blackout it draws against the definition first.
-
 ## Verification
 
 `python verify_narrow.py` (standard library only) enumerates rectangles by their diagonals, checks
@@ -77,12 +75,13 @@ the incidence-graph lemma on 74,304 blackouts, checks the tilted rectangle lists
 constructions at widths up to 128, and runs the two finite four-row checks.
 
 `papers/extremal/scripts/check_constructions.py` checks the explicit blackouts of the extremal
-paper against the definition. `papers/enumeration/anc/four_row_certificate.py` certifies the
+paper against the definition, and `papers/extremal/scripts/check_window14.py` checks the window of
+width 15 on 14 rows. `papers/extremal/scripts/window_sat/` has the generator, the CNF files and the
+certificate record for the windows. `papers/enumeration/anc/four_row_certificate.py` certifies the
 recurrence of degree 420 for four rows.
 
 The ILP engine and the brute-force oracle used for the table of values are in `solver/`, with
-their tests; they need the packages in `requirements.txt`. The predictions and their outcomes are
-in `data/ledger.md`. The supplement of the extremal paper (`papers/extremal/supplement.tex`)
+their tests; they need the packages in `requirements.txt`. The supplement of the extremal paper (`papers/extremal/supplement.tex`)
 describes the SAT encodings behind the computer-assisted upper bounds, proves that they are
 faithful, and lists the instances and the certificates. `jis/supplement.tex` gives the table of
 values and lists, for each computer-assisted statement, its method, its independent check and its
@@ -99,7 +98,6 @@ The Lean 4 formalization is in `lean/`, and `lean/README.md` says what each file
   twice, then `python make_single_file.py` and `pdflatex blackouts_enumeration` twice.
 - Earlier manuscript, from `jis/`: `pdflatex pemmasani`, `bibtex pemmasani`, `pdflatex pemmasani`
   twice, then `pdflatex supplement` twice.
-- Notes, from `notes/`: `python make_figures.py`, then `pdflatex notes` 3 times.
 
 `game/index.html` is a playable version of the problem on grids up to 10 x 10 (open it in a
 browser). It is the rectangle game from my website, with larger grids.

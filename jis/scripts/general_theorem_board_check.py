@@ -1,4 +1,4 @@
-"""Check the alternating-boundary-sea construction of notes/general_theorem_gadgets.md on full boards.
+"""Check the alternating-boundary-sea construction (Appendix A of the extremal paper) on full boards.
 
 For h rows, pick a random balanced partition of the rows (seeded), put one double column on each
 edge of the complete bipartite graph in a random order, with 2 W_h + 1 sea columns between

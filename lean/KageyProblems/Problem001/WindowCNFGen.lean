@@ -5,7 +5,7 @@ This file needs only the Lean core library, so the program `WindowCNFMain.lean` 
 formula compiles without Mathlib.  The proofs about the formula are in `WindowCNF.lean`.
 
 `windowCNF h k` is the formula written by `build(h, k)` of
-`research_archive/2026-11-15/scripts_window_sat/win.py` with the partition left free, clause
+`papers/extremal/scripts/window_sat/win.py` with the partition left free, clause
 for clause and with the same variable numbers:
 
 * variables are first built over named keys (`Key`): `p x r` (point `(x, r)` is in the window),

@@ -3,7 +3,7 @@ import KageyProblems.Problem001.Tilt
 /-!
 # Kagey's Problem 001 — windows: black corners of tilted rectangles
 
-The three steps behind Proposition "window" (`papers/extremal/drafts/window_conjecture.tex`).
+The three steps behind Proposition "window" (Section 4 of the extremal paper).
 
 ## Contents
 

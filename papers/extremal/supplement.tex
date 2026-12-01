@@ -54,7 +54,7 @@ constraints use sequential counters~\cite{sinz}. A satisfying assignment is the 
 window of width $h+1$ with its partition. CaDiCaL~\cite{cadical} finds all 9 instances
 unsatisfiable and writes LRAT proofs, and \texttt{lrat-check} and the LRAT checker of the
 Lean core library accept each proof. The script
-\nolinkurl{research_archive/2026-11-15/scripts_window_sat/win.py} generates the clauses,
+\nolinkurl{papers/extremal/scripts/window_sat/win.py} generates the clauses,
 and \nolinkurl{window_certificates.json} in the same folder records the hashes of the CNF
 files and of the proofs and the results of both checkers. The proofs certify the CNF files.
 A program compiled from a Lean definition of the formula writes the same 9 files byte for

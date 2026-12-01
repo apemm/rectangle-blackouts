@@ -32,7 +32,7 @@ visible set V:
 The count sums the final states that used every edge. Coordinates inside are zero-based; the
 output names rows one-based.
 
-Validation targets (ledger): h = 3: 53, 224, 892, 3420, 12704, 45864, 161992 for m = 3..9;
+Validation targets: h = 3: 53, 224, 892, 3420, 12704, 45864, 161992 for m = 3..9;
 h = 4: 26, 292 for m = 6, 7; h = 5: 4, 44, 350 for m = 8, 9, 10 (SAT enumeration, jis/data).
 
 Usage: python row_bound_count_dp.py HEIGHT WIDTH [WIDTH ...] [--singleton-rows 1,5] [--out FILE]

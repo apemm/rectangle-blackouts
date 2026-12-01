@@ -1,4 +1,4 @@
-"""Tests written first, from the hand-verified ledger. They fail until the engine exists."""
+"""Tests written first, from hand-verified values. They fail until the engine exists."""
 import pytest
 from solver.engine import max_blackout
 

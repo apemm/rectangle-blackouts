@@ -8,7 +8,7 @@ prune(rows) -> list[frozenset]
     Deduplicate; delete any row that contains another row (convention 5). A superset row
     is hit whenever its subset is, so it imposes no additional constraint.
 
-Fixture: the pruned 2x4 table must be exactly the six column-pair rows (ledger.md).
+Fixture: the pruned 2x4 table must be exactly the six column-pair rows (hand-verified).
 """
 from itertools import combinations
 
