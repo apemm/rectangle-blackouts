@@ -1,0 +1,166 @@
+\section{Divisor sums}\label{sec:divisor}
+
+We prove the 2 bounds for divisor sums that the second moment of the weight in
+Lemma~\ref{lem:moments} uses. The first, Lemma~\ref{lem:squares}, is the mean of
+$\tau(k^2)^2$, which comes from pairs of proportional forms. The second,
+Lemma~\ref{lem:shifted}, bounds sums of $\tau(n)^2\tau(|\alpha n+\beta|)^2$, which come from
+pairs of forms that differ by a constant $\beta$. The worst case $\tau(n)\le\tmax(h)$ would
+cost a factor $h^{o(1)}$ here, and the bound must be uniform in $\beta$ up to $X^2$, since
+$\beta$ can have many small prime factors. Write $\tau_k(n)$ for the number of $k$-tuples
+of positive integers with product $n$, so that $\tau_2=\tau$.
+
+\begin{lemma}[squares]\label{lem:squares}
+We have $\tau(k^2)^2\le\tau_9(k)$ for every positive integer $k$, and
+$\sum_{k\le x}\tau(k^2)^2\le x(1+\log x)^8$ for every real $x\ge1$.
+\end{lemma}
+
+\begin{proof}
+All the functions involved are multiplicative, so it suffices to compare them at a prime
+power $p^i$ with $i\ge1$. A $k$-tuple with product $p^i$ is a list of $k$ nonnegative
+exponents with sum $i$, so $\tau_k(p^i)=\binom{i+k-1}{k-1}$. Hence
+$\tau(p^{2i})=2i+1\le\frac12(i+1)(i+2)=\tau_3(p^i)$. Given a list $u$ of length $a$ and a
+list $v$ of length $b$, both with sum $i$, the northwest corner rule gives an $a\times b$
+matrix of nonnegative integers with row sums $u$ and column sums $v$, and the matrix
+determines $u$ and $v$. Its $ab$ entries are a list with sum $i$, so
+$\tau_a(p^i)\tau_b(p^i)\le\tau_{ab}(p^i)$. Thus $\tau(k^2)^2\le\tau_3(k)^2\le\tau_9(k)$.
+For the sum we show $\sum_{n\le x}\tau_k(n)\le x(1+\log x)^{k-1}$ by induction on $k$. The
+case $k=1$ is $\lfloor x\rfloor\le x$. Since $\tau_k(n)=\sum_{d\mid n}\tau_{k-1}(d)$, we get
+\[
+ \sum_{n\le x}\tau_k(n)\le x\sum_{d\le x}\frac{\tau_{k-1}(d)}d
+ \le x\Bigl(\sum_{d\le x}\frac1d\Bigr)^{k-1}\le x(1+\log x)^{k-1},
+\]
+where the middle step expands the power and keeps the products $d_1\cdots d_{k-1}\le x$.
+\end{proof}
+
+We also need the prime numbers, through Mertens' estimates~\cite[Chapter~XXII]{hardywright2008}.
+There is an absolute constant $C_M\ge1$ such that for every real $y\ge2$
+\begin{equation}\label{eq:mertens}
+ \sum_{p\le y}\frac1p\le\log(1+\log y)+C_M\qquad\text{and}\qquad
+ \sum_{p\le y}\frac{\log p}p\le\log y+C_M ,
+\end{equation}
+where $p$ runs over the primes. Recall that $\ell(X)=1+\log(1+\log X)$.
+
+\begin{lemma}[prime factors of a shift]\label{lem:shiftprimes}
+Let $X\ge3$, and let $\beta$ be a nonzero integer with $|\beta|\le X^2$. Then
+$\sum_{p\mid\beta}1/p\le\log\ell(X)+C_M+3$. Hence for every $E\ge0$
+\[
+ \prod_{p\mid\beta}\Bigl(1+\frac Ep\Bigr)\le e^{E(C_M+3)}\,\ell(X)^E .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $y=1+3\log X$. The number of primes that divide $\beta$ is at most
+$\log_2|\beta|\le2\log_2X<3\log X$, so the primes $p>y$ contribute less than
+$3\log X/y<1$. The primes $p\le y$ contribute at most $\log(1+\log y)+C_M$
+by~\eqref{eq:mertens}, and $1+\log y\le1+\log3+\log(1+\log X)\le3\,\ell(X)$, so
+$\log(1+\log y)\le\log3+\log\ell(X)$. The second claim follows from $1+t\le e^t$.
+\end{proof}
+
+Two forms whose linear parts in the rows are proportional, and which differ by a nonzero
+constant, lead in the second moment of the weight to a sum of 2 divisor functions at 2
+linear forms in one variable, and the constant can have many small prime factors. The next
+lemma bounds such sums uniformly in the constant. Bounds of this kind are due to Nair and
+Tenenbaum~\cite{nairtenenbaum1998}, with the dependence on the shift made explicit by
+Henriot~\cite{henriot2012,henriot2014}, and we give an elementary proof of a weaker bound
+that suffices here.
+Its proof splits the product of the 2 values into a part made of small primes and a rest,
+and uses that the values with a given small part lie in few residue classes.
+
+\begin{lemma}[shifted sums]\label{lem:shifted}
+There is an absolute constant $C_Z$ with the following property. Let $X\ge3$ be an integer,
+let $\alpha\in\{1,-1,2,-2\}$, and let $\beta$ be a nonzero integer with $|\beta|\le X^2$.
+Then
+\[
+ \sum_n\tau(n)^2\,\tau(|\alpha n+\beta|)^2\le C_Z\,X(1+\log X)^8\,\ell(X)^{16},
+\]
+where the sum is over the integers $n$ with $1\le n\le X$ and $1\le|\alpha n+\beta|\le X^2$.
+\end{lemma}
+
+\begin{proof}
+Below, $K_1,K_2,\dots$ are absolute constants. For $n$ in the sum put $n'=|\alpha n+\beta|$
+and $Y=nn'\le X^3$. Write $\Omega(k)$ for the number of prime factors of $k$ with
+multiplicity, so that $\tau(k)\le2^{\Omega(k)}$.
+
+We first split $Y$. List the prime factors of $Y$ with multiplicity as
+$p_1\le\dots\le p_J$, where among equal primes the copies that come from $n$ stand first,
+and let $j\ge0$ be maximal with $p_1\cdots p_j\le X$. Let $a_1$ be the product of the $p_i$
+with $i\le j$ that come from $n$, and $a_2$ the product of those that come from $n'$. Put
+$a=a_1a_2$ and $b=Y/a$. Then $a_1\mid n$, $a_2\mid n'$, $a\le X$, and
+\[
+ \tau(n)^2\tau(n')^2\le\tau(a_1)^2\,\tau(a_2)^2\,4^{\Omega(b)}
+\]
+by Lemma~\ref{lem:divisor}. If $b>1$, let $p=p_{j+1}$ be the smallest prime factor of $b$.
+Then $ap>X$, every prime factor of $a$ is at most $p$, and
+$\Omega(b)\le\log Y/\log p\le3\log X/\log p$.
+
+Next we count. Let $a_1,a_2\ge1$ with $a_1a_2\le X$, and put $e=\gcd(a_1,a_2)$. We claim
+that at most $4eX/(a_1a_2)$ integers $n\le X$ satisfy $a_1\mid n$ and
+$a_2\mid\alpha n+\beta$, and none unless $e\mid\beta$. Indeed $e$ divides $n$ and
+$\alpha n+\beta$, so $e\mid\beta$. Write $n=a_1k$ with $k\le X/a_1$, and put
+$d=\gcd(\alpha a_1,a_2)\le2e$. The congruence $\alpha a_1k\equiv-\beta$ modulo $a_2$ holds
+for $k$ in at most one residue class modulo $a_2/d$, and this class has at most
+$Xd/(a_1a_2)+1\le2Xd/(a_1a_2)$ elements up to $X/a_1$, since $a_1a_2\le X\le Xd$.
+
+Fix $\kappa=14$ and $P_0=\mathrm{e}^{8\kappa}$. Every $n$ in the sum is in one of the following 3
+cases, and we bound the contribution of each.
+
+\emph{Case 1. $b=1$, or $p>X^{1/2}$.} Then $\Omega(b)\le5$. By the count, these $n$
+contribute at most
+\[
+ 4^5\cdot4X\sum\frac{e\,\tau(a_1)^2\tau(a_2)^2}{a_1a_2},
+\]
+where the sum is over the pairs with $a_1a_2\le X$ and $e=\gcd(a_1,a_2)$ a divisor of
+$\beta$. We enlarge it by taking every divisor $e$ of $\beta$ and all $a_i=ek_i$ with
+$k_i\le X$. With $\tau(ek)\le\tau(e)\tau(k)$ and the bound for $T_2$ in the proof of
+Lemma~\ref{lem:divisor}, the contribution is at most
+\[
+ 4^6X(1+\log X)^8\sum_{e\mid\beta}\frac{\tau(e)^4}e .
+\]
+The last sum is at most $\prod_{p\mid\beta}(1+16/p+K_1/p^2)$, since
+$\sum_{i\ge2}(i+1)^4p^{-i}\le p^{-2}\sum_{i\ge2}(i+1)^42^{2-i}$, and by
+Lemma~\ref{lem:shiftprimes} it is at most $K_2\,\ell(X)^{16}$.
+
+\emph{Case 2. $P_0\le p\le X^{1/2}$.} Put $s=\lfloor\log X/\log p\rfloor$, so that
+$s\ge2$, $X^{1/(s+1)}<p\le X^{1/s}$, and $s\le\log X/(8\kappa)$. Put $y=X^{1/s}$ and
+$\delta=\kappa s/\log X$, so that $\delta\le1/8$, $\delta\log y=\kappa$, and
+$y^\delta=\mathrm{e}^\kappa$. Here $\Omega(b)<3(s+1)$, $a>X/p\ge X^{1/2}$, and every prime factor of
+$a$ is at most $y$. So $1\le(a_1a_2)^\delta X^{-\delta/2}$ with $X^{-\delta/2}=\mathrm{e}^{-\kappa
+s/2}$. By the count, the $n$ with a given $s$ contribute at most
+\[
+ 4^{3(s+1)}\cdot4X\,\mathrm{e}^{-\kappa s/2}\sum_e\sum_{k_1,k_2}
+ \frac{e\,\tau(ek_1)^2\tau(ek_2)^2}{e^2k_1k_2}(e^2k_1k_2)^\delta
+ \le4^{3(s+1)}\cdot4X\,\mathrm{e}^{-\kappa s/2}\,G\,H^2 ,
+\]
+where $e$ runs over the divisors of $\beta$ and $k_1,k_2$ over the positive integers, all
+with prime factors at most $y$, and
+\[
+ G=\sum_e\tau(e)^4e^{2\delta-1},\qquad H=\sum_k\tau(k)^2k^{\delta-1} .
+\]
+We bound $H$ by its Euler product. Since $1-\delta\ge7/8$, the terms with $i\ge2$ in
+$\sum_i(i+1)^2p^{-i(1-\delta)}$ are at most $K_3p^{-7/4}$, so
+$\log H\le4\sum_{p\le y}p^\delta/p+K_4$. For $p\le y$ we have
+$p^\delta-1\le\delta(\log p)\,p^\delta\le\delta\mathrm{e}^\kappa\log p$, so by~\eqref{eq:mertens}
+\[
+ \sum_{p\le y}\frac{p^\delta}p\le\log(1+\log y)+C_M+\delta\mathrm{e}^\kappa(\log y+C_M)
+ \le\log(1+\log X)+K_5 ,
+\]
+and $H\le K_6(1+\log X)^4$. For $G$, the factor of the Euler product at a prime
+$p\mid\beta$ with $p\le y$ is at most $1+16p^{2\delta}/p+K_7p^{-3/2}$, since
+$1-2\delta\ge3/4$. This is at most
+$(1+16/p)\bigl(1+16(p^{2\delta}-1)/p+K_7p^{-3/2}\bigr)$, and in the same way as for $H$ we
+have $\sum_{p\le y}(p^{2\delta}-1)/p\le2\mathrm{e}^{2\kappa}(\kappa+C_M)$. So
+$G\le K_8\prod_{p\mid\beta}(1+16/p)\le K_9\,\ell(X)^{16}$ by Lemma~\ref{lem:shiftprimes}.
+Since $3\log4<4.16$ and $\kappa/2=7$, the sum of $4^{3(s+1)}\mathrm{e}^{-\kappa s/2}$ over $s\ge2$ is
+at most $\sum_s\mathrm{e}^{4.16-2.84s}$, which is finite. So Case 2 contributes at most
+$K_{10}X(1+\log X)^8\ell(X)^{16}$.
+
+\emph{Case 3. $p<P_0$ and $p\le X^{1/2}$.} Again $a>X^{1/2}$, and now every prime factor of
+$a_1$ and of $a_2$ is less than $P_0$. At most $(1+\log_2X)^{\pi_0}$ integers up to $X$
+have this property, where $\pi_0$ is the number of primes below $P_0$. By the count and
+$e\le(a_1a_2)^{1/2}$, each pair $(a_1,a_2)$ has at most $4X(a_1a_2)^{-1/2}<4X^{3/4}$ values
+of $n$. By~\cite[Theorem~315]{hardywright2008} there is an absolute constant $K_{11}$ with
+$\tau(k)\le K_{11}k^{1/48}$, so $\tau(n)^2\tau(n')^2\le K_{11}^4Y^{1/24}\le K_{11}^4X^{1/8}$.
+So Case 3 contributes at most $4K_{11}^4X^{7/8}(1+\log_2X)^{2\pi_0}\le K_{12}X$.
+
+The 3 cases cover every $n$, and adding them gives the lemma.
+\end{proof}

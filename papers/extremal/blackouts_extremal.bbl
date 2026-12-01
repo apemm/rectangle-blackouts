@@ -1,11 +1,5 @@
 \begin{thebibliography}{10}
 
-\bibitem{AfzalyMcKayData}
-Narjess Afzaly and Brendan~D. McKay.
-\newblock Extremal graphs and {T}ur\'an numbers (combinatorial data).
-\newblock \url{https://users.cecs.anu.edu.au/~bdm/data/extremal.html}.
-\newblock Accessed 2026-11-29.
-
 \bibitem{alonspencer2016}
 N.~Alon and J.~H. Spencer.
 \newblock {\em The Probabilistic Method}.
@@ -35,16 +29,19 @@ K.~M.~J. de~Bontridder, B.~V. Halld{\'o}rsson, M.~M. Halld{\'o}rsson, C.~A.~J.
 \newblock Approximation algorithms for the test cover problem.
 \newblock {\em Math. Program. Ser. B}, 98:477--491, 2003.
 
+\bibitem{decaenszekely1992}
+D.~de~Caen and L.~A. Sz{\'e}kely.
+\newblock The maximum size of 4- and 6-cycle free bipartite graphs on $m,n$
+  vertices.
+\newblock In {\em Sets, Graphs and Numbers (Budapest, 1991)}, volume~60 of {\em
+  Colloq. Math. Soc. J{\'a}nos Bolyai}, pages 135--142. North-Holland,
+  Amsterdam, 1992.
+
 \bibitem{decaenszekely1997}
 D.~de~Caen and L.~A. Sz{\'e}kely.
 \newblock On dense bipartite graphs of girth eight and upper bounds for certain
   configurations in planar point-line systems.
 \newblock {\em J. Combin. Theory Ser. A}, 77:268--278, 1997.
-
-\bibitem{fnv2006}
-Z.~F{\"u}redi, A.~Naor, and J.~Verstra{\"e}te.
-\newblock On the {T}ur{\'a}n number for the hexagon.
-\newblock {\em Adv. Math.}, 203(2):476--496, 2006.
 
 \bibitem{FurediSimonovits2013}
 Zolt{\'a}n F{\"u}redi and Mikl{\'o}s Simonovits.
@@ -52,10 +49,26 @@ Zolt{\'a}n F{\"u}redi and Mikl{\'o}s Simonovits.
 \newblock In {\em Erd{\H o}s Centennial}, Bolyai Soc. Math. Stud., pages
   169--264. Springer, 2013.
 
+\bibitem{gyori1997}
+E.~Gy{\H{o}}ri.
+\newblock {$C_6$}-free bipartite graphs and product representation of squares.
+\newblock {\em Discrete Math.}, 165/166:371--375, 1997.
+
 \bibitem{hardywright2008}
 G.~H. Hardy and E.~M. Wright.
 \newblock {\em An Introduction to the Theory of Numbers}.
 \newblock Oxford University Press, 6th edition, 2008.
+
+\bibitem{henriot2012}
+K.~Henriot.
+\newblock Nair--{T}enenbaum bounds uniform with respect to the discriminant.
+\newblock {\em Math. Proc. Cambridge Philos. Soc.}, 152(3):405--424, 2012.
+
+\bibitem{henriot2014}
+K.~Henriot.
+\newblock Nair--{T}enenbaum uniform with respect to the discriminant,
+  {E}rratum.
+\newblock {\em Math. Proc. Cambridge Philos. Soc.}, 157:375--377, 2014.
 
 \bibitem{Hoory2002}
 Shlomo Hoory.
@@ -88,6 +101,11 @@ T.~K{\H{o}}v{\'a}ri, V.~T. S{\'o}s, and P.~Tur{\'a}n.
 W.~Mantel.
 \newblock Problem 28.
 \newblock {\em Wiskundige Opgaven}, 10:60--61, 1907.
+
+\bibitem{nairtenenbaum1998}
+M.~Nair and G.~Tenenbaum.
+\newblock Short sums of certain arithmetic functions.
+\newblock {\em Acta Math.}, 180:119--144, 1998.
 
 \bibitem{neuwirth2001}
 S.~Neuwirth.

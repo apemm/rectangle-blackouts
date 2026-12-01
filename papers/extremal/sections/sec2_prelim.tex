@@ -25,24 +25,15 @@ $2\times2$ grid has 1 rectangle, so $f(1,m)=m$ and $f(2,2)=4$.
 
 \begin{lemma}\label{lem:diff}
 Two rectangles $R_1$ and $R_2$ have the same presentation if and only if the set
-$C(R_1)\triangle C(R_2)$ is contained in $S$. Hence every subset of a valid blackout is
-valid.
+$C(R_1)\triangle C(R_2)$ is contained in $S$, since a white point in just one of the 2
+corner sets is shown for one rectangle and not for the other. Hence every subset of a valid
+blackout is valid.
 \end{lemma}
 
-\begin{proof}
-The 2 presentations agree when every point that lies in just one of the sets $C(R_1)$ and
-$C(R_2)$ is black, and only then.
-\end{proof}
-
-\begin{lemma}\label{lem:threecorners}
-Any 3 corners of a rectangle determine it. Hence distinct rectangles have at most 2 common
-corners, and if they have the same presentation, then each shows at most 2 corners.
-\end{lemma}
-
-\begin{proof}
-Three corners form a right triangle. Its right angle is at the corner $x$ adjacent to the
-other 2 corners $y$ and $z$, and the fourth corner is $y+z-x$.
-\end{proof}
+Three corners of a rectangle determine it, since the fourth corner is $y+z-x$, where $x$ is
+the corner at the right angle and $y,z$ are the other 2. So distinct rectangles have at
+most 2 common corners, and if they have the same presentation, then each shows at most 2
+corners.
 
 Two rectangles with 2 common corners $p$ and $q$ come in 3 kinds, since $pq$ is a side or
 a diagonal of each. The next lemma treats the 2 kinds in which $pq$ plays the same role in
@@ -55,14 +46,10 @@ rectangle.
 \end{lemma}
 
 \begin{proof}
-Two segments with the same midpoint and the same length are the diagonals of a rectangle,
-and 2 translates of one segment by vectors perpendicular to it are opposite sides of a
-rectangle. Suppose first that $pq$ is a side of both. Then the other corners are $p+u,q+u$
-and $p+v,q+v$, where $u\ne v$ are nonzero and perpendicular to $q-p$, so these 4 points
-form a rectangle with sides $q-p$ and $v-u$. Suppose now that $pq$ is a diagonal of both,
-with midpoint $o$. Then the other corners are $o\pm u$ and $o\pm v$ with $|u|=|v|$ and
-$v\ne\pm u$, so the segments from $o-u$ to $o+u$ and from $o-v$ to $o+v$ are the diagonals
-of a rectangle.
+If $pq$ is a side of both, the other sides are the translates of $pq$ by 2 distinct nonzero
+vectors perpendicular to it, so they are opposite sides of a rectangle. If $pq$ is a
+diagonal of both, the other diagonals are distinct and have the midpoint and the length of
+$pq$, so they are the 2 diagonals of a rectangle.
 \end{proof}
 
 \subsection{Tilted rectangles}
@@ -83,11 +70,10 @@ largest column of $R$ contains exactly 1 corner.
 \end{lemma}
 
 \begin{proof}
-No side is vertical. Two corners in the smallest column would then be opposite, and their
-midpoint would force the other 2 corners into that column as well. Thus $\ell$ is unique,
-and the 2 sides from $\ell$ point strictly to the right. Their dot product is $0$, so one
-points up and the other down, which gives~\eqref{eq:tilt-param} and $ac=bd$. The last
-statement follows from~\eqref{eq:tilt-param}.
+No side is vertical, so 2 corners in the smallest column would be opposite and would force
+all 4 corners into it. The 2 sides from the unique corner $\ell$ point strictly to the
+right and are perpendicular, so one points up and the other down, which
+gives~\eqref{eq:tilt-param}, $ac=bd$, and the last statement.
 \end{proof}
 
 We call $a+c$ the \emph{span} of $R$, and we put $W_h=1+\lfloor(h-1)^2/4\rfloor$.
@@ -99,24 +85,6 @@ Every tilted rectangle on $h$ rows has span $a+c\le W_h$.
 \begin{proof}
 The rectangle fits in $h$ rows, so $b+d\le h-1$. Also $(a-1)(c-1)\ge0$. Hence
 $a+c\le ac+1=bd+1\le W_h$, where we used that $bd\le\lfloor(b+d)^2/4\rfloor$ for integers.
-\end{proof}
-
-\begin{lemma}\label{lem:facts}
-Let $R$ be a tilted rectangle of the $h\times m$ grid.
-\begin{enumerate}[(F1)]
-\item $R$ has at most 1 corner in row $1$ and at most 1 corner in row $h$.
-\item If $R$ has corners in row $1$ and in row $h$, then they are opposite.
-\item Two corners of $R$ in one column are opposite, and so are 2 corners in one row.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(F1) follows from Lemma~\ref{lem:leftmost}, since a corner in row $1$ lies in the smallest
-row of $R$. (F3) holds since a vertical or a horizontal side would make $R$ axis-aligned.
-For (F2), suppose that the 2 corners are adjacent. The other 2 corners are their translates
-by a nonzero vector $n=(n_1,n_2)$ perpendicular to the side. Staying in the grid requires
-$n_2\ge0$ at row $1$ and $n_2\le0$ at row $h$, so $n$ is horizontal and the side is
-vertical, a contradiction.
 \end{proof}
 
 \subsection{Mixed pairs}
@@ -272,7 +240,7 @@ possibly at their common corner $(y,a)$.
 \end{proof}
 
 The criterion sorts 2 rectangles with the same presentation by their number of common
-corners, which is at most 2 by Lemma~\ref{lem:threecorners}.
+corners, which is at most 2, as noted above.
 
 \begin{lemma}[criterion]\label{lem:criterion}
 Let $S$ be a blackout of the $h\times m$ grid. Suppose that

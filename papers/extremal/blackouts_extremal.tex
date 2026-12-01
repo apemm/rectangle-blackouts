@@ -20,7 +20,8 @@
 \newcommand{\strip}{\Sigma_h}
 \newcommand{\tmax}{{\tau^*}}
 % The width in the upper bound of the threshold theorem. It is set here only. The
-% exponents come from Lemma lem:moments (the squares give 8, Lemma lem:shifted gives 16).
+% exponents come from Lemma lem:moments (the squares give 8, Lemma lem:shifted in the
+% appendix on divisor sums gives 16).
 \newcommand{\ubound}{h^2(\log h)^8(\log\log h)^{16}}
 
 % Set \arxivtrue for the arXiv version and \arxivfalse for the journal. The journal
@@ -55,16 +56,14 @@
 Black out some points of an $h\times m$ grid so that every rectangle with corners in the
 grid, tilted or not, can be recognized from those of its corners that are not blacked out.
 Kagey asked for the largest number $f(h,m)$ of such points. For axis-aligned rectangles
-alone this is an extremal problem for bipartite graphs, and by a theorem of Neuwirth the
-answer is $m+q_h$ with $q_h=\lfloor h^2/4\rfloor$ as soon as $m\ge q_h$, and for $h\ge4$
-it needs $q_h$ columns with 2 black points. The tilted rectangles see the order of the columns, and
-we ask from which width on they cost nothing. We prove that $f(h,m)=m+q_h$ for every
-$h\ge3$ and every $m\ge C\,\ubound$, where $C$ is an absolute constant. So the
-value for axis-aligned rectangles survives the tilted ones from a width that is within a
-power of $\log h$ of the necessary width $q_h$, while an explicit construction needs about
-$h^4/16$ columns. We place the columns with 2 black points at random and use the local
-lemma, and the number of columns that we need is governed by averages of the divisor
-function. In the other direction, a certified computation shows that for $5\le h\le12$ the
+alone the answer is $m+q_h$ with $q_h=\lfloor h^2/4\rfloor$ once $m\ge q_h$, by a theorem
+of Neuwirth on bipartite graphs of girth eight. The tilted rectangles also see the order of
+the columns, and we ask from which width on they cost nothing. We prove that
+$f(h,m)=m+q_h$ for every $h\ge3$ and every $m\ge C\,\ubound$, where $C$ is an absolute
+constant. This width is within a power of $\log h$ of the width $q_h$ that is necessary for
+$h\ge4$, while an explicit construction needs about $h^4/16$ columns. We place the columns
+with 2 black points at random and use the local lemma, and the number of columns that we
+need is governed by mean values of the divisor function. In the other direction, a certified computation shows that for $5\le h\le12$ the
 tilted rectangles need more than $q_h$ columns.
 \end{abstract}
 
@@ -84,6 +83,7 @@ figures follows the figure in his posting of Problem~001~\cite{kagey001}.
 \appendix
 \input{sections/sec4_seas}
 \input{sections/appA_odd}
+\input{sections/appD_divisor}
 \input{sections/sec7_verify}
 
 \SquashBibFurther

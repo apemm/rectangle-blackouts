@@ -1,39 +1,27 @@
 \section{The row bound and the equality structure}\label{sec:graph}
 
-The bound $m+q_h$ for axis-valid blackouts is due to Neuwirth, and what we add is the
-description of the blackouts that attain it. Every later section uses both results.
+The bound $m+q_h$ for axis-valid blackouts is due to Neuwirth. We give a proof since its
+cases of equality are what the rest of the paper uses.
 
 \begin{theorem}[row bound, Neuwirth~\cite{neuwirth2001}]\label{thm:rowbound}
 Let $m\ge3$. Every axis-valid blackout of the $h\times m$ grid has at most $m+q_h$ points.
 Hence $f(h,m)\le m+q_h$.
 \end{theorem}
 
-By Lemma~\ref{lem:girth}, the row-column graph of an axis-valid blackout has no cycle of
-length $4$ or $6$, so Theorem~\ref{thm:rowbound} is a statement about such bipartite graphs
-with parts of sizes $h$ and $m$. Neuwirth~\cite[Proposition~17]{neuwirth2001} bounds their
-number of edges by $2^{1/3}(hm)^{2/3}$ if $\max(h,m)\le\lfloor\min(h,m)^2/4\rfloor$, and by
-$\lfloor\min(h,m)^2/4\rfloor+\max(h,m)$ otherwise, and he shows that the second bound is
-attained. For $m\ge3$ these bounds give at most $m+q_h$ edges, and fewer for
-$3\le m<q_h$. Let first $h\le m$. For $m>q_h$ the second bound is $m+q_h$. For $m\le q_h$
-the first bound applies, and it is below $m+q_h$ when $2h^2m^2<(m+q_h)^3$. The cubic
-$(m+q_h)^3-2h^2m^2$ in $m$ is concave for $m\le q_h$, and it is positive at $m=h$ and at
-$m=q_h-1$ when $h\ge5$, so the first bound is below $m+q_h$ for $h\le m<q_h$. At $m=q_h$
-it is at most $h^2/2\le2q_h+\frac12$, so the number of edges is at most $m+q_h$. For
-$3\le m<h$ the same computations with $h$ and $m$ exchanged bound the number of edges by
-$h+q_m$, which is less than $m+q_h$. Hence Theorem~\ref{thm:rowbound} follows from
-Neuwirth's Proposition~17 and Lemma~\ref{lem:girth}, and so does the bound $m+q_h-1$ for
-$3\le m<q_h$ in Corollary~\ref{cor:small-m} below.
-
-We still give a short proof of Theorem~\ref{thm:rowbound} by trees and Mantel's theorem,
-since its 2 lemmas and their cases of equality are what the proof of
-Theorem~\ref{thm:equality} uses.
+Through Lemma~\ref{lem:girth} this follows from Neuwirth's
+Proposition~17~\cite{neuwirth2001}, which for $3\le m<q_h$ gives a smaller bound, and
+there he also shows that the bound is attained for $m\ge q_h$.
 
 We contract each column to its black rows. If every column had at most 2 black rows, the
 pairs of the doubles would be the edges of a graph on the rows without triangles, and
-Mantel's theorem~\cite{mantel1907} would bound their number by $q_h$. For a column with 3
-or more black rows we cannot take all pairs, since they form triangles. So we join the
-black rows $B_i$ of each nonempty column by a tree $T_i$, which has $|B_i|-1$ edges, and we
-let $H$ be the union of these trees, a graph on the $h$ rows.
+Mantel's theorem would bound their number by $q_h$. This idea is Neuwirth's
+\cite[Section~2.2 and Proposition~3]{neuwirth2001}. He takes all pairs of black rows of a
+column, uses the contraction to bound the number of columns with 2 or more black rows, and
+gets the bound on the edges from a cubic inequality. For a column with 3 or more black rows
+all pairs form triangles, so we join the black rows $B_i$ of each nonempty column by a tree
+$T_i$, which has $|B_i|-1$ edges, and we let $H$ be the union of these trees, a graph on the
+$h$ rows. This keeps $H$ triangle-free and gives the bound on the edges, with its cases of
+equality, at once.
 
 \begin{lemma}\label{lem:H}
 Let $m\ge3$ and let $S$ be axis-valid. For any choice of the trees, $H$ is simple and
@@ -49,32 +37,19 @@ $B_i\cap B_{i'}$, which again gives a cycle of length $4$. If 3 columns supply t
 the cycle $r_a\,c_i\,r_b\,c_{i'}\,r_c\,c_{i''}$ of length $6$.
 \end{proof}
 
-We need Mantel's theorem in a form that records when equality holds.
-
-\begin{lemma}[Mantel]\label{lem:mantel}
-Let $H$ be a simple triangle-free graph on $h$ vertices. Let a vertex of maximum degree
-$\Delta$ have neighbor set $\Gamma$, and let $\Omega$ be the set of the other $h-\Delta$
-vertices, which spans $e(\Omega)$ edges. Then
-\[
-e(H)=\sum_{b\in\Omega}d(b)-e(\Omega)\le(h-\Delta)\Delta-e(\Omega)\le q_h.
-\]
-\end{lemma}
-
-\begin{proof}
-The set $\Gamma$ is independent, so every edge meets $\Omega$, and the degree sum over
-$\Omega$ counts the edges inside $\Omega$ twice. Then use $d(b)\le\Delta$ and
-$(h-\Delta)\Delta\le q_h$.
-\end{proof}
+By Mantel's theorem~\cite{mantel1907}, a triangle-free simple graph on $h$ vertices has at
+most $q_h$ edges, with equality only for the complete bipartite graph with parts of sizes
+$\lfloor h/2\rfloor$ and $\lceil h/2\rceil$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:rowbound}]
-Lemmas~\ref{lem:H} and~\ref{lem:mantel} give $|S|=t+e(H)\le m+q_h$.
+Lemma~\ref{lem:H} and Mantel's theorem give $|S|=t+e(H)\le m+q_h$.
 \end{proof}
 
-Neuwirth's own proof also contracts the columns, and it bounds the edges at the columns
-with 2 or more black rows by a cubic inequality~\cite[Theorem~1(i)]{neuwirth2001}. He does
-not describe all the graphs that attain the bound, and this is the next theorem.
+We did not find a description of all the blackouts that attain the bound in the
+literature, and it follows from the case of equality in
+Mantel's theorem.
 
-\begin{theorem}[equality structure]\label{thm:equality}
+\begin{proposition}[equality structure]\label{thm:equality}
 Let $h\ge4$ and $m\ge3$. A blackout of the $h\times m$ grid with $m+q_h$ points is
 axis-valid if and only if
 \begin{enumerate}[(a)]
@@ -83,7 +58,7 @@ axis-valid if and only if
 \item these pairs are the edges of a complete bipartite graph on the rows with parts of
 sizes $\lfloor h/2\rfloor$ and $\lceil h/2\rceil$.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 So a valid blackout with $m+q_h$ points is determined by 3 choices, which are the 2 parts
 of the rows, the order of the columns, and the row of each singleton. The row-column graph
@@ -91,9 +66,8 @@ sees only the first choice, and the remaining sections are about the other 2.
 
 \begin{proof}
 Let $S$ be axis-valid with $m+q_h$ points. Equality in the proof of the row bound forces
-$t=m$, $e(\Omega)=0$, $(h-\Delta)\Delta=q_h$, and $d(b)=\Delta$ for every $b\in\Omega$.
-Thus $H$ is the complete bipartite graph between $\Gamma$ and $\Omega$, as in (c), for
-every choice of the trees. To prove (a) we change a tree in a column with 3 or more black
+$t=m$ and $e(H)=q_h$, so by the case of equality in Mantel's theorem $H$ is the complete
+bipartite graph as in (c), for every choice of the trees. To prove (a) we change a tree in a column with 3 or more black
 rows and find a triangle. Suppose that $|B_i|\ge3$. Then $T_i$ has a vertex $v$ with 2
 neighbors $u$ and $w$, which lie in one part. Since $h\ge4$, the part of $v$ contains
 another vertex $z$. Replace the edge $vw$ of $T_i$ by $uw$. This gives another tree on
@@ -113,6 +87,6 @@ Let $h\ge4$ and $3\le m<q_h$. Then $f(h,m)\le m+q_h-1$. Hence $m_h\ge q_h$ for $
 
 \begin{proof}
 A valid blackout with $m+q_h$ points would have $q_h$ doubles in different columns by
-Theorem~\ref{thm:equality}. This applies to the width $m=q_h-1$, which is at least $3$,
+Proposition~\ref{thm:equality}. This applies to the width $m=q_h-1$, which is at least $3$,
 and gives the last statement.
 \end{proof}

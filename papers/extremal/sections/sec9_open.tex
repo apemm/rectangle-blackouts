@@ -4,21 +4,17 @@
 \item \emph{The order of the threshold.} Is $m_h=O(h^2)$? Our method does not give this.
 Its main loss is the second moment of the weight, which we bound by a constant times
 $h^2\lambda_h^8\ell_h^{16}$ (Lemma~\ref{lem:moments}), and a smaller loss is the
-separators of $8W_h$ columns between up to $13+\log_2h$ classes. The first
+separators of $8W_h$ columns between up to $13+\log_2h$ classes. Since the mean values of
+the powers of $\tau$ are powers of $\log$, we do not expect the method to give $O(h^2)$. The first
 height with unknown $m_h$ is $h=7$, where $13\le m_7\le21$ (Section~S2 of the supplement).
-\item \emph{Windows.} Is $w(h)\le h$ for every $h\ge4$?
-\begin{conjecture}\label{conj:window}
-For every $h\ge4$ we have $w(h)=h$.
-\end{conjecture}
-By Proposition~\ref{prop:wvalues} this holds for $h\le12$, and it would give
-$m_h\ge q_h+h/4-O(1)$. Any bound $w(h)<q_h$ would give $m_h>q_h$, which we do not know for
-$h\ge14$, and for $h=13$ only from a certificate with one checker.
-\item \emph{Monotonicity.} Is $f(h,m+1)\ge f(h,m)+1$ for all $h\ge2$ and $m\ge3$? It would
-imply that the widths with $f(h,m)=m+q_h$ are the widths $m\ge m_h$. We could not even
-prove that $f(h,m)$ is nondecreasing in $m$.
+\item \emph{Windows.} Is $w(h)<q_h$ for every $h\ge5$? Is $w(h)=O(h)$? We have $w(h)=h$ for
+$4\le h\le12$ and $w(14)\ge15$ (Section~\ref{sec:windows}). Any bound $w(h)<q_h$ gives
+$m_h>q_h$, which we do not know for $h\ge14$, and for $h=13$ we know it only from a
+certificate that one of our 2 checkers could read (Section~S1 of the supplement). A bound
+$w(h)\le ch$ would give $m_h\ge q_h+h/(4c)-O(1)$.
 \item \emph{Square grids.} What is the order of growth of $f(n,n)$? For $n\ge3$,
 Lemma~\ref{lem:girth} and a bound of Neuwirth~\cite[Corollary~16]{neuwirth2001} give
 $f(n,n)<n^{4/3}+\tfrac23\,n$, which is the right order for axis-aligned rectangles
 alone~\cite{benson1966}. We know $f(n,n)\le2n$ for $n\le7$ and $f(8,8)\ge17$
-(Table~\ref{tab:values} and Section~S2 of the supplement).
+(Section~S2 of the supplement).
 \end{enumerate}

@@ -1,11 +1,15 @@
 \section{The explicit construction}\label{sec:general}
 
-We prove Proposition~\ref{thm:general} with doubles that are so far apart that no tilted
-rectangle reaches 2 of them. Between the doubles every singleton is black in row $1$ or in
+For $h=3,5,7$ Theorem~\ref{thm:threshold} rests on the next proposition, which we prove
+with doubles that are so far apart that no tilted rectangle reaches 2 of them. Between the doubles every singleton is black in row $1$ or in
 row $h$, which we call the \emph{sea rows} of this construction, and the sea row changes at
 every double. The 2 white corners of a tilted rectangle with 2 black corners then lie on
 the 2 sides of a double, where the sea rows differ, or on one side of it and off the sea
 row of that side, and this separates its presentation from that of every other rectangle.
+
+\begin{proposition}[explicit construction]\label{thm:general}
+Let $h\ge3$ and put $M_h=q_h+(q_h-1)W_h$. Then $f(h,m)=m+q_h$ for every $m\ge M_h$.
+\end{proposition}
 
 \begin{proposition}[alternating seas]\label{prop:seas}
 Let $h\ge3$ and let $H$ be a triangle-free graph on the rows with edges $e_1,\dots,e_q$,
@@ -128,7 +132,27 @@ edges of the complete bipartite graph between $\{1,2\}$ and $\{3,4\}$. Here $W_4
 \label{fig:seas}
 \end{figure}
 
+The proof uses 3 simple facts about the corners of a tilted rectangle.
+
+\begin{lemma}\label{lem:facts}
+Let $R$ be a tilted rectangle of the $h\times m$ grid.
+\begin{enumerate}[(F1)]
+\item $R$ has at most 1 corner in row $1$ and at most 1 corner in row $h$.
+\item If $R$ has corners in row $1$ and in row $h$, then they are opposite.
+\item Two corners of $R$ in one column are opposite, and so are 2 corners in one row.
+\end{enumerate}
+\end{lemma}
+
 \begin{proof}
+(F1) follows from Lemma~\ref{lem:leftmost}, since a corner in row $1$ lies in the smallest
+row of $R$. (F3) holds since a vertical or a horizontal side would make $R$ axis-aligned.
+For (F2), suppose that the 2 corners are adjacent. The other 2 corners are their translates
+by a nonzero vector $n=(n_1,n_2)$ perpendicular to the side. Staying in the grid requires
+$n_2\ge0$ at row $1$ and $n_2\le0$ at row $h$, so $n$ is horizontal and the side is
+vertical, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:seas}]
 Each double adds 1 point to a column, so $|Z|=m+q$. We check the 3 conditions of
 Lemma~\ref{lem:criterion}.
 

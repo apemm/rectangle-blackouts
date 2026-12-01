@@ -118,18 +118,31 @@ the red rectangle, and (d) its white corners.}
 \label{fig:game}
 \end{figure}
 
+Two rectangles give the same answer exactly when no white point is a corner of just one of
+them (Lemma~\ref{lem:diff}). So a blackout is valid if and only if its white points form a test
+cover for the lattice rectangles in the sense of~\cite{deBontridder2003}, where each point
+is a test that separates 2 rectangles if it is a corner of just one of them. Then
+$hm-f(h,m)$ is the least size of such a cover. Identifying
+codes~\cite{KarpovskyChakrabartyLevitin1998} are a related notion for the closed
+neighbourhoods of the vertices of a graph. The problem itself is recreational in origin, and we know no
+application of it.
+
 For the axis-aligned rectangles alone the question is an extremal problem for bipartite
 graphs. Record a blackout $S$ by its \emph{row-column graph} $G_S$, the bipartite graph
 that joins row $j$ to column $i$ when the point in column $i$ and row $j$ is black. For
 $m\ge3$, the blackout distinguishes all axis-aligned rectangles if and only if $G_S$ has no
-cycle of length $4$ or $6$ (Lemma~\ref{lem:girth}). Put $q_h=\lfloor h^2/4\rfloor$. By a
-theorem of Neuwirth~\cite{neuwirth2001}, such a graph has at most $m+q_h$ edges
-(Theorem~\ref{thm:rowbound}), so $f(h,m)\le m+q_h$ for $m\ge3$, and for $m\ge q_h$ he
-showed that the bound is attained by the following graph. There are $q_h$ columns with 2 black points, which we call
-\emph{doubles}, their row pairs are the edges of a complete bipartite graph on the rows
-with parts as equal as possible, and every other column is a \emph{singleton} with 1 black
-point. For $h\ge4$ every blackout with $m+q_h$ points that distinguishes the axis-aligned
-rectangles has this form (Theorem~\ref{thm:equality}), so it needs $m\ge q_h$.
+cycle of length $4$ or $6$ (Lemma~\ref{lem:girth}). So this is the very unbalanced case of
+the extremal problem for bipartite graphs of girth $8$ with parts of sizes $h$ and
+$m$~\cite{decaenszekely1992,decaenszekely1997,gyori1997,Hoory2002,neuwirth2001}. It is a
+relative of the Zarankiewicz problem~\cite{kst1954,reiman1958}, and F\"uredi and
+Simonovits survey both~\cite{FurediSimonovits2013}. Put $q_h=\lfloor h^2/4\rfloor$. By a theorem of
+Neuwirth~\cite{neuwirth2001}, such a graph has at most $m+q_h$ edges
+(Theorem~\ref{thm:rowbound}), so $f(h,m)\le m+q_h$ for $m\ge3$, and for $m\ge q_h$ the
+bound is attained by the following graph. There are $q_h$ columns with 2 black points,
+which we call \emph{doubles}, their row pairs are the edges of a complete bipartite graph
+on the rows with parts as equal as possible, and every other column is a
+\emph{singleton} with 1 black point. For $h\ge4$ nothing else attains the bound
+(Proposition~\ref{thm:equality}), so equality needs $m\ge q_h$.
 
 The row-column graph does not see the order of the columns, and the tilted rectangles do.
 For example, the 6 columns with the black rows $\{3,4\}$, $\{1,3\}$, $\{1\}$, $\{1\}$,
@@ -142,8 +155,10 @@ corner $(4,2)$, so the new order is not valid. So the question for all rectangle
 which width on the doubles and the singletons of the extremal graph can be put in an
 order, with a row for each singleton, that also separates the tilted rectangles. For
 $h\ge3$ let $m_h$ be the least integer $M\ge1$ such that $f(h,m)=m+q_h$ for every $m\ge M$.
-By the above, $m_h\ge q_h$ for every $h\ge4$ (Corollary~\ref{cor:small-m}). We show that
-$m_h$ is at most $q_h$ times a power of $\log h$.
+We do not know whether $f(h,m)-m$ is nondecreasing in $m$, which is why the definition asks
+for every $m\ge M$. By the above, $m_h\ge q_h$ for every $h\ge4$
+(Corollary~\ref{cor:small-m}). We show that $m_h$ is at most $q_h$ times a power of
+$\log h$.
 
 \begin{theorem}[the threshold]\label{thm:threshold}
 There is an absolute constant $C$ such that $f(h,m)=m+q_h$ for every $h\ge3$ and every
@@ -151,13 +166,8 @@ $m\ge C\,\ubound$. Hence $m_h$ exists and $m_h\le C\,\ubound$ for
 every $h\ge3$.
 \end{theorem}
 
-This is proved in Section~\ref{sec:threshold}. Together with $m_h\ge q_h$ for $h\ge4$, it
-says that the
-value $m+q_h$ for the axis-aligned rectangles survives the tilted rectangles from a width
-that is within a power of $\log h$ of the width that is necessary. The explicit
-construction of Proposition~\ref{thm:general} below needs about $h^4/16$ columns, so the
-content of Theorem~\ref{thm:threshold} is the passage from $h^4$ to $h^2$ times a power of
-$\log h$. Whether $m_h=O(h^2)$ is open.
+This is proved in Section~\ref{sec:threshold}. With $m_h\ge q_h$ it determines the
+threshold up to a power of $\log h$, and whether $m_h=O(h^2)$ is open.
 
 For some heights the width $q_h$ is not enough, and our second result shows this for
 $5\le h\le12$.
@@ -166,119 +176,65 @@ $5\le h\le12$.
 For $5\le h\le12$ we have $m_h\ge q_h+\lfloor(q_h-1)/h\rfloor>q_h$.
 \end{theorem}
 
-This rests on a computation with checked certificates, and for $h\ge13$ the lower bound
-that we prove is $m_h\ge q_h$. For $h=13$ a certificate that only one of our 2 checkers
-could read gives $m_{13}\ge45$ (Section~S1 of the supplement). Theorem~\ref{thm:lower} comes from doubles that stand next
-to each other. Let
-$w(h)$ be the largest number of consecutive doubles, with one black row in each part and
-distinct row pairs, such that no tilted rectangle inside these columns has 3 or more black
-corners (Definition~\ref{def:window}). Consider a run of consecutive doubles in a valid
-blackout with $m+q_h$ points. Every row pair across the 2 parts is taken by a double. So if
-a tilted rectangle in the run had 3 black corners and 1 white corner, some axis-aligned
-rectangle would have the same single white corner, and a tilted rectangle with 4 black
-corners is excluded by a separate lemma. Hence the doubles come in runs of at most $w(h)$
-columns with singletons between them, and $m_h\ge q_h+\lfloor(q_h-1)/w(h)\rfloor$ for
-every $h\ge4$ (Theorem~\ref{thm:window}). We prove $h\le w(h)\le q_h$ for every $h\ge4$,
-and $w(h)=h$ for $4\le h\le12$ by a computation with checked LRAT certificates
-(Proposition~\ref{prop:wvalues}), which gives Theorem~\ref{thm:lower}. If $w(h)=h$ for every
-$h$, as we conjecture, then $m_h\ge q_h+h/4-O(1)$. This bound is not sharp either, since
-$m_6=15$ (Table~\ref{tab:values}) while it gives $m_6\ge10$.
+This rests on a computation with checked certificates, and for general $h$ we only prove
+$m_h\ge q_h$. Let $w(h)$ be the largest number of consecutive doubles, with one black row
+in each part and distinct row pairs, such that no tilted rectangle inside these columns has
+3 or more black corners (Definition~\ref{def:window}). In a valid blackout with $m+q_h$
+points every run of consecutive doubles has this property, so the doubles come in runs of
+at most $w(h)$ columns separated by singletons, and
+$m_h\ge q_h+\lfloor(q_h-1)/w(h)\rfloor$ (Theorem~\ref{thm:window}). We show $w(h)\ge h$, and
+checked certificates give $w(h)\le h$ for $4\le h\le12$, which gives
+Theorem~\ref{thm:lower}. However,
+$w(14)\ge15$, so $w(h)=h$ does not hold for every $h$, and whether $w(h)<q_h$ for every
+$h\ge5$ is open (Section~\ref{sec:windows}). For $h\le6$ the value of $f(h,m)$ is
+known at every width (Section~S2 of the supplement), and $m_4=6$, $m_5=8$ and $m_6=15$,
+while $q_h=4,6,9$. So $m_h>q_h$ can happen, and $m_6$ exceeds the bound of
+Theorem~\ref{thm:window}.
 
-For Theorem~\ref{thm:threshold} we use the odd and the even rows as the 2 parts, let the
-singletons be black in a few fixed rows, and choose the columns of the doubles
-independently at random. Two rectangles with the same white corners then need 2, 3, or 4
-black points in a special position. For fixed rows the number of such positions is a
-divisor function of a product of 2 row differences, since their column differences divide
-this product (Lemma~\ref{lem:count}). Let $\tmax(h)$ be the largest number of divisors of
-an integer from $1$ to $h^2$. With this worst case of the counts, the local lemma places
-the doubles in an interval whose length is a constant times $h^2\tmax(h)^2$
-(Lemma~\ref{lem:placement}). Since $\tmax(h)=h^{o(1)}$~\cite[Theorem~315]{hardywright2008},
-this already gives $m_h\le C\,h^2\tmax(h)^2=h^{2+o(1)}$, by the remark after
-Lemma~\ref{lem:family} for even $h$ and by Section~S6 of the supplement for odd $h\ge9$.
+Why is Theorem~\ref{thm:threshold} not easy? An explicit construction works for every
+$h\ge3$. Let $W_h=1+\lfloor(h-1)^2/4\rfloor$, which bounds the horizontal extent of a
+tilted rectangle on $h$ rows. If consecutive doubles are $W_h+1$ columns apart and the
+black row of the singletons switches between row $1$ and row $h$ at every double, then no
+tilted rectangle reaches 2 doubles and the blackout is valid (Proposition~\ref{thm:general}
+in Appendix~\ref{sec:general}). This costs about $h^2/4$ columns for each double, so about
+$h^4/16$ in all, and we use it only for $h=3,5,7$. To get down to about $h^2$ columns, many
+doubles must lie in the span of one tilted rectangle, so they interact. We use the odd and
+the even rows as the 2 parts, let the singletons be black in a few fixed rows, and choose
+the columns of the doubles independently at random. Two rectangles with the same white
+corners then need 2, 3, or 4 black points in a special position. For fixed rows the number
+of such positions is a divisor function of a product of 2 row differences, since 2
+perpendicular sides make a product of 2 column differences equal to minus a product of 2
+row differences (Lemma~\ref{lem:count}). Let $\tmax(h)$ be the largest number of divisors of an integer
+from $1$ to $h^2$. If we bound every count by $\tmax(h)$, the local lemma already gives
+$m_h\le C\,h^2\tmax(h)^2$, by the remark after Lemma~\ref{lem:family} for even $h$ and by
+Section~S6 of the supplement for odd $h\ge9$. This is $h^{2+o(1)}$, since
+$\tmax(h)=h^{o(1)}$~\cite[Theorem~315]{hardywright2008}.
 
-The difficulty is in the positions that involve only 1 double, which no choice of its
-column removes. We remove them by fixing the singletons in the columns near each double,
-and in the worst case we can only bound the number of these columns by a constant times
-$\tmax(h)$ (Lemma~\ref{lem:onedouble}). Two doubles whose fixed columns collide are a bad
-event, so the square of $\tmax(h)$ enters. For all but at most $28h$ doubles, at most $7h$ in
-each of the at most 4 blocks of fixed rows that we use, the bound of
-Lemma~\ref{lem:onedouble} is a sum of divisor functions of products of 2 differences of the rows of the double
-and the fixed rows (Lemma~\ref{lem:private}). So we give each double a weight that bounds
-this sum, sort the doubles into classes by their weight, and place each class at random in
-its own interval. Inside a class the collisions cost the square of the weight, and every
-other divisor function is averaged over the rows of a second double. So the width is
-governed by the second moment of the weight, which is a sum of $\tau^2$ at pairs of linear
-forms in the 2 rows. Pairs of forms with independent linear parts give the factor
-$(\log h)^6$, and pairs of proportional forms give the mean of $\tau(k^2)^2$, which is at
-most $(\log h)^8$ up to a constant. Pairs that differ by a constant give sums of
-$\tau(n)^2\tau(\alpha n+\beta)^2$ over $n\le h$, and our elementary bound for such shifted
-sums (Lemma~\ref{lem:shifted}) costs the further factor $(\log\log h)^{16}$. Hence the mean square of
-the weight over all doubles is at most a constant times $(\log h)^8(\log\log h)^{16}$
-(Lemma~\ref{lem:moments}). The intervals of different classes are separated by $8W_h$
-columns, where $W_h=1+\lfloor(h-1)^2/4\rfloor$ bounds the horizontal extent of a tilted
-rectangle on $h$ rows (Lemma~\ref{lem:span}).
+The square of $\tmax(h)$ comes from the positions that involve only 1 double, which no
+choice of its column removes. We remove them by fixing the singletons in up to a constant
+times $\tmax(h)$ columns near each double, its gadget, and 2 gadgets must not collide, which
+costs $\tmax(h)^2$ for each pair of doubles. However, few integers have nearly $\tmax(h)$
+divisors, and on average an integer $k$ has about $\log k$ divisors.
+So we charge each double its own divisor count, a weight $u(e)$ that depends on the rows of
+its edge $e$. The local lemma needs one bound for each event, so we sort the doubles into
+classes of nearly equal weight and give each class its own interval, whose length is
+proportional to the square of the weight times the size of the class. The total width is
+then governed by the sum of $u(e)^2$ over all doubles. This is a sum of squares of divisor
+functions at pairs of linear forms in the rows, and it is at most a constant times
+$h^2(\log h)^8(\log\log h)^{16}$ (Lemma~\ref{lem:moments}). The counts that involve a
+second double are averaged over its rows in the same way. Since the mean values of the powers
+of $\tau$ are powers of $\log$, we do not expect this method to give $m_h=O(h^2)$.
 
-For $h=3,5,7$ Theorem~\ref{thm:threshold} rests on a construction that is explicit and can
-be checked by hand.
-
-\begin{proposition}[explicit construction]\label{thm:general}
-Let $h\ge3$ and put $M_h=q_h+(q_h-1)W_h$. Then $f(h,m)=m+q_h$ for every $m\ge M_h$.
-\end{proposition}
-
-Here consecutive doubles are $W_h+1$ columns apart, so that no tilted rectangle reaches 2
-of them, and the black row of the singletons switches between row $1$ and row $h$ at every
-double (Figure~\ref{fig:seas} in Appendix~\ref{sec:general}). This costs about $h^2/4$
-columns for each of the $q_h$ doubles.
-
-For $h\le6$ we know $f(h,m)$ at every width, and Table~\ref{tab:values} gives the values.
-We prove them in Section~S2 of the supplement, by hand for $h\le3$ and for $f(4,m)$ with
-$m\ge6$, and with explicit blackouts and checked SAT certificates otherwise. They give
-$m_4=6$, $m_5=8$, and $m_6=15$, while $q_h=4,6,9$. With $f(h,m)=f(m,h)$, $f(1,m)=m$, and
-$f(2,2)=4$, this determines $f(h,m)$ for every $h\le6$ and every $m$.
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{@{}cl@{}}
-\toprule
-$h$ & $f(h,m)-m$ for $m\ge\max(h,3)$\\
-\midrule
-$2$ & $1$\\
-$3$ & $2$\\
-$4$ & $3$ for $m=4,5$, and $4$ for $m\ge6$\\
-$5$ & $5$ for $5\le m\le7$, and $6$ for $m\ge8$\\
-$6$ & $6$ for $m=6,7$, $7$ for $8\le m\le11$, $8$ for $12\le m\le14$, and $9$ for
-$m\ge15$\\
-\bottomrule
-\end{tabular}
-\caption{The values of $f(h,m)$ for $h\le6$. The last value in each row is $q_h$.}
-\label{tab:values}
-\end{table}
-
-\paragraph{Related work and organization.} The row bound is a case of the Zarankiewicz
-problem and the Tur\'an problem for even cycles in bipartite graphs, which F\"uredi and
-Simonovits survey~\cite{FurediSimonovits2013}. K\H{o}v\'ari, S\'os and
-Tur\'an~\cite{kst1954} and Reiman~\cite{reiman1958} bounded the number of edges of a
-bipartite graph without cycles of length $4$, and F\"uredi, Naor and
-Verstra\"ete~\cite{fnv2006} studied the graphs without cycles of length $6$. De Caen and
-Sz\'ekely~\cite{decaenszekely1997} bounded the number of edges of a bipartite graph of
-girth $8$, Neuwirth~\cite{neuwirth2001} adapted their method, and Hoory~\cite{Hoory2002}
-bounded the size of bipartite graphs of a given girth. Afzaly and
-McKay~\cite{AfzalyMcKayData} give tables of extremal graphs without short cycles. The bound
-$m+q_h$ for every $m\ge3$ follows from the work of Neuwirth (Section~\ref{sec:graph}), and
-what is new on the axis-aligned side is that for $h\ge4$ every blackout that attains it has
-the form above (Theorem~\ref{thm:equality}). Among problems on configurations in grids, the
-closest to ours is the work of J\'anosik, N\'ador, Nagy and
-Simon~\cite{JanosikNadorNagySimon2026}, who study the largest subsets of the $n\times n$
-grid that avoid a configuration of 4 points, such as a parallelogram, a trapezoid, a
-rhombus, a kite or 4 points on a circle. Our obstructions in Section~\ref{sec:threshold}
-are also small configurations of points that a set must avoid. Shkredov and
-Solymosi~\cite{shkredovsolymosi2021} study colorings and dense subsets of a grid without
-tilted isosceles right triangles. Identifying codes~\cite{KarpovskyChakrabartyLevitin1998}
-and test covers~\cite{deBontridder2003} are related in spirit, since they also ask that a
-hidden object be determined by what a chosen set shows, but they are not precedents for
-this problem.
+\paragraph{Related work and organization.} Among problems on configurations in grids, the
+nearest to ours are the largest subsets of the $n\times n$ grid that avoid a configuration
+of 4 points, which J\'anosik, N\'ador, Nagy and Simon~\cite{JanosikNadorNagySimon2026}
+study, and the colorings and dense subsets of a grid without tilted isosceles right
+triangles of Shkredov and Solymosi~\cite{shkredovsolymosi2021}. The obstructions of
+Section~\ref{sec:threshold} are small configurations of the same kind.
 
 Section~\ref{sec:prelim} gives a criterion for validity, Section~\ref{sec:graph} proves the
 row bound and the equality structure, Section~\ref{sec:windows} proves
-Theorem~\ref{thm:lower}, and Section~\ref{sec:threshold} proves
-Theorem~\ref{thm:threshold}, with the case of odd $h$ in Appendix~\ref{sec:appendix}.
+Theorem~\ref{thm:lower}, and Section~\ref{sec:threshold}, which does not depend on
+Section~\ref{sec:windows}, proves Theorem~\ref{thm:threshold}. Appendix~\ref{sec:general}
+gives the explicit construction, Appendix~\ref{sec:appendix} the case of odd $h$, and
+Appendix~\ref{sec:divisor} the bounds for divisor sums.

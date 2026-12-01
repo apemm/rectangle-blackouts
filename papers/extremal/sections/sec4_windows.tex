@@ -1,10 +1,11 @@
 \section{Windows and the lower bound}\label{sec:windows}
 
-Why should equality need more than $q_h$ columns? By Theorem~\ref{thm:equality}, a valid
+Why should equality need more than $q_h$ columns? By Proposition~\ref{thm:equality}, a valid
 blackout with $m+q_h$ points and $m=q_h$ would consist of doubles only. We show that
 doubles cannot stand next to each other for long. A run of consecutive doubles contains
 no 3 corners of a tilted rectangle of the run, and the longest set of columns with this
-property is the quantity $w(h)$ of the lower bound.
+property is the quantity $w(h)$ of the lower bound. This section does not depend on
+Section~\ref{sec:threshold}.
 
 \begin{definition}\label{def:window}
 Let $h\ge4$, and let $(\mathcal A,\mathcal B)$ be a partition of the rows $1,\dots,h$ with
@@ -69,7 +70,7 @@ the grid, and the symmetric difference of their corner sets is $C(R)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:window}]
-Let $S$ be a valid blackout with $m+q_h$ points. By Theorem~\ref{thm:equality}, $q_h$ columns
+Let $S$ be a valid blackout with $m+q_h$ points. By Proposition~\ref{thm:equality}, $q_h$ columns
 are doubles, the other $m-q_h$ columns are singletons, and the row pairs of the doubles are
 the edges of a complete bipartite graph with parts $\mathcal A$ and $\mathcal B$ as in
 Definition~\ref{def:window}. Also $m\ge q_h\ge4$ by Corollary~\ref{cor:small-m}.
@@ -124,10 +125,23 @@ left free, is an unsatisfiable SAT instance with a checked LRAT certificate
 (Appendix~\ref{sec:verify}).
 \end{proof}
 
-With Theorem~\ref{thm:window} this gives
+The equality $w(h)=h$ does not hold for every $h$. On 14 rows the 15 columns with the row
+pairs
+\[
+\begin{gathered}
+\{1,14\},\{1,4\},\{2,7\},\{3,10\},\{13,14\},\{2,9\},\{5,12\},\{1,8\},\\
+\{4,11\},\{7,14\},\{2,3\},\{6,13\},\{9,14\},\{12,14\},\{1,2\},
+\end{gathered}
+\]
+in this order, form a window for the part $\mathcal A=\{1,3,7,9,11,12,13\}$, so
+$w(14)\ge15$. Here (i) and (ii) can be read off, and (iii) is a finite check over the 30
+points, which the script \texttt{papers/extremal/scripts/check\_window14.py} of the
+repository~\cite{repo} carries out.
+
+With Theorem~\ref{thm:window}, Proposition~\ref{prop:wvalues} gives
 \[
  m_h\ \ge\ 4,\ 7,\ 10,\ 13,\ 17,\ 22,\ 27,\ 32,\ 38\qquad\text{for }h=4,5,\dots,12,
 \]
 while $q_h=4,6,9,12,16,20,25,30,36$. So $m_h>q_h$ for $5\le h\le12$, which proves
 Theorem~\ref{thm:lower}. Also $m_4=6>q_4$, while $m_5=8$ and $m_6=15$
-(Table~\ref{tab:values}) show that the bound is not sharp.
+(Section~S2 of the supplement) show that the bound is not sharp.

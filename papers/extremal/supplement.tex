@@ -28,21 +28,20 @@ identifiable''}
 \maketitle
 
 This supplement contains the material that the paper refers to. Section~\ref{sec:win}
-describes the SAT instances for $w(h)\le h$. Section~\ref{sec:small} proves the values of
-$f(h,m)$ for $h\le6$ in Table~1 of the paper, lists the explicit blackouts, and treats 7
-rows. Section~\ref{sec:firstfit} reports a first-fit version of the random placement.
+proves $w(h)\ge h$ and describes the SAT instances for $w(h)\le h$.
+Section~\ref{sec:small} proves the values of $f(h,m)$ for $h\le6$, which
+Table~\ref{tab:values} lists, gives the explicit blackouts, and treats 7 rows. Section~\ref{sec:firstfit} reports a first-fit version of the random placement.
 Sections~\ref{sec:enc} and~\ref{sec:inst} describe the SAT encodings behind the upper
 bounds on small heights, prove that they are faithful, and list the instances and the
 certificates. Section~\ref{sec:everywidth} proves a lower bound for $f(h,m)$ at every
-width, Section~\ref{sec:interior} discusses a variant of windows, and
-Section~\ref{sec:lean} lists the formal proofs. We use the notation of the paper and refer
+width, and Section~\ref{sec:lean} lists the formal proofs. We use the notation of the paper and refer
 to its results by their numbers. Points are (column, row). Paths are relative to the root
 of the repository
 \url{https://github.com/apemm/rectangle-blackouts}.
 
 \section{Windows}\label{sec:win}
 
-The proof that the cyclic columns of Proposition~23 of the paper form a window is in the
+The proof that the columns of Proposition~19 of the paper form a window is in the
 paper. Here we describe the SAT instances for $w(h)\le h$.
 
 For $4\le h\le12$ the instance for the width $k=h+1$ has a variable for each point of the
@@ -64,14 +63,34 @@ definition of a window.
 
 The same instance for $h=13$ is also unsatisfiable, and its LRAT proof of $12$ GB was
 accepted by \texttt{lrat-check}. The LRAT checker of the Lean core library could not load
-a proof of this size, so the paper does not include $h=13$ in Proposition~23. With this
-certificate, Theorem~21 of the paper gives $m_{13}\ge45$.
+a proof of this size, so the paper does not include $h=13$ in Proposition~19. With this
+certificate, Theorem~17 of the paper gives $m_{13}\ge45$.
 
 \section{Small heights}\label{sec:small}
 
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cl@{}}
+\toprule
+$h$ & $f(h,m)-m$ for $m\ge\max(h,3)$\\
+\midrule
+$2$ & $1$\\
+$3$ & $2$\\
+$4$ & $3$ for $m=4,5$, and $4$ for $m\ge6$\\
+$5$ & $5$ for $5\le m\le7$, and $6$ for $m\ge8$\\
+$6$ & $6$ for $m=6,7$, $7$ for $8\le m\le11$, $8$ for $12\le m\le14$, and $9$ for
+$m\ge15$\\
+\bottomrule
+\end{tabular}
+\caption{The values of $f(h,m)$ for $h\le6$. The last value in each row is $q_h$.}
+\label{tab:values}
+\end{table}
+
 \begin{theorem}[small heights]\label{thm:small}
-For $2\le h\le6$ and $m\ge\max(h,3)$, the values of $f(h,m)-m$ are those in Table~1 of the
-paper. Hence $m_4=6$, $m_5=8$, and $m_6=15$, while $q_h=4,6,9$.
+For $2\le h\le6$ and $m\ge\max(h,3)$, the values of $f(h,m)-m$ are those in
+Table~\ref{tab:values}. Hence $m_4=6$, $m_5=8$, and $m_6=15$, while $q_h=4,6,9$. With
+$f(h,m)=f(m,h)$, $f(1,m)=m$, and $f(2,2)=4$, this determines $f(h,m)$ for every $h\le6$
+and every $m$.
 \end{theorem}
 
 The rows $h\le3$ and the values $f(4,m)=m+4$ for $m\ge6$ are proved by hand, and all other
@@ -81,7 +100,7 @@ blackout extended by singletons in a fixed row, and the finite collar theorem be
 the validity of all extensions to one finite check. The upper bounds below $m+q_h$ are
 unsatisfiable SAT instances with checked LRAT certificates (Section~\ref{sec:inst}). On 7
 rows we know $f(7,7)=14$, $f(7,8)=16$, and $f(7,m)=m+12$ for $m\ge21$
-(see the part on seven rows below), so $m_7\le21$, and $m_7\ge13$ by Theorem~21 of the paper.
+(see the part on seven rows below), so $m_7\le21$, and $m_7\ge13$ by Theorem~17 of the paper.
 
 We begin with a lower bound that holds on every grid.
 
@@ -91,9 +110,9 @@ $f(h,m)\ge h+m-1$.
 \end{lemma}
 
 \begin{proof}
-The graph $G_S$ is a tree, so (i) of Lemma~14 of the paper holds. Let $R$ be a tilted
+The graph $G_S$ is a tree, so (i) of Lemma~11 of the paper holds. Let $R$ be a tilted
 rectangle with the corners $(x,r)$, $(x+a,r-b)$, $(x+c,r+d)$, $(x+a+c,r-b+d)$ of
-Lemma~8 of the paper. By that lemma, its only possible corner in column $1$ is
+Lemma~6 of the paper. By that lemma, its only possible corner in column $1$ is
 $\ell=(x,r)$, and its only possible corner in row $1$ is $\ell+(a,-b)$. Hence (ii) holds,
 and 2 black corners of a tilted rectangle are always adjacent. Let $(R_1,R_2)$ be a mixed
 pair with black support $A,B,C,D$. The corners $C,D$ of $R_2$ are black and opposite, so
@@ -107,15 +126,15 @@ $pq$ also lie in columns and rows at least $2$, so they are white, a contradicti
 \subsection*{Two, three, and four rows}
 
 \begin{proof}[Proof of Theorem~\ref{thm:small} for $h=2,3$]
-By Lemma~8 of the paper, a tilted rectangle meets at least 3 rows, so on 2 rows every
+By Lemma~6 of the paper, a tilted rectangle meets at least 3 rows, so on 2 rows every
 rectangle is axis-aligned. Let $m\ge3$. A cycle in $G_S$ needs 2 columns that are black in
-both rows. Hence, by Lemma~13 of the paper, a blackout of the $2\times m$ grid is valid if
+both rows. Hence, by Lemma~10 of the paper, a blackout of the $2\times m$ grid is valid if
 and only if at most 1 column is black in both rows, which gives $f(2,m)=m+1$. For 3 rows,
-the row bound (Theorem~15 of the paper) gives $f(3,m)\le m+2$ and Lemma~\ref{lem:cross}
+the row bound (Theorem~12 of the paper) gives $f(3,m)\le m+2$ and Lemma~\ref{lem:cross}
 gives $f(3,m)\ge m+2$.
 \end{proof}
 
-On 4 rows, Lemma~8 of the paper gives $b+d\le3$. If $b=d=1$, then $a=c=1$, and the
+On 4 rows, Lemma~6 of the paper gives $b+d\le3$. If $b=d=1$, then $a=c=1$, and the
 rectangle is a \emph{diamond} $\kD(i,j)$ with corners $(i,j+1)$, $(i+1,j)$, $(i+2,j+1)$,
 and $(i+1,j+2)$, where $j\in\{1,2\}$. Otherwise $\{b,d\}=\{a,c\}=\{1,2\}$. This gives 4
 rectangles $\kA_i$, $\kB_i$, $\kC_i$, and $\kE_i$ with one corner in each of the columns
@@ -137,7 +156,7 @@ The upper bound is the row bound. For the lower bound take
 S=\{(i,1):2\le i\le m-1\}\cup\{(m-1,2),(m,2),(1,3),(2,3),(1,4),(m,4)\}.
 \]
 Then $|S|=m+4$, and $G_S$ is the cycle $r_1\,c_2\,r_3\,c_1\,r_4\,c_m\,r_2\,c_{m-1}$ of
-length $8$ with the leaves $c_3,\dots,c_{m-2}$ at $r_1$. So $S$ is axis-valid by Lemma~13
+length $8$ with the leaves $c_3,\dots,c_{m-2}$ at $r_1$. So $S$ is axis-valid by Lemma~10
 of the paper, and no axis-aligned rectangle is fully black.
 
 Checking the corners outside the rows $1$ and $4$, we find that $\kD(i,2)$, $\kC_i$, and
@@ -173,7 +192,7 @@ only $(z,4)$.
 \begin{proof}[Proof of Theorem~\ref{thm:small} for $h=4$]
 By Proposition~\ref{prop:four} it remains to treat the widths $4$ and $5$.
 Lemma~\ref{lem:cross} gives $f(4,4)\ge7$ and $f(4,5)\ge8$. By the equality structure
-(Theorem~18 of the paper), a valid blackout with $m+4$ points has 4 doubles in different
+(Proposition~14 of the paper), a valid blackout with $m+4$ points has 4 doubles in different
 columns, on the edges of one of 3 cycles of length $4$ on the rows, and a singleton in
 every other column. This leaves $72$ candidates for $m=4$ and $1440$ for $m=5$, and a
 computer search finds 2 rectangles with the same presentation in each candidate.
@@ -202,18 +221,18 @@ in the columns of $S$, and its span is at most $W_h$.
 \begin{proof}
 We prove the first statement. The others are proved in the same way. Put
 $S^*=S_{W_h,W_h}$, suppose that $S^*$ is valid, and put $U=S_{\lambda,\mu}$. Call a tilted
-rectangle \emph{weak} if it has 2 or more black corners. By (F1) of Lemma~10 of the paper,
+rectangle \emph{weak} if it has 2 or more black corners. By (F1) of Lemma~44 of the paper,
 a weak tilted rectangle of $U$ has a black corner outside the row $\sigma$, hence in a
-column $x$ with $1\le x\le m$. Its span is at most $W_h$ (Lemma~9 of the paper), so its
+column $x$ with $1\le x\le m$. Its span is at most $W_h$ (Lemma~7 of the paper), so its
 columns lie between $1-W_h$ and $m+W_h$. Hence it is also a rectangle of the grid of
 $S^*$, with the same presentation there, since $U$ and $S^*$ agree on their common
 columns.
 
 Suppose that distinct rectangles $R_1,R_2$ have the same presentation $\Pi$ in $U$. By
-Lemma~6 of the paper, $|\Pi|\le2$.
+Section~2 of the paper, $|\Pi|\le2$.
 
 \emph{Both axis-aligned.} Every added column has degree 1 in $G_U$, so every cycle of
-$G_U$ lies in $G_{S^*}$. Since $S^*$ is valid and has 3 or more columns, Lemma~13 of the
+$G_U$ lies in $G_{S^*}$. Since $S^*$ is valid and has 3 or more columns, Lemma~10 of the
 paper shows that $G_{S^*}$ has no cycle of length $4$ or $6$, and then that $U$ is
 axis-valid.
 
@@ -240,7 +259,7 @@ right reduces the lower bound to the validity of one padded blackout on the $5\t
 grid. It has $954$ rectangles, and a direct check shows that their presentations are
 distinct.
 
-For $m=5$, Corollary~19 of the paper gives $f(5,5)\le10$, and a direct check of its $130$
+For $m=5$, Corollary~15 of the paper gives $f(5,5)\le10$, and a direct check of its $130$
 rectangles shows that the blackout $S_0$ with $10$ points is valid. For $m=6$ and $m=7$
 there are valid blackouts with $m+5$ points, and checked SAT certificates exclude $m+6$
 points.
@@ -258,7 +277,7 @@ with distinct presentations.
 
 \emph{Upper bounds.} The row bound gives $f(6,m)\le m+9$. For $m=6,7,8$, checked SAT
 certificates exclude $13$, $14$, and $16$ points. Let $9\le m\le14$. A valid blackout with
-$m+9$ points would have doubles on the edges of a $K_{3,3}$ by Theorem~18 of the paper.
+$m+9$ points would have doubles on the edges of a $K_{3,3}$ by Proposition~14 of the paper.
 Checked SAT certificates exclude each of the $10$ choices of the $K_{3,3}$, so
 $f(6,m)\le m+8$. Let $9\le m\le11$. An axis-valid blackout with $m+8$ points has one of
 $115$ row graphs, which are the graphs $K_{3,3}$ minus an edge and $K_{2,4}$ on the 6 rows
@@ -342,7 +361,7 @@ solver, and its record is \nolinkurl{jis/data/small_cells_sat_8x8_b17.json}.
 
 \section{A first-fit placement}\label{sec:firstfit}
 
-The constant $c_0$ of the uniform placement (Lemma~35 of the paper) is about $10^{11}$. To
+The constant $c_0$ of the uniform placement (Lemma~31 of the paper) is about $10^{11}$. To
 see what the method gives at small heights, we replaced the local lemma by a first-fit
 rule. The parity edges are taken in a random order, and each double goes to the leftmost
 column that is not bad together with the doubles placed before it, with the conditions
@@ -365,7 +384,7 @@ $M_h$ & $1121$ & $1559$ & $2113$ & $3655$ & $9109$ & $19163$\\
 \end{table}
 
 For $h=12,13,14,16$ all blackouts were also checked from the definition. For $h=20$ and
-$h=24$ they were not, and their validity rests on the lemma on one block (Lemma~36 of the
+$h=24$ they were not, and their validity rests on the lemma on one block (Lemma~32 of the
 paper). For $h=13$ the width includes 2 gaps of $8W_h=296$ columns between the 3 blocks
 that occur. At $h=16$ all 3 blackouts built with (B1) to (B3) are valid, and all 5
 blackouts built with (B1) alone are not valid, so the conditions (B2) and (B3) matter. The
@@ -381,7 +400,7 @@ $\{2,h\}$, a variant that no proof in the paper covers.
 
 The upper bound $f(6,m)\le m+7$ for $9\le m\le11$ needs the row graphs of the blackouts
 with 1 point less than the row bound. We use the trees $T_i$, the graph $H$, and the 2
-lemmas before the row bound in the paper (Lemmas~16 and~17).
+tools of the proof of the row bound in the paper (Lemma~13 and Mantel's theorem).
 
 \begin{lemma}\label{lem:sixbelow}
 Let $m\ge3$, and let $S$ be an axis-valid blackout of the $6\times m$ grid with $m+8$
@@ -416,7 +435,7 @@ are the edges of $H$.
 \end{proof}
 
 Let $C(R)$ be the corner set of a rectangle $R$. A blackout $S$ is valid if and only if it
-contains no set $C(R_1)\triangle C(R_2)$ with $R_1\ne R_2$ (Lemma~5 of the paper).
+contains no set $C(R_1)\triangle C(R_2)$ with $R_1\ne R_2$ (Lemma~4 of the paper).
 
 \emph{Encoding A} has a variable for each grid point and a clause for each
 inclusion-minimal set of the form $C(R_1)\triangle C(R_2)$ with $R_1\ne R_2$. The clause
@@ -498,11 +517,11 @@ $f(6,m)<m+8$ for $9\le m\le11$ & structured, 115 row graphs for each width & $34
 
 \section{A bound at every width}\label{sec:everywidth}
 
-The uniform placement (Lemma~35 of the paper) needs a number of columns that is
+The uniform placement (Lemma~31 of the paper) needs a number of columns that is
 proportional to the number of doubles. So it also gives blackouts with fewer doubles in
 narrow grids, which the placement by classes does not. We use the notation of Section~5
 and Appendix~B of the paper, where $c_0$ is the constant of the uniform placement,
-$g_1,\dots,g_4$ and $\mathcal E_i'$ are as in the lemma on four blocks (Lemma~51), and
+$g_1,\dots,g_4$ and $\mathcal E_i'$ are as in the lemma on four blocks (Lemma~45 of the paper), and
 $\tmax(h)=\max\{\tau(k):1\le k\le h^2\}$.
 
 \begin{proposition}\label{prop:partial}
@@ -519,7 +538,7 @@ $M=\lceil c_0\,|\mathcal F|\,\tmax(h)^2\rceil$.
 
 \begin{proof}
 For (a) and (b) apply the uniform placement with $N=M$ and then the lemma on one pair of
-sea rows (Lemma~37 of the paper). For (c) apply the uniform placement to each nonempty
+sea rows (Lemma~33 of the paper). For (c) apply the uniform placement to each nonempty
 $\mathcal E_i'$ with $N_i=\lceil c_0\max(|\mathcal E_i|,1)\,\tmax(h)^2\rceil$ and then
 part (b) of the lemma on four blocks, where
 $N_1+N_2+N_3+N_4+24W_h\le c_0(|\mathcal F|+4)\,\tmax(h)^2+4+6h^2$ since $W_h\le h^2/4$.
@@ -543,7 +562,7 @@ $\tmax(h)^2$ can be replaced by a power of $\log h$ here.
 We show the claim with $C'=2c_0$. Let $k$ be the minimum in the claim. If $k=0$, the claim
 is $f(h,m)\ge m$, which holds by Lemma~\ref{lem:cross}. Let $k\ge1$. Then
 $m\ge2c_0\,k\,\tmax(h)^2$. If $h\le8$, then $m\ge2c_0\ge211=M_8\ge M_h$, and
-$f(h,m)=m+q_h$ by the explicit construction (Proposition~3 of the paper). If $h\ge10$ is
+$f(h,m)=m+q_h$ by the explicit construction (Proposition~42 of the paper). If $h\ge10$ is
 even, apply Proposition~\ref{prop:partial}(a) to any $k$ parity edges. Let $h\ge9$ be odd.
 An edge $\{r,s\}$ with $r$ odd is good for $h-1$ if $r\le h-2$ and $h-r$ is not a perfect
 square. There are $\frac{h-1}2$ odd rows $r\le h-2$, fewer than $\frac12\sqrt h$ of them
@@ -561,19 +580,6 @@ where the last step uses $\frac12q_h-4=\frac18(h^2-33)$, $h\ge9$, and $c_0\ge100
 every case we get $f(h,m)\ge m+k$.
 \end{proof}
 
-\section{Interior windows}\label{sec:interior}
-
-There is a version of the windows of Definition~20 of the paper without the ends of the
-window. Call a set $P$ as in that definition an \emph{interior window} if it satisfies (i)
-and (ii) and no 3 points of $P$ are corners of a tilted rectangle whose fourth corner has a
-row from $1$ to $h$, in any column. Let $w_{\mathrm{int}}(h)$ be the largest width of an
-interior window. The staircase with the points $(x,x)$ and $(x,x+1)$ for $1\le x\le h-1$
-contains no 3 corners of a tilted rectangle at all, so $w_{\mathrm{int}}(h)\ge h-1$. The
-middle $k$ columns of a window of width $3k-2$ form an interior window, since the fourth
-corner of 3 points in these columns lies in a column of the window, so
-$w(h)\le3\,w_{\mathrm{int}}(h)$. A computer search without proof certificates finds
-$w_{\mathrm{int}}(h)=h-1$ for $5\le h\le11$. Is $w_{\mathrm{int}}(h)\le h-1$ for every
-$h\ge5$? This would give $m_h\ge q_h+h/12-O(1)$.
 
 \section{Formal proofs}\label{sec:lean}
 
@@ -598,10 +604,10 @@ black tilted rectangle for $h,m\ge4$. The theorem \texttt{three\_black\_no\_pair
 step on a tilted rectangle with 3 black corners, and \texttt{runs\_count} is the count of
 the runs. The theorem \texttt{tilt\_black\_le\_two} puts the first 2 together and shows
 that a tilted rectangle with its corners in doubles has at most 2 black corners. It takes
-the conclusion of the equality structure theorem as a hypothesis.
+the conclusion of the equality structure (Proposition~14 of the paper) as a hypothesis.
 
 The file \nolinkurl{Equality.lean} removes that hypothesis. The theorem
-\texttt{equality\_structure} is the direction of the equality structure theorem that
+\texttt{equality\_structure} is the direction of that proposition that
 describes an axis-valid blackout with $m+q_h$ points, for $h\ge4$ and $m\ge3$, with the
 sizes of the 2 parts. The theorem \texttt{tilt\_black\_le\_two\_of\_equality} is the
 statement on tilted rectangles for every valid blackout with $m+q_h$ points. The
@@ -613,7 +619,7 @@ $m+q_h$ points.
 
 The file \nolinkurl{EqualityConverse.lean} proves the converse direction, so
 \texttt{axisValid\_}\allowbreak\texttt{iff\_structure} states both directions of the equality structure
-theorem for blackouts with $m+q_h$ points.
+for blackouts with $m+q_h$ points.
 
 The files \nolinkurl{WindowCNFGen.lean} and \nolinkurl{WindowCNF.lean} define in Lean the
 formula of Section~\ref{sec:win} that asks for a window of width $k$ on $h$ rows, and prove
