@@ -49,8 +49,8 @@ $h\times k$ grid and a variable for each row, which says in which part of the pa
 the row lies. Its clauses say that every column has 2 chosen points, that the rows of
 these 2 points lie in different parts, that no 2 columns have the same row pair, that one
 part has $\lceil h/2\rceil$ rows, and, for each tilted rectangle of the grid and each
-choice of 3 of its corners, that these 3 points are not all chosen. The cardinality
-constraints use sequential counters~\cite{sinz}. A satisfying assignment is the same as a
+choice of 3 of its corners, that these 3 points are not all chosen. Sequential
+counters~\cite{sinz} encode the cardinality constraints. A satisfying assignment is the same as a
 window of width $h+1$ with its partition. CaDiCaL~\cite{cadical} finds all 9 instances
 unsatisfiable and writes LRAT proofs, and \texttt{lrat-check} and the LRAT checker of the
 Lean core library accept each proof. The script
@@ -61,8 +61,8 @@ A program compiled from a Lean definition of the formula writes the same 9 files
 byte (Section~\ref{sec:lean}), so the clauses are checked against a second, formal
 definition of a window.
 
-The same instance for $h=13$ is also unsatisfiable, and its LRAT proof of $12$ GB was
-accepted by \texttt{lrat-check}. The LRAT checker of the Lean core library could not load
+For $h=13$ the same instance is also unsatisfiable, and its LRAT proof of $12$ GB was
+accepted by \texttt{lrat-check}. However, the LRAT checker of the Lean core library could not load
 a proof of this size, so the paper does not include $h=13$ in Proposition~19. With this
 certificate, Theorem~17 of the paper gives $m_{13}\ge45$.
 
@@ -219,7 +219,7 @@ The padding $W_h$ suffices since a tilted rectangle with 2 black corners has a b
 in the columns of $S$, and its span is at most $W_h$.
 
 \begin{proof}
-We prove the first statement. The others are proved in the same way. Put
+We prove the first statement, and the others are proved in the same way. Put
 $S^*=S_{W_h,W_h}$, suppose that $S^*$ is valid, and put $U=S_{\lambda,\mu}$. Call a tilted
 rectangle \emph{weak} if it has 2 or more black corners. By (F1) of Lemma~44 of the paper,
 a weak tilted rectangle of $U$ has a black corner outside the row $\sigma$, hence in a
@@ -253,8 +253,8 @@ rows, and the other blackouts used below. All validity claims are finite checks 
 definition of a valid blackout.
 
 \begin{proof}[Proof of Theorem~\ref{thm:small} for $h=5$]
-Let $m\ge8$. The upper bound is the row bound. The blackout $S_8$ of the $5\times8$ grid
-has $14$ points. Since $W_5=5$, Theorem~\ref{thm:collar} with singletons in row $1$ on the
+Let $m\ge8$. The upper bound is the row bound. For the lower bound we use the blackout
+$S_8$ of the $5\times8$ grid, which has $14$ points. Since $W_5=5$, Theorem~\ref{thm:collar} with singletons in row $1$ on the
 right reduces the lower bound to the validity of one padded blackout on the $5\times13$
 grid. It has $954$ rectangles, and a direct check shows that their presentations are
 distinct.
@@ -289,7 +289,7 @@ certificates exclude each of them, so $f(6,m)\le m+7$.
 
 We describe a blackout by listing the black rows of its columns from left to right, so that
 $14,45,5$ has $B_1=\{1,4\}$, $B_2=\{4,5\}$, and $B_3=\{5\}$. Table~\ref{tab:lists} lists the
-blackouts that this section uses. Each of them is valid.
+blackouts that this section uses, and each of them is valid.
 
 \begin{table}[ht]
 \centering
@@ -328,14 +328,14 @@ $8\times8$ & $17$ & $48,18,78,7,7,567,2345,12$\\
 \label{tab:lists}
 \end{table}
 
-The following padded blackouts are valid as well. They are $S_8$ with $5$ singletons in
-row $1$ on its right, $S_9$ with $7$ singletons in row $1$ on each side, $S_{16}$ with $7$
-singletons in row $1$ on its right, $S_{21}$ with $1$ or $2$ singletons in row $1$ on its
-right, and $S_{28}$ with $10$ singletons in row $7$ on its left.
+The padded blackouts $S_8$ with $5$ singletons in row $1$ on its right, $S_9$ with $7$
+singletons in row $1$ on each side, $S_{16}$ with $7$ singletons in row $1$ on its right,
+$S_{21}$ with $1$ or $2$ singletons in row $1$ on its right, and $S_{28}$ with $10$
+singletons in row $7$ on its left are valid as well.
 
-All these claims are finite checks from the definition of a valid blackout. They are made
-by the scripts in \nolinkurl{jis/scripts} and by
-\nolinkurl{papers/extremal/scripts/check_constructions.py}. The second script lists the
+The scripts in \nolinkurl{jis/scripts} and
+\nolinkurl{papers/extremal/scripts/check_constructions.py} check all these claims from the
+definition of a valid blackout. The second script lists the
 tilted rectangles through their leftmost corner, compares all presentations with at most 2
 points, and looks for an axis-aligned rectangle with the same presentation. The $72$ and
 $1440$ candidates with $m+4$ points on the $4\times4$ and $4\times5$ grids are searched by
@@ -347,7 +347,7 @@ of them.
 We have $f(7,7)=14$, $f(7,8)=16$, and $f(7,m)=m+12$ for every $m\ge21$, and we do not know
 $f(7,m)$ for $9\le m\le20$. For $m=7$ and $m=8$ the lower bounds are the blackouts of
 Table~\ref{tab:lists}, and checked SAT certificates exclude $15$ and $17$ points
-(Table~\ref{tab:instances}). Let $m\ge21$. The row bound gives $f(7,m)\le m+12$. The
+(Table~\ref{tab:instances}). For $m\ge21$ the row bound gives $f(7,m)\le m+12$. The
 blackout $S_{21}$ and its 2 padded blackouts give $m+12$ points for $m=21,22,23$, and
 Table~\ref{tab:lists} has blackouts with $m+12$ points for $24\le m\le28$. Since $W_7=10$
 and $S_{28}$ with $10$ singletons in row $7$ on its left is valid, Theorem~\ref{thm:collar}
@@ -361,11 +361,11 @@ solver, and its record is \nolinkurl{jis/data/small_cells_sat_8x8_b17.json}.
 
 \section{A first-fit placement}\label{sec:firstfit}
 
-The constant $c_0$ of the uniform placement (Lemma~31 of the paper) is about $10^{11}$. To
-see what the method gives at small heights, we replaced the local lemma by a first-fit
-rule. The parity edges are taken in a random order, and each double goes to the leftmost
-column that is not bad together with the doubles placed before it, with the conditions
-(B1) to (B3) tested as defined. The order of the edges is the only random choice. We ran 3
+The constant $c_0$ of the uniform placement (Lemma~31 of the paper) is about $10^{11}$, so to
+see what the method gives at small heights we replaced the local lemma by a first-fit
+rule. The parity edges are taken in a random order, which is the only random choice, and
+each double goes to the leftmost column that is not bad together with the doubles placed
+before it, with the conditions (B1) to (B3) tested as defined. We ran 3
 random orders at each height, and Table~\ref{tab:firstfit} shows the smallest width, that
 is the column of the last double, next to the width $M_h$ of the explicit construction.
 
@@ -388,7 +388,7 @@ $h=24$ they were not, and their validity rests on the lemma on one block (Lemma~
 paper). For $h=13$ the width includes 2 gaps of $8W_h=296$ columns between the 3 blocks
 that occur. At $h=16$ all 3 blackouts built with (B1) to (B3) are valid, and all 5
 blackouts built with (B1) alone are not valid, so the conditions (B2) and (B3) matter. The
-script \nolinkurl{papers/extremal/scripts/check_constructions.py} makes these runs. It also
+script \nolinkurl{papers/extremal/scripts/check_constructions.py} makes these runs and also
 checks the alternating seas construction with the spacing $W_h+1$ for $3\le h\le8$. With
 the spacing $W_h$, the complete bipartite graph between the rows
 $1,\dots,\lfloor h/2\rfloor$ and the other rows, and the doubles in lexicographic order of
@@ -438,12 +438,12 @@ Let $C(R)$ be the corner set of a rectangle $R$. A blackout $S$ is valid if and 
 contains no set $C(R_1)\triangle C(R_2)$ with $R_1\ne R_2$ (Lemma~4 of the paper).
 
 \emph{Encoding A} has a variable for each grid point and a clause for each
-inclusion-minimal set of the form $C(R_1)\triangle C(R_2)$ with $R_1\ne R_2$. The clause
-says that this set is not fully black.
+inclusion-minimal set of the form $C(R_1)\triangle C(R_2)$ with $R_1\ne R_2$, which says
+that this set is not fully black.
 
-\emph{Encoding B} has such clauses only for the pairs of rectangles that share a corner.
-Two rectangles without a common corner have the same presentation only if both are fully
-black. So encoding B also has a variable $y_R$ for each rectangle $R$, which is forced to
+\emph{Encoding B} has such clauses only for the pairs of rectangles that share a corner,
+since 2 rectangles without a common corner have the same presentation only if both are
+fully black. So encoding B also has a variable $y_R$ for each rectangle $R$, which is forced to
 be true if $R$ is fully black, and it allows at most 1 true $y_R$.
 
 A \emph{structured} instance on 6 rows fixes one row graph from the equality structure
@@ -452,8 +452,8 @@ an edge, $K_{2,4}$, or $K_{3,3}$ with 1 empty column). Each column chooses a typ
 a single row, an edge of the graph, or the empty set in the last case. Each edge is used
 once, and the empty type is used once in the last case. The instance keeps those clauses of
 encoding B that involve a tilted rectangle and whose set can be fully black for these
-types. The size of the blackout is fixed by a sequential counter~\cite{sinz} or a
-totalizer~\cite{bailleux}.
+types. A sequential counter~\cite{sinz} or a totalizer~\cite{bailleux} fixes the size of
+the blackout.
 
 \begin{lemma}\label{lem:enc}
 Let $S$ be a blackout of the $h\times m$ grid.
@@ -518,7 +518,7 @@ $f(6,m)<m+8$ for $9\le m\le11$ & structured, 115 row graphs for each width & $34
 \section{A bound at every width}\label{sec:everywidth}
 
 The uniform placement (Lemma~31 of the paper) needs a number of columns that is
-proportional to the number of doubles. So it also gives blackouts with fewer doubles in
+proportional to the number of doubles, so it also gives blackouts with fewer doubles in
 narrow grids, which the placement by classes does not. We use the notation of Section~5
 and Appendix~B of the paper, where $c_0$ is the constant of the uniform placement,
 $g_1,\dots,g_4$ and $\mathcal E_i'$ are as in the lemma on four blocks (Lemma~45 of the paper), and
@@ -559,8 +559,8 @@ only for $m\ge C'h\,\tmax(h)^2$, and it adds nothing for $h\le8$. We do not know
 $\tmax(h)^2$ can be replaced by a power of $\log h$ here.
 
 \begin{proof}
-We show the claim with $C'=2c_0$. Let $k$ be the minimum in the claim. If $k=0$, the claim
-is $f(h,m)\ge m$, which holds by Lemma~\ref{lem:cross}. Let $k\ge1$. Then
+We show the claim with $C'=2c_0$, and we let $k$ be the minimum in the claim. If $k=0$,
+the claim is $f(h,m)\ge m$, which holds by Lemma~\ref{lem:cross}. If $k\ge1$, then
 $m\ge2c_0\,k\,\tmax(h)^2$. If $h\le8$, then $m\ge2c_0\ge211=M_8\ge M_h$, and
 $f(h,m)=m+q_h$ by the explicit construction (Proposition~42 of the paper). If $h\ge10$ is
 even, apply Proposition~\ref{prop:partial}(a) to any $k$ parity edges. Let $h\ge9$ be odd.
@@ -583,7 +583,7 @@ every case we get $f(h,m)\ge m+k$.
 
 \section{Formal proofs}\label{sec:lean}
 
-The Lean files are in \nolinkurl{lean/KageyProblems/Problem001}. They contain formal proofs
+The Lean files are in \nolinkurl{lean/KageyProblems/Problem001} and contain formal proofs
 of the lemma on presentations, of the lemma that 3 corners determine a rectangle, of the
 span bound, of the row bound, of the finite collar theorem, and of the alternating seas
 proposition under the assumption that the doubles are $2W_h+2$ columns apart
@@ -599,8 +599,8 @@ valid, and \nolinkurl{SevenRows.lean} proves it for the $7\times7$ and $7\times8
 blackouts, so $f(7,7)\ge14$ and $f(7,8)\ge16$ are theorems in Lean.
 
 The file \nolinkurl{Windows.lean} contains the steps of the lower bound through windows.
-The theorem \texttt{tilt\_not\_subset} is the lemma that a valid blackout has no fully
-black tilted rectangle for $h,m\ge4$. The theorem \texttt{three\_black\_no\_pair} is the
+In it, \texttt{tilt\_not\_subset} is the lemma that a valid blackout has no fully
+black tilted rectangle for $h,m\ge4$, \texttt{three\_black\_no\_pair} is the
 step on a tilted rectangle with 3 black corners, and \texttt{runs\_count} is the count of
 the runs. The theorem \texttt{tilt\_black\_le\_two} puts the first 2 together and shows
 that a tilted rectangle with its corners in doubles has at most 2 black corners. It takes
@@ -610,10 +610,10 @@ The file \nolinkurl{Equality.lean} removes that hypothesis. The theorem
 \texttt{equality\_structure} is the direction of that proposition that
 describes an axis-valid blackout with $m+q_h$ points, for $h\ge4$ and $m\ge3$, with the
 sizes of the 2 parts. The theorem \texttt{tilt\_black\_le\_two\_of\_equality} is the
-statement on tilted rectangles for every valid blackout with $m+q_h$ points. The
-definition \texttt{IsWindow} is the definition of a window, \texttt{window\_of\_run} shows
-that a run of doubles is a window, and \texttt{window\_lower\_bound} is the lower bound.
-If every window on $h$ rows has at most $w$ columns, with $w\ge1$, then
+statement on tilted rectangles for every valid blackout with $m+q_h$ points.
+\texttt{IsWindow} defines a window, \texttt{window\_of\_run} shows that a run of doubles
+is a window, and \texttt{window\_lower\_bound} is the lower bound, which says that if
+every window on $h$ rows has at most $w$ columns, with $w\ge1$, then
 $m\ge q_h+\lfloor(q_h-1)/w\rfloor$ for every valid blackout of the $h\times m$ grid with
 $m+q_h$ points.
 
@@ -628,8 +628,7 @@ So an unsatisfiable formula for width $w+1$ bounds the width of every window by 
 (\texttt{width\_le\_of\_unsat}), and \texttt{window\_lower\_bound\_of\_unsat} is the lower
 bound under this hypothesis. A program compiled from the same Lean definition writes the 9
 formulas for $4\le h\le12$, and they agree byte for byte with the formulas whose LRAT proofs
-were checked. So the generator of the window clauses is checked against a second, formal
-definition. The unsatisfiability itself rests on the runs of the 2 LRAT checkers and is not
+were checked. The unsatisfiability itself rests on the runs of the 2 LRAT checkers and is not
 a theorem inside Lean.
 
 Not formalized are the spacing $W_h+1$, the upper bound of the threshold theorem, the

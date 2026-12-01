@@ -1,36 +1,36 @@
 # LRAT certificates for the SAT results
 
 This folder holds the small sources needed to rerun the proof checks behind the unsatisfiable SAT
-instances of Section 9. The record of every run, with the hashes of the CNF files and of the
+instances of Section "Computations and verification" of `jis/pemmasani.tex`. The record of every run, with the hashes of the CNF files and of the
 proofs, is `jis/data/unsat_certificates.json`. The CNF files themselves are in `jis/data/unsat/`.
 
 The certified instances are these.
 
 - f(5,6) < 12, f(5,7) < 13, f(6,6) < 13, f(6,7) < 14 (one instance each).
-- f(6,8) < 16 (64 parts), f(7,7) < 15 (128 parts) and f(7,8) < 17 (128 parts). These are split by
-  the content of the first column.
-- The six-row instances of Theorem "six rows" (a), one for each of the ten balanced 3+3 partitions
+- f(6,8) < 16 (64 parts), f(7,7) < 15 (128 parts) and f(7,8) < 17 (128 parts), which are split
+  by the content of the first column.
+- The six-row instances of Theorem "six rows" (a), one for each of the 10 balanced 3+3 partitions
   of the rows at each width 8 to 14 (70 instances).
 
-That is 77 base instances and 394 proofs. CaDiCaL 2.1.2 wrote each proof as text LRAT, and each
-proof was accepted by two checkers, `lrat-check` from drat-trim and the verified LRAT checker of the
+That is 77 base instances and 394 proofs. CaDiCaL 2.1.2 wrote each proof as text LRAT, and 2
+checkers accepted each proof, `lrat-check` from drat-trim and the verified LRAT checker of the
 Lean core library.
 
 ## Files
 
-- `lean/Main.lean`, `lean/lakefile.lean`, `lean/lean-toolchain`, `lean/lake-manifest.json`. The Lean
-  checker program. It parses the DIMACS file, writes the parsed formula back so the parse can be
-  compared with the input byte for byte, renumbers the clause ids of the proof, and runs
-  `Std.Tactic.BVDecide.LRAT.check`, whose soundness theorem is `LRAT.check_sound`.
+- `lean/Main.lean`, `lean/lakefile.lean`, `lean/lean-toolchain`, `lean/lake-manifest.json`. These
+  make the Lean checker program, which parses the DIMACS file, writes the parsed formula back so
+  the parse can be compared with the input byte for byte, renumbers the clause ids of the proof,
+  and runs `Std.Tactic.BVDecide.LRAT.check`, whose soundness theorem is `LRAT.check_sound`.
 - `cshim/stdio.h`, `cshim/stdlib.h`, `cshim/assert.h`, `cshim/sys/time.h`. Minimal declarations of
   the C runtime calls that `lrat-check.c` uses, so that it compiles with the clang of the Lean
   toolchain, which ships no C headers. `lrat-check.c` itself is not changed.
-- `pipeline.py`. Solves each CNF with CaDiCaL, then runs both checkers on the proof and appends
+- `pipeline.py`. It solves each CNF with CaDiCaL, runs both checkers on the proof and appends
   the results to `results.jsonl`.
-- `collect.py`. Builds `jis/data/unsat_certificates.json` from the results, the exporter
+- `collect.py`. It builds `jis/data/unsat_certificates.json` from the results, the exporter
   manifest and the cross-check, and copies the CNF files into `jis/data/unsat/`.
-- `faithfulness.txt`. The argument that the CNF files say what the paper needs. It is copied
-  into the JSON file and printed below. Section 9 of the paper proves it as Lemma
+- `faithfulness.txt`. The argument that the CNF files say what the paper needs, which is copied
+  into the JSON file and printed below. That section proves it as Lemma
   "faithful encodings".
 
 The CNF generator is `jis/scripts/unsat_export_cnf.py`. The second, separately written generator
@@ -38,11 +38,11 @@ is `jis/scripts/unsat_cnf_crosscheck.py`.
 
 ## Where the proofs are
 
-The proofs are not in the repository. The 394 proofs take 28,589,975,952 bytes as text LRAT
+The 394 proofs are not in the repository. They take 28,589,975,952 bytes as text LRAT
 (28.6 GB) and 10.4 GB as kept on disk, where every proof over 50 MB is gzipped. The SHA-256 of
 each proof, taken on the text before gzip, is in `jis/data/unsat_certificates.json` (field
 `proof.sha256` of the instance or of each part). A rerun of CaDiCaL gives a proof that the
-checkers can check in the same way, but it need not have the same bytes.
+checkers can check in the same way, although it need not have the same bytes.
 
 ## Rerunning the checks
 
@@ -60,7 +60,7 @@ Python commands run in the repository root. `pipeline.py` needs psutil.
 
        T/bin/clang.exe -O2 --sysroot T -nostdinc -isystem T/include/clang -I cshim -fuse-ld=lld -L T/lib lrat-check.c -o bin/lrat-check.exe
 
-   A build with this command checks the proofs in the same way, but the binary was not
+   A build with this command checks the proofs in the same way, although its binary was not
    byte-identical to the one used for the stored runs.
 
 3. Write the CNF files and check them with the second generator.
@@ -93,8 +93,8 @@ The Lean checker is a compiled program. It trusts the verified checker `LRAT.che
 compiler and runtime, the DIMACS parser in `Main.lean` (which the byte-for-byte write-back
 tests) and the LRAT parser of the core library. The clause renumbering is not trusted, since a
 wrong renumbering can only make the check fail. `lrat-check` is an independent C program. Both
-check only that each CNF file is unsatisfiable. That the CNF files say what the paper needs is
-the argument below, together with the agreement of the two generators.
+checkers test only that each CNF file is unsatisfiable. That the CNF files say what the paper
+needs rests on the argument below and on the agreement of the 2 generators.
 
 ## Faithfulness of the encodings
 

@@ -8,14 +8,13 @@ before the rectangle. This is Problem 1 of Peter Kagey's list (peterkagey.com/pr
 
 The results are proved in the two manuscripts in `papers/`.
 
-- `papers/extremal/blackouts_extremal.pdf`: "The maximum size of a blackout that keeps every
-  lattice rectangle identifiable". It has the extremal results: the row bound, the threshold
-  theorem, the explicit construction, the exact values for small heights, and the bounds for
-  square grids. The source is `blackouts_extremal.tex` with `sections/`, and the supplement is
-  `supplement.pdf`.
-- `papers/enumeration/blackouts_enumeration.pdf`: "Counting the Maximum Blackouts That Keep Every
-  Lattice Rectangle Identifiable". It has the counting results: two, three and four rows, the
-  five-row counts, and the rationality of the counting series at fixed height. The source is
+- `papers/extremal/blackouts_extremal.pdf` is "The maximum size of a blackout that keeps every
+  lattice rectangle identifiable". It proves the row bound, the threshold theorem, the explicit
+  construction, the values for small heights and the bounds for square grids. The source is
+  `blackouts_extremal.tex` with `sections/`, and the supplement is `supplement.pdf`.
+- `papers/enumeration/blackouts_enumeration.pdf` is "Counting the Maximum Blackouts That Keep Every
+  Lattice Rectangle Identifiable". It counts the optima on 2, 3 and 4 rows, gives the five-row
+  counts, and proves that the counting series is rational at fixed height. The source is
   `main.tex` with `sections/`, and `blackouts_enumeration.tex` is the single file made from it.
 
 The folder `jis/` has the source of the earlier combined manuscript (`jis/pemmasani.tex`), and the
@@ -29,8 +28,8 @@ of maximum blackouts, q_h = floor(h^2/4), and W_h = 1 + floor((h-1)^2/4). Result
 
 - Every grid: h+m-1 <= f(h,m), and f(h,m) <= m + q_h for m >= 3.
 - Two rows, m >= 3: f = m+1, with exactly m*2^(m-1) optima (Strip Theorem).
-- Three rows, m >= 3: f = m+2. The optima are counted exactly:
-  a_3(m) = 4(m-1)(3m+2)3^(m-5) + E_m for m >= 4, with a closed form for E_m, a rational generating
+- Three rows, m >= 3: f = m+2. For m >= 4 the number of optima is
+  a_3(m) = 4(m-1)(3m+2)3^(m-5) + E_m, with a closed form for E_m, a rational generating
   function, and a_3(m) ~ (4/81) m^2 3^m.
 - Four rows: f = m+4 for m >= 6, and f(4,4) = 7, f(4,5) = 8 (computer). No valid blackout hides a
   rectangle for m >= 4. The generating function of a_4(m) is rational with a denominator of degree
@@ -58,10 +57,10 @@ of maximum blackouts, q_h = floor(h^2/4), and W_h = 1 + floor((h-1)^2/4). Result
   equality possible. This proves the conjecture in A338885 that its row n has largest entry
   A033638(n).
 
-The key step is that the axis-aligned rectangles are identifiable exactly when the row-column
-incidence graph of the blackout has no 4-cycle and no 6-cycle (m >= 3). Replacing each column by a
-tree on its black rows gives a triangle-free graph on the rows, and Mantel's theorem gives the
-upper bound. For bipartite graphs of girth at least 8 this bound is due to Neuwirth. The
+The main step is that the axis-aligned rectangles are identifiable exactly when the row-column
+incidence graph of the blackout has no 4-cycle and no 6-cycle (m >= 3). If we replace each column
+by a tree on its black rows, we get a triangle-free graph on the rows, so Mantel's theorem gives
+the upper bound. For bipartite graphs of girth at least 8 this bound is due to Neuwirth. The
 constructions for three and four rows are checked against every tilted rectangle.
 
 In the OEIS, f(h,m) is A397315 and f(n,n) is A398321. The counts a_h(m) are A399580, with the
@@ -80,12 +79,13 @@ width 15 on 14 rows. `papers/extremal/scripts/window_sat/` has the generator, th
 certificate record for the windows. `papers/enumeration/anc/four_row_certificate.py` certifies the
 recurrence of degree 420 for four rows.
 
-The ILP engine and the brute-force oracle used for the table of values are in `solver/`, with
-their tests; they need the packages in `requirements.txt`. The supplement of the extremal paper (`papers/extremal/supplement.tex`)
-describes the SAT encodings behind the computer-assisted upper bounds, proves that they are
-faithful, and lists the instances and the certificates. `jis/supplement.tex` gives the table of
-values and lists, for each computer-assisted statement, its method, its independent check and its
-evidence file; `jis/scripts/README.md` gives the commands.
+The ILP engine and the brute-force oracle behind the table of values are in `solver/` with their
+tests, and they need the packages in `requirements.txt`. The supplement of the extremal paper
+(`papers/extremal/supplement.tex`) describes the SAT encodings behind the computer-assisted upper
+bounds, proves that they are faithful, and lists the instances and the certificates.
+`jis/supplement.tex` gives the table of values and lists, for each computer-assisted statement, its
+method, its independent check and its evidence file, and `jis/scripts/README.md` gives the
+commands.
 
 The Lean 4 formalization is in `lean/`, and `lean/README.md` says what each file proves.
 

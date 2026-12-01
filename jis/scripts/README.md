@@ -9,13 +9,13 @@ evidence file and its SHA-256, and what each stated time measures.
 All results were computed with Python 3.14.3. The packages and their versions are pinned in
 `requirements.txt` (python-sat 1.9.dev15, SymPy 1.14.0, mpmath 1.3.0,
 PuLP 3.3.2, SciPy 1.17.1, NumPy 2.4.2, pytest 9.1.1). The SAT solvers come from python-sat
-(import name `pysat`): CaDiCaL 1.5.3 and 1.9.5, Glucose 3, 4 and 4.2, MiniSat 2.2, MapleChrono
-and Lingeling. CBC 2.10.3 comes with PuLP, and HiGHS with SciPy.
+(import name `pysat`), and they are CaDiCaL 1.5.3 and 1.9.5, Glucose 3, 4 and 4.2, MiniSat 2.2,
+MapleChrono and Lingeling. CBC 2.10.3 comes with PuLP, and HiGHS with SciPy.
 
     python -m venv .venv
     .venv/Scripts/python -m pip install -r requirements.txt    (Windows; .venv/bin/python elsewhere)
 
-Every command below runs in the working directory the repository root, with `python` the
+Every command below runs with the repository root as working directory and with `python` the
 interpreter of that environment, unless a table says otherwise. The scripts find their inputs and
 write their outputs by paths relative to their own folder, so the working directory matters only
 for paths given on the command line. Inputs and evidence files are in `jis/data` unless a path
@@ -37,18 +37,20 @@ Each stored time below is read from a field of the evidence file, and the field 
   ran on several processes at once, so this is neither the wall time nor the CPU time of the run.
 - *largest part*: the elapsed time of the slowest part of a split run (`seconds_max_part`).
 
-The column "rerun" gives the wall time of the invocation in the check of 2026-10-17 described
-below, where it was rerun, and whether the regenerated file equals the committed one.
+For each command that was rerun in the fresh-environment check described below, the column
+"rerun" gives the wall time of the invocation and whether the regenerated file equals the
+committed one.
 
 ## Inventory
 
-### R0. Section 10 programs
+### R0. Programs of the verification section
 
 - `python -m solver.engine` (ILP, CBC through PuLP), `python -m solver.brute` (from the
   definition, no lemma) and `python verify_narrow.py` (the lemmas and constructions of Sections 4
   to 6, and the 5 x 5 grid) print their results and store no evidence file. `verify_narrow.py`
-  exits 0 when every check passes. Rerun: `verify_narrow.py` 10.0 s invocation, exit 0.
-- `python -m pytest -q tests` and `python -m pytest -q jis/tests`. Rerun: both pass.
+  exits 0 when every check passes. In the rerun the `verify_narrow.py` invocation took 10.0 s and
+  exited 0.
+- `python -m pytest -q tests` and `python -m pytest -q jis/tests`. In the rerun both pass.
 
 ### R1. Three rows
 
@@ -76,10 +78,7 @@ values" (4 x 4 and 4 x 5 come from the brute-force check, R0).
 | `python jis/scripts/four_row_direct.py flat 8` and `python jis/scripts/four_row_direct.py dfs 8 9 10` | `verify_narrow.py` | `four_row_direct_flat.json`, `four_row_direct_dfs.json` | 9.4 s and 84.3 s, slowest width (`results[].seconds`) | not rerun |
 | `python jis/scripts/four_row_direct_check.py full 6 7 100 --cap 100` and `python jis/scripts/four_row_direct_check.py structured 6 7 8 9 10 --cap 1200` | `verify_narrow.py` | `four_row_direct_check_full.json`, `four_row_direct_check_structured.json` | 105.1 s, width 10 alone (`10.seconds`) | structured 6 to 9 in 8.4 s, equal on those widths |
 | `python jis/scripts/four_row_witness_check.py` | the four files above | `four_row_witness_check.json` | | 20.8 s, equal |
-| `python jis/scripts/four_row_equivalence_check.py` | `four_row_machines/*.json` | `four_row_equivalence_check.json` | 163.6 s invocation (`seconds`); the three pair sets took 36.8, 88.8 and 38.0 s (`pair_sets.*.seconds`) | not rerun (over two minutes) |
-
-The earlier version of this file gave 89 s for the equivalence check. That is the time of the
-largest pair set alone. A complete invocation checks all three pair sets and took 163.6 s.
+| `python jis/scripts/four_row_equivalence_check.py` | `four_row_machines/*.json` | `four_row_equivalence_check.json` | 163.6 s invocation (`seconds`), and the 3 pair sets took 36.8, 88.8 and 38.0 s (`pair_sets.*.seconds`) | not rerun (over 2 minutes) |
 
 ### R3. Four rows, generating function and growth
 
@@ -118,7 +117,7 @@ four commands and the last one is `jis/scripts`.
 | Command | Evidence | Stored time | Rerun |
 |---|---|---|---|
 | `python jis/scripts/five_row_collar_family.py --base 8 --pad 5 --row 1 --side right --out jis/data/five_row_collar_family_w8_row1_right.json` | `five_row_collar_family_w8_row1_right.json` | 38.8 s invocation (`total_seconds`) | 18.4 s, equal |
-| `python jis/scripts/five_row_family_brute_check.py --out jis/data/five_row_family_brute_check.json` | `five_row_family_brute_check.json` | 315.2 s invocation (`total_seconds`); 35.0 s for the largest board | not rerun |
+| `python jis/scripts/five_row_family_brute_check.py --out jis/data/five_row_family_brute_check.json` | `five_row_family_brute_check.json` | 315.2 s invocation (`total_seconds`), and 35.0 s for the largest board | not rerun |
 | `python jis/scripts/five_row_geometry_check.py` | `five_row_geometry_check.json` | | 0.3 s, equal |
 
 ### R6. Five rows, part (c), and Remark "five-row counts"
@@ -163,9 +162,9 @@ rows" (a) and Theorem "small grids").
 
 | Command | Evidence | Stored time | Rerun |
 |---|---|---|---|
-| `python jis/scripts/small_cells_sat.py C` for C = 5x6, 6x6, 6x7, 6x8, 7x7, 5x7@12, 6x8@16, 6x8@17, 7x7@16 | `small_cells_sat_{5x6,6x6,6x7,6x8,7x7,5x7_b12,6x8_b16,6x8_b17,7x7_b16}.json` | 1577.5 s, slowest call (`runs[].solve_seconds`, 7 x 7 at bound 15, CaDiCaL 1.5.3); the six calls of that invocation took 4261 s together | 5x6 in 2.6 s, equal |
+| `python jis/scripts/small_cells_sat.py C` for C = 5x6, 6x6, 6x7, 6x8, 7x7, 5x7@12, 6x8@16, 6x8@17, 7x7@16 | `small_cells_sat_{5x6,6x6,6x7,6x8,7x7,5x7_b12,6x8_b16,6x8_b17,7x7_b16}.json` | 1577.5 s, slowest call (`runs[].solve_seconds`, 7 x 7 at bound 15, CaDiCaL 1.5.3), and the 6 calls of that invocation took 4261 s together | 5x6 in 2.6 s, equal |
 | `python jis/scripts/small_cells_split.py 7x7 15 J A` and `... 7x7 15 J B` for J = 1 to 7 | `small_cells_split_7x7_b15_case{1..7}_{A,B}.json` | 858.9 s, slowest call | not rerun |
-| `python jis/scripts/cells_sat_check.py batch jis/data/cells_check/sat_jobs.json CONCURRENCY 1200`, and the same with `sat_jobs_satcases.json` | `cells_check/sat_*.json`, `cells_check/sat_jobs_summary.json`, `cells_check/sat_jobs_satcases_summary.json` | 1001.4 s, slowest finished job; one job (7 x 7 at bound 15, CaDiCaL 1.9.5) was killed at 1201.4 s and is unresolved | not rerun |
+| `python jis/scripts/cells_sat_check.py batch jis/data/cells_check/sat_jobs.json CONCURRENCY 1200`, and the same with `sat_jobs_satcases.json` | `cells_check/sat_*.json`, `cells_check/sat_jobs_summary.json`, `cells_check/sat_jobs_satcases_summary.json` | 1001.4 s, slowest finished job, and 1 job (7 x 7 at bound 15, CaDiCaL 1.9.5) was killed at 1201.4 s and is unresolved | not rerun |
 | `python jis/scripts/small_cells_ilp.py highs` and `python jis/scripts/small_cells_ilp.py cbc` | `small_cells_ilp_{highs,cbc}.json` | each instance stopped at the 1800 s cap (`seconds`) and gives no bound | not rerun |
 | `python jis/scripts/cells_witness_check.py` | `cells_witness_check.json` | 15.5 s invocation | see R8 |
 
@@ -176,9 +175,9 @@ rows" (a) and Theorem "small grids").
 | `python jis/scripts/table_counts_sat.py HxM@K --out jis/data/table_counts/sat_HxM_K.json` (Glucose 4) | `table_counts/sat_*.json`, `table_counts/sat_digests.json` | 1745.1 s invocation (7 x 7) | 5x6@11 in 1.5 s, count 76, model digest equal |
 | `python jis/scripts/table_counts_sat2.py HxM@K --out jis/data/table_counts/sat2_HxM_K.json` (MiniSat 2.2) | `table_counts/sat2_*.json`, `table_counts/sat2_digests.json` | 511.8 s invocation (6 x 7) | 5x7@12 in 7.1 s, count 1184, model digest equal |
 | `python jis/scripts/table_counts_search.py HxM@K --out jis/data/table_counts/search_HxM_K.json` (column search) | `table_counts/search_*.json` | 1776.7 s invocation (6 x 7) | 5x6@11 in 4.2 s, count 76, model digest equal |
-| `python jis/scripts/table_counts_sat.py 7x7@14 --split N --out jis/data/table_counts/satsplit_7x7.json`, and the same for `7x8@17` | `table_counts/satsplit_7x7.json`, `table_counts/satsplit_7x8_17.json` | 7 x 8 at 17: 128 parts, largest part 174.2 s, part sum 2952.3 s | not rerun |
-| `python jis/scripts/table_counts_sat2.py 7x8@17 --split N --out ...`, and the same for `7x7@14` and `7x8@16` | `table_counts/sat2split_*.json` | 7 x 8 at 17: 128 parts, largest part 569.4 s, part sum 3870.0 s | not rerun |
-| `python jis/scripts/table_counts_search.py 7x7@14 --split N --depth 2 --out jis/data/table_counts/search2_7x7.json`, and `6x8@15 --split N` | `table_counts/search2_7x7.json`, `table_counts/search_6x8.json` | 7 x 7: 16,384 parts, largest part 288.28 s, part sum 46,531.52 s | not rerun |
+| `python jis/scripts/table_counts_sat.py 7x7@14 --split N --out jis/data/table_counts/satsplit_7x7.json`, and the same for `7x8@17` | `table_counts/satsplit_7x7.json`, `table_counts/satsplit_7x8_17.json` | 7 x 8 at 17 in 128 parts, largest part 174.2 s, part sum 2952.3 s | not rerun |
+| `python jis/scripts/table_counts_sat2.py 7x8@17 --split N --out ...`, and the same for `7x7@14` and `7x8@16` | `table_counts/sat2split_*.json` | 7 x 8 at 17 in 128 parts, largest part 569.4 s, part sum 3870.0 s | not rerun |
+| `python jis/scripts/table_counts_search.py 7x7@14 --split N --depth 2 --out jis/data/table_counts/search2_7x7.json`, and `6x8@15 --split N` | `table_counts/search2_7x7.json`, `table_counts/search_6x8.json` | 7 x 7 in 16,384 parts, largest part 288.28 s, part sum 46,531.52 s | not rerun |
 
 The number `N` of worker processes of a split run is not stored and does not change the result.
 The 46,531.52 s of the split 7 x 7 search is a part sum. It is neither the wall time of the run
@@ -191,35 +190,35 @@ collects the counts.
 | Command | Inputs | Evidence | Stored time | Rerun |
 |---|---|---|---|---|
 | `python jis/scripts/six_row_collar_6x9_check.py` | `small_cells_sat_6x9_b16.json` | `six_row_collar_6x9_check.json` | 6.8 s invocation | 8.1 s, equal |
-| `python jis/scripts/six_row_excess8_sat.py W A 7200` and `... W B 7200`, for W = 8 to 14 | `verify_narrow.py`, `six_row_structured_sat.py` | `six_row_excess8_w{W}_{A,B}.json`, logs in `jis/logs` | widths 9 to 11: all 115 cases UNSAT in both; at most a few seconds per case | not rerun |
+| `python jis/scripts/six_row_excess8_sat.py W A 7200` and `... W B 7200`, for W = 8 to 14 | `verify_narrow.py`, `six_row_structured_sat.py` | `six_row_excess8_w{W}_{A,B}.json` | all 115 cases UNSAT in both at widths 9 to 11, at most a few seconds per case | not rerun |
 | `python jis/scripts/six_row_excess8_family.py` | `verify_narrow.py`, `solver/brute.py` | `six_row_excess8_family.json` | | about 1 min |
 | `python jis/scripts/six_row_excess8_brute.py OUT w12 w13 w14 result files` | `solver/brute.py` | `six_row_excess8_brute.json` | | under 1 min |
 | `python jis/scripts/six_row_excess8_export_cnf.py OUT_DIR 9 10 11` | `six_row_excess8_sat.py` | the 345 CNF files and `six8_manifest.json`, certified in `six_row_excess8_certificates.json` | | |
 
 Width 8 is the calibration (all 115 cases UNSAT, f(6,8) = 15), and width 15 in case K is SAT, as it
-must be. Widths 12 to 14 stop at the first SAT case; the stored files are partial on purpose.
+must be. Widths 12 to 14 stop at the first SAT case, so their stored files are partial on purpose.
 
 ### R11b. Seven rows (Theorem "seven rows")
 
 | Command | Inputs | Evidence | Stored time | Rerun |
 |---|---|---|---|---|
-| `python jis/scripts/seven_row_sat.py W A TRIPLE 14400` (W = 24, 25, 26, 27, 28; TRIPLE = 246, 246, 246, 147, 246) | `six_row_structured_sat.py` | `seven_row_sat_w{W}_A_p{TRIPLE}.json` | | not rerun |
+| `python jis/scripts/seven_row_sat.py W A TRIPLE 14400` (W = 24, 25, 26, 27, 28 with TRIPLE = 246, 246, 246, 147, 246) | `six_row_structured_sat.py` | `seven_row_sat_w{W}_A_p{TRIPLE}.json` | | not rerun |
 | `python jis/scripts/seven_row_witness_brute.py` | the three files above, `solver/brute.py` | `seven_row_witness_brute.json` | about 4 min | |
 
 ### R12. LRAT certificates
 
 f(5,6) < 12, f(5,7) < 13, f(6,6) < 13, f(6,7) < 14, f(6,8) < 16, f(7,7) < 15, f(7,8) < 17, and the six-row instances of
 Theorem "six rows" for widths 8 to 14 with m+9 points, and the 345 instances with m+8 points for
-widths 9 to 11 (`six_row_excess8_certificates.json`, same pipeline, one CNF generator). The sources, the commands and the faithfulness argument
-are in `jis/unsat/README.md`. The paper proves the faithfulness of the encodings in Section 10
-(Lemma "faithful encodings"). The 394 proofs (28.6 GB as text LRAT) are not in the repository.
-Their SHA-256 are in the evidence file.
+widths 9 to 11 (`six_row_excess8_certificates.json`, same pipeline, 1 CNF generator). The sources, the commands and the faithfulness argument
+are in `jis/unsat/README.md`, and the faithfulness of the encodings is proved in Section "Computations and verification" of `jis/pemmasani.tex`
+(Lemma "faithful encodings"). The 394 proofs (28.6 GB as text LRAT) are not in the repository,
+and their SHA-256 are in the evidence file.
 
 | Command | Evidence | Stored time | Rerun |
 |---|---|---|---|
-| `python -B jis/scripts/unsat_export_cnf.py WORK/cnf --parts` | `unsat/cell_*.cnf`, `unsat/six_w*_p*.cnf.gz`, `unsat/splits.json` (copied by `collect.py`) | not stored | 240.9 s invocation on 2026-10-19 with the 5 x 6 and 5 x 7 instances added, all 395 earlier files equal |
+| `python -B jis/scripts/unsat_export_cnf.py WORK/cnf --parts` | `unsat/cell_*.cnf`, `unsat/six_w*_p*.cnf.gz`, `unsat/splits.json` (copied by `collect.py`) | not stored | 240.9 s invocation, and all 395 files other than the 5 x 6 and 5 x 7 instances equal |
 | `python -B jis/scripts/unsat_cnf_crosscheck.py WORK/cnf WORK/crosscheck.json` | `second_generator_identical` and `split.covering_checked_by_second_generator` in `unsat_certificates.json` | not stored | 77 of 77 base instances agree |
-| `python -B jis/unsat/pipeline.py NAMES` (CaDiCaL 2.1.2, `lrat-check`, Lean `LRAT.check`), then `python -B jis/unsat/collect.py` | `unsat_certificates.json` | `solver.seconds` and the two checker times of each instance or part. 6 x 6 at 13 solved in 4.5 s and checked in 1.2 s and 1.8 s | not rerun |
+| `python -B jis/unsat/pipeline.py NAMES` (CaDiCaL 2.1.2, `lrat-check`, Lean `LRAT.check`), then `python -B jis/unsat/collect.py` | `unsat_certificates.json` | `solver.seconds` and the 2 checker times of each instance or part. 6 x 6 at 13 solved in 4.5 s and checked in 1.2 s and 1.8 s | not rerun |
 
 ## Batch drivers and solver deadlines
 
@@ -243,8 +242,8 @@ code. The command
 `python jis/scripts/batch_log_check.py jis/data/cells_check/sat_jobs.json jis/data/cells_check/sat_jobs_satcases.json jis/data/cells_check/ssat_jobs.json`
 compares each stored result with the last line of its child log (the `*.json.log` files next to
 the results in `jis/data/cells_check`, which are committed), which the batch opened fresh for
-that child. On 2026-10-17 all 87 SAT and UNSAT results matched the result line of their own child
-log. The one other job is the unresolved one killed at the cap, with an empty log.
+that child. All 87 SAT and UNSAT results match the result line of their own child log, and the
+1 other job is the unresolved one killed at the cap, with an empty log.
 
 `Solver.interrupt()` does not stop CaDiCaL inside pysat (`solver_interrupt_check.py`, with the
 result `jis/data/cells_check/solver_interrupt_check.json`). So `small_cells_sat.py`,
@@ -257,17 +256,16 @@ a backend that fails raises an error instead of returning a status. The tests in
 scripts `five_row_enum_points.py` and `five_row_enum_structured.py` test their wall-clock limit
 only between solver calls, so a single call there is not bounded.
 
-## Fresh-environment check of 2026-10-17
+## Fresh-environment check
 
 We made a fresh copy of the committed folder with `git archive HEAD`, added these scripts, made a
 new virtual environment with `python -m venv` and `pip install -r requirements.txt` on Python
 3.14.3, and ran the commands that have a rerun time above. Each regenerated file was compared with
 the committed one after dropping the fields that record times, dates, versions and paths. Every
-compared file was equal, with two kinds of difference, in four files, that change no result.
+compared file was equal except for 2 kinds of difference, in 4 files, that change no result.
 
 - `cells_witness_check.json`. The committed file and the rerun both check 12 stored small-grid
-  files and find no problem. (An earlier committed version covered 10, from before
-  `small_cells_sat_6x6.json` and `small_cells_sat_5x7_b12.json` were stored. It was regenerated.)
+  files and find no problem.
 - `table_counts/sat_5x6_11.json`, `table_counts/sat2_5x7_12.json` and
   `table_counts/search_5x6_11.json`. The committed files were written before the scripts recorded
   `models_sha256` and `first_column`, and they list the first models in another order. The counts
@@ -284,7 +282,7 @@ The long searches were not rerun.
 `evidence_manifest.py` checks the hashes below and `batch_log_check.py` the batch logs. `unsat_export_cnf.py` and `unsat_cnf_crosscheck.py` write and cross-check the CNF files of R12, and
 `jis/unsat/` holds the rest of the certificate sources. The
 `verify21_*` scripts and `five_row_w21_compare.py` recheck an earlier five-row witness of width
-21, which the paper no longer needs, since the width-8 blackout covers every width from 8 on.
+21, which the paper does not need, since the width-8 blackout covers every width from 8 on.
 `make_jis_single_file.py` builds `pemmasani_jis.tex`.
 
 ## Evidence hashes
