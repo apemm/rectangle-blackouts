@@ -123,6 +123,12 @@ I.~D. Shkredov and J.~Solymosi.
 \newblock Tilted corners in integer grids.
 \newblock {\em Integers}, 21A:Paper A20, 2021.
 
+\bibitem{tenenbaum2015}
+G.~Tenenbaum.
+\newblock {\em Introduction to Analytic and Probabilistic Number Theory},
+  volume 163 of {\em Graduate Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 3rd edition, 2015.
+
 \bibitem{wetzler2014}
 N.~Wetzler, M.~J.~H. Heule, and W.~A. Hunt, Jr.
 \newblock {DRAT-trim}: efficient checking and trimming using expressive clausal

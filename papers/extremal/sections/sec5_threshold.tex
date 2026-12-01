@@ -581,9 +581,14 @@ the bounds that the placement of a class uses for them.}
 If 2 points of an obstruction lie in the 2 sea rows, their difference is a sea factor
 $\pm(g-1)$. The next lemma shows that this is rare. The sea rows that we use are $g=h$ for
 even $h$, and $g=h-1$ and $g=h-3$ for odd $h\ge9$ (Appendix~\ref{sec:appendix}). So from
-now on $h-g\le3$, and $h\ge9$ if $g<h$, so that $g\ge6$ in the second case. The first
-condition keeps the rows that Lemma~\ref{lem:seafactor} produces at most $7$ and the number
-of row sums there at most $3$, and $g\ge6$ means that the rows $2$ to $4$ are not sea rows.
+now on we assume
+\begin{equation}\tag{S}\label{eq:S}
+ h-g\le3,\qquad\text{and}\qquad h\ge9\ \text{ if } g<h,
+\end{equation}
+so that $g\ge6$ in the second case. The first condition keeps the rows that
+Lemma~\ref{lem:seafactor} produces at most $7$ and the number of row sums there at most $3$,
+and $g\ge6$ means that the rows $2$ to $4$ are not sea rows. Lemmas~\ref{lem:private}
+and~\ref{lem:classes} and the definition of normal edges below use~\eqref{eq:S}.
 
 \begin{lemma}[sea factors]\label{lem:seafactor}
 Let $Q$ be a corner triple or a mixed quadruple of the strip whose points lie in rows
@@ -644,7 +649,7 @@ in particular $\tau_0(F_1)\le\pi(F_1,F_1)<u(e)$. Since $\pi(x,y)\le\tmax(h)\le2h
 $|x|,|y|\le h$, we have $u(e)\le1+38^2\cdot2h\le2^{12}h$.
 
 \begin{lemma}[private count]\label{lem:private}
-For every normal edge $e$ we have $|A_e|\le2^{15}\,u(e)$.
+Assume~\eqref{eq:S}. For every normal edge $e$ we have $|A_e|\le2^{15}\,u(e)$.
 \end{lemma}
 
 \begin{proof}
@@ -680,6 +685,10 @@ the $38^2$ ordered pairs gives
 $\sum_eu(e)^2\le(1+38^2)(h^2+38^2\cdot2h^2\lambda_h^{15})\le c_5h^2\lambda_h^{15}$.
 \end{proof}
 
+We have not tried to optimize the exponent $15$. It comes from the bound of
+$\pi(F_1,F_2)^2$ by fourth powers of $\tau$, since the mean of $\tau^4$ up to $x$ is of
+order $(\log x)^{15}$~\cite{tenenbaum2015}.
+
 Why classes? The condition of Lemma~\ref{lem:local} for an edge $e$ contains the sum over
 the partners $f$ of $|A_e||A_f|/N$. If edges of very different weights shared an interval,
 the heaviest would set $N$ for all of them. In a class all weights agree up to a factor
@@ -696,8 +705,8 @@ and
 \end{equation}
 
 \begin{lemma}[placement of a class]\label{lem:classes}
-There is an absolute constant $c_2$ with the following property. Let $\mathcal C_w$ be a
-class of a set of normal edges, and let
+There is an absolute constant $c_2$ with the following property. Assume~\eqref{eq:S}, let
+$\mathcal C_w$ be a class of a set of normal edges, and let
 $N\ge c_2\,(w^2\nu_w+h^2\lambda_h^3)$ be an integer. Then there are columns
 $X_e\in\{1,\dots,N\}$ for $e\in\mathcal C_w$ such that $(X_e)_{e\in L}$ is not bad for any
 $L\subseteq\mathcal C_w$ with $2\le|L|\le4$.
@@ -720,9 +729,24 @@ most $2\tau_0((c-c')^2)\le2\tau_0(c-c')^2$ for each of the 4 choices of $c\in e$
 $c'\in f$, by Lemma~\ref{lem:divisor}. We sum over all parity edges $f$, and
 Lemma~\ref{lem:formsum} gives at most $16h^2\lambda_h^3\le c_*N/c_2$.
 
-For (G3), fix the size $|L|\in\{2,3,4\}$ and a list of types for the edge $e$ and its
-$|L|-1$ partners. We sum $\gamma_T$ over the partners in $\mathcal C_w$ and treat the terms
-of~\eqref{eq:gT} separately. By Lemma~\ref{lem:seafactor}(c), the term $4\pi(t,t)$ is
+For (G3) we first reduce the sum over the sets $L$ to sums over tuples of partners. Let
+$k=|L|-1\in\{1,2,3\}$. A \emph{template} for $k$ is a list of types in which the edges are
+replaced by the symbols $0,1,\dots,k$, so that each point has the type $1$, $g$, or
+$(i,\text{odd})$ or $(i,\text{even})$ for a symbol $i$, and every symbol occurs. Given a
+template $\sigma$ and distinct partners $f_1,\dots,f_k\in\mathcal C_w\setminus\{e\}$, write
+$\sigma(e,f_1,\dots,f_k)$ for the list of types in which the symbol $0$ is replaced by $e$,
+the symbol $i$ by $f_i$, and odd and even by the odd and the even row of the edge. Every pair
+of a set $L\ni e$ and a list of types $T$ in (G3) arises in this way, since we can number
+the partners in the order in which they first occur in $T$. There are at most
+$10^3+10^4$ templates for each $k$, so
+\[
+ \sum_{L\ni e}\ \sum_T\gamma_T\,N^{-(|L|-1)}\le\sum_{k=1}^3\ \sum_\sigma\ N^{-k}
+ \sum_{f_1,\dots,f_k}\gamma_{\sigma(e,f_1,\dots,f_k)},
+\]
+where $\sigma$ runs over the templates for $k$ and $(f_1,\dots,f_k)$ over the tuples of
+distinct edges of $\mathcal C_w\setminus\{e\}$. Hence it suffices to show that for each $k$
+and each template the inner sum, divided by $N^k$, is at most $c_*/c_2$. Fix $k$ and
+$\sigma$, write $|L|=k+1$, and treat the terms of~\eqref{eq:gT} separately. By Lemma~\ref{lem:seafactor}(c), the term $4\pi(t,t)$ is
 nonzero only if $t$ is not a sea factor. By Table~\ref{tab:factors} each factor is private
 to $e$, contains a row of a partner, or is a sea factor, so the following 4 cases cover
 every term.
