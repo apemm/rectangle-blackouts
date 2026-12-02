@@ -1,8 +1,11 @@
 \section{Introduction}\label{sec:intro}
 
-Suppose we black out out some points of an $h\times m$ grid, and call the remaining unblacked points white. Then, someone
-chooses a rectangle with corners corresponding to points on the grid and tells us which of
-its corners are white. That is, a corner on a blacked out grid point is hidden, and note that rectangles can be tilted. How many points can we black out if this must always determine the rectangle? We call a blackout \emph{valid} if every possible rectangle can be distinctly identified
+Suppose we black out some points of an $h\times m$ grid, and call the remaining points
+white. Then someone chooses a rectangle with its corners at grid points, possibly a tilted
+one, and tells us which of its corners are white, so a corner at a black point is hidden.
+We call this set of white corners the \emph{presentation} of the rectangle. How many points
+can we black out if the presentation must always determine the rectangle? We call a
+blackout \emph{valid} if every rectangle can be identified from its presentation
 (Definition~\ref{def:valid}), and we write $f(h,m)$ for the largest size of a valid
 blackout. Figure~\ref{fig:game} shows one round. The problem is due to
 Kagey~\cite{kagey001}, and sequence \seqnum{A397315} of the OEIS~\cite{oeis} records the
@@ -117,8 +120,8 @@ the red rectangle, and (d) its white corners.}
 \label{fig:game}
 \end{figure}
 
-Two rectangles have identical presentation only when no white point is a corner of just one of
-them (Lemma~\ref{lem:diff}). Hence, a blackout is valid if and only if its white points form a test
+Two rectangles have the same presentation if and only if no white point is a corner of just
+one of them (Lemma~\ref{lem:diff}). Hence a blackout is valid if and only if its white points form a test
 cover for the lattice rectangles in the sense of~\cite{deBontridder2003}, where each point
 is a test that separates 2 rectangles if it is a corner of just one of them. Then
 $hm-f(h,m)$ is the least size of such a cover. Identifying
