@@ -6,6 +6,8 @@ before the rectangle. This is Problem 1 of Peter Kagey's list (peterkagey.com/pr
 
 `GUIDE.md` says where each part of the repository lives and which paper uses it.
 
+The releases are archived on Zenodo under DOI [10.5281/zenodo.24743151](https://doi.org/10.5281/zenodo.24743151), which always resolves to the latest version.
+
 ## Papers
 
 The results are proved in the two manuscripts in `papers/`.

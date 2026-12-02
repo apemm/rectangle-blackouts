@@ -104,7 +104,8 @@ S.~Neuwirth.
 \bibitem{repo}
 A.~Pemmasani.
 \newblock rectangle-blackouts, code and data for this paper.
-\newblock \url{https://github.com/apemm/rectangle-blackouts}, 2026.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24743151}, release v1.0.0
+  of \url{https://github.com/apemm/rectangle-blackouts}, 2026.
 
 \bibitem{supp}
 A.~Pemmasani.
