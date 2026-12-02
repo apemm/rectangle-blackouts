@@ -148,7 +148,10 @@ def check_five_by_five():
 
 
 def check_game_witnesses():
-    """Second check of the staircase-plus-one blackouts stored in game/game.js (n+m points)."""
+    """Second check of the blackouts stored in game/game.js.
+
+    Each has the size that game.js claims for its grid, which is the COMPUTED or BEST value when
+    there is one and n+m otherwise."""
     import os
     import re
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'game', 'game.js')
@@ -157,13 +160,18 @@ def check_game_witnesses():
     src = open(path).read()
     start = src.index('var WITNESS = {')
     block = src[start:src.index('};', start)]
+    claimed = {}
+    for name in ('COMPUTED', 'BEST'):
+        s0 = src.index('var %s = {' % name)
+        for k, v in re.findall(r"'(\d+x\d+)': (\d+)", src[s0:src.index('};', s0)]):
+            claimed[k] = int(v)
     checked = []
     for key, body in re.findall(r"'(\d+x\d+)': \[([^\]]*)\]", block):
         rows, cols = map(int, key.split('x'))
         picture = re.findall(r"'([.#]+)'", body)
         assert len(picture) == rows and all(len(r) == cols for r in picture)
         black = mask([(x, y) for y in range(rows) for x in range(cols) if picture[y][x] == '#'], cols)
-        assert black.bit_count() == rows + cols, key
+        assert black.bit_count() == claimed.get(key, rows + cols), key
         assert collision(rectangles(rows, cols), black) is None, key
         checked.append(key)
     return checked
@@ -223,8 +231,8 @@ def main():
     print('PASS: row 1 plus column 1 (n+m-1 points) is valid on every grid up to 10x10.')
     checked = check_game_witnesses()
     if checked:
-        print(f'PASS: the {len(checked)} blackouts of n+m points stored in game/game.js '
-              f'({checked[0]} to {checked[-1]}) are valid.')
+        print(f'PASS: the {len(checked)} blackouts stored in game/game.js '
+              f'({checked[0]} to {checked[-1]}) are valid and have the sizes the page claims.')
     print('All narrow-grid checks passed. The general-width claims use the accompanying proofs.')
 
 

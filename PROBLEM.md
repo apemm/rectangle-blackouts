@@ -34,10 +34,11 @@ Both implementations are written from these conventions.
   C6 has at most 10 edges. The 8 optima (one D4 orbit) come from a computation.
 - The maximum blackout is at most m + floor(n^2/4) for m >= 3, and the transposed bound holds when
   n >= 3. The row-column incidence graph has no C4 or C6, so Mantel's theorem gives the bound.
-- The proofs are in `jis/pemmasani.tex` (the paper), and the checks are in `verify_narrow.py` and
-  `jis/scripts`.
+- The proofs are in the 2 papers in `papers/extremal` and `papers/enumeration`, and the earlier
+  combined manuscript is `jis/pemmasani.tex`. The checks are in `verify_narrow.py`,
+  `papers/extremal/scripts` and `jis/scripts`.
 - Excess 1 is refuted, since f(5,8) = 14 > 5+8, and f(6,8) = 15.
 - Six rows are solved at every width. On 7 rows, f(7,m) = m+12 for m >= 21.
-- The general theorem (paper, Section 8) gives f(h,m) = m + floor(h^2/4) for every h >= 3 and all
+- The explicit construction (Section 4 of the extremal paper) gives f(h,m) = m + floor(h^2/4) for every h >= 3 and all
   large m.
 - Still open are the least such width, the count of optima beyond 4 rows, and the growth of f(n,n).

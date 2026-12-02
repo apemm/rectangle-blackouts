@@ -51,7 +51,8 @@ Mathlib `v4.33.1` (Lean `v4.33.1`). All files compile with no `sorry`, no `axiom
   - `Problem001/GeneralLocal.lean` and `Problem001/GeneralTheorem.lean` (proof): the general
     theorem of Section "Every height at large widths" (Theorem "large widths"), `f(h,m) = m + ⌊h²/4⌋` for every `h ≥ 3` and every
     `m ≥ M_h = q_h + (q_h - 1)(2W_h + 1)` (`fval_general`, with the bound in
-    `general_theorem`). The lower bound is the Proposition on alternating boundary seas
+    `general_theorem`). This threshold is weaker than the one in the extremal paper, which
+    places the doubles `W_h + 1` columns apart. The lower bound is the Proposition on alternating boundary seas
     (`AltHyp.alt_sea`), which says that for any triangle-free graph on the rows with `q` distinct
     edges and doubles at least `2W_h + 2` columns apart, the blackout is valid and has `m + q`
     points. It is applied to `K_{⌊h/2⌋,⌈h/2⌉}`. `GeneralLocal.lean` holds the case analysis near

@@ -8,7 +8,7 @@ Files larger than 2 MB are stored gzipped (`name.json.gz`), so unzip them with
 writes the uncompressed files again.
 
 The folder `four_row_machines` holds the 3 four-row machines, one for each pair set, which
-`scripts/four_row_machines.py` reads. The folder `three_row_reference` holds the three-row transfer
+`../scripts/four_row_machines.py` reads. The folder `three_row_reference` holds the three-row transfer
 matrix, its recurrence and counts, the class generating functions and the window tables that
 `three_row_closed_form`, `three_row_closed_form_check`, `three_row_formula_check` and
 `three_row_orbits` compare against.

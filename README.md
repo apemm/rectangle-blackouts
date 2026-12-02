@@ -4,13 +4,15 @@ Black out as many points of an h x m grid as possible so that every rectangle wi
 points (tilted ones included) is still determined by its visible corners. The blackout is chosen
 before the rectangle. This is Problem 1 of Peter Kagey's list (peterkagey.com/problems/001).
 
+`GUIDE.md` says where each part of the repository lives and which paper uses it.
+
 ## Papers
 
 The results are proved in the two manuscripts in `papers/`.
 
 - `papers/extremal/blackouts_extremal.pdf` is "The maximum size of a blackout that keeps every
   lattice rectangle identifiable". It proves the row bound, the threshold theorem, the explicit
-  construction, the values for small heights and the bounds for square grids. The source is
+  construction, the values for small heights and the upper bound for square grids. The source is
   `blackouts_extremal.tex` with `sections/`, and the supplement is `supplement.pdf`.
 - `papers/enumeration/blackouts_enumeration.pdf` is "Counting the Maximum Blackouts That Keep Every
   Lattice Rectangle Identifiable". It counts the optima on 2, 3 and 4 rows, gives the five-row
@@ -51,8 +53,9 @@ of maximum blackouts, q_h = floor(h^2/4), and W_h = 1 + floor((h-1)^2/4). Result
 - Every width: f(h,m) >= m + min(q_h, floor(m / (C' tau*(h)^2))).
 - Small cells (computer): f(6,6) = 12, f(6,7) = 13, f(7,7) = 14, f(6,8) = 15, f(7,8) = 16. The guess
   f = h+m for both sides at least 4 fails at 5 x 8 and 6 x 8.
-- Square grids: f(n,n) < n^(4/3) + (2/3) n for n >= 3, and f(n,n) >= c n^(6/5) (1+ln n)^(-2/5)
-  for some c > 0.
+- Square grids: f(n,n) < n^(4/3) + (2/3) n for n >= 3 (extremal paper). The earlier manuscript
+  also proves f(n,n) >= c n^(6/5) (1+ln n)^(-2/5) for some c > 0 (`jis/sections/appC_square.tex`),
+  and neither of the 2 papers includes this lower bound.
 - A tilted lattice rectangle of height n has width at most floor(n^2/4) + 1 = A033638(n), with
   equality possible. This proves the conjecture in A338885 that its row n has largest entry
   A033638(n).

@@ -14,7 +14,7 @@ Here n is the smaller side and m the larger.
 
 - For n = 2 the maximum is m+1 (4 on 2 x 2), with m*2^(m-1) optima. Proved.
 - For n = 3 it is m+2. Proved.
-- For n = 4 it is 7 on 4 x 4, 8 on 4 x 5, and m+4 from m = 6 on. Proved.
+- For n = 4 it is m+4 from m = 6 on. Proved. By computer search it is 7 on 4 x 4 and 8 on 4 x 5.
 - By computer search, the maximum is 10 on 5 x 5 (8 optima, one orbit), 11 on 5 x 6, 12 on 5 x 7,
   and m+6 on 5 x m for m >= 8. On 6 rows it is 12, 13, 15, 16 and 17 for m = 6 to 10, and it is 14
   on 7 x 7 and 16 on 7 x 8 (18 optima).

@@ -31,7 +31,7 @@
     var f = { n: n, m: m, key: key, ways: WAYS[key] || 0, exact: true, proved: true };
     if (n === 2) { f.most = m === 2 ? 4 : m + 1; if (m > 2) f.ways = m * Math.pow(2, m - 1); }
     else if (n === 3) f.most = m + 2;
-    else if (n === 4) f.most = m === 4 ? 7 : m === 5 ? 8 : m + 4;
+    else if (n === 4) { f.most = m === 4 ? 7 : m === 5 ? 8 : m + 4; if (m < 6) f.proved = false; }
     else if (COMPUTED[key]) { f.most = COMPUTED[key]; f.proved = false; }
     else { f.exact = false; f.proved = false; f.most = BEST[key] || n + m; f.bound = m + Math.floor(n * n / 4); }
     return f;
