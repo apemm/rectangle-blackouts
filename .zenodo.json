@@ -1,0 +1,20 @@
+{
+  "title": "rectangle-blackouts: code, data and formal proofs for Problem 001 on rectangle blackouts",
+  "upload_type": "software",
+  "description": "<p>Code, data, SAT certificates and Lean proofs for 2 papers on Problem 001 of Peter Kagey. A blackout of an h x m grid is valid if every lattice rectangle, tilted or not, is determined by its corners that are not blacked out.</p><ul><li><em>The maximum size of a blackout that keeps every lattice rectangle identifiable</em> (papers/extremal)</li><li><em>Counting the maximum blackouts that keep every lattice rectangle identifiable</em> (papers/enumeration)</li></ul><p>GUIDE.md says where each part of the repository lives and which paper uses it.</p>",
+  "creators": [
+    {
+      "name": "Pemmasani, Arjun",
+      "affiliation": "Harvey Mudd College"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "combinatorics",
+    "lattice rectangles",
+    "extremal problems",
+    "integer sequences",
+    "SAT certificates",
+    "Lean"
+  ]
+}
