@@ -1,12 +1,9 @@
 \documentclass[12pt]{article}
 \usepackage{fullpage}
-\usepackage{combelow}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{booktabs}
-\usepackage{array}
-\usepackage{capt-of}
 \usepackage[shortlabels]{enumitem}
 \setlist[enumerate]{itemsep=1pt,topsep=3pt,parsep=0pt}
 \setlength{\emergencystretch}{2em}
@@ -55,19 +52,20 @@ USA\\
 \maketitle
 
 \begin{abstract}
-Suppose we black out points of an $h\times m$ grid so that every lattice
-rectangle, tilted or not, is still determined by its white corners. Kagey asked for the maximum
-number of black points, which is known for $h\le6$, and we count the blackouts
-that attain it. On $3$ rows we prove by hand a closed form for their number
-$a_3(m)$ and its rational generating function, so that
-$a_3(m)\sim\frac4{81}m^23^m$. This is the law $a_h(m)\sim c\,m^{q_h}\rho_h^m$
-with $q_h=\lfloor h^2/4\rfloor$, which we prove on $2$, $3$, and $4$ rows,
-with $\rho_2=2$, $\rho_3=3$, and $\rho_4=3.35199\ldots$, and we ask whether it
-holds for every height $h$. On $4$ rows we prove that the generating function
-is rational by a certificate, which checks a recurrence fitted to computed
-values on every state of the finite automata that accept these blackouts. Both
-proofs first reduce validity, a condition on all pairs of rectangles, to a test
-on a few consecutive columns, so that a transfer matrix counts the blackouts.
+Suppose we black out points of a grid with $h$ rows and $m$ columns so that
+every lattice rectangle, tilted or not, is still determined by its white corners.
+Kagey asked for the maximum number of black points, and we count the blackouts
+that attain it on $2$, $3$, and $4$ rows. On $3$ rows we prove a closed form for
+their number by hand, and it grows like $\frac4{81}m^23^m$. On $4$ rows we prove
+that the generating function is rational, with a certificate that checks a
+recurrence of order $420$ on every state of the finite automata that accept
+these blackouts, and the number grows like a constant times $m^4(3.35199\ldots)^m$.
+In each case the power of $m$ is the number of black points beyond the first in
+each column, added over the columns, and we ask whether this holds for every height. Both proofs first reduce
+validity, a condition on all pairs of rectangles, to a test on a few consecutive
+columns, so that a transfer matrix counts the blackouts. We also prove a
+conjecture of Kagey in the OEIS on the tilted rectangles that touch all $4$
+sides of a box.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -80,8 +78,9 @@ points is a \emph{valid blackout} (Definition~\ref{def:valid}), and
 Figure~\ref{fig:game} shows one round. Kagey~\cite{kagey001,kageyG4G14} asks for the maximum size $f(h,m)$ of a
 valid blackout. Put $q_h=\lfloor h^2/4\rfloor$. The companion
 paper~\cite{pemmasaniExtremal} proves that $f(h,m)\le m+q_h$ for $m\ge3$ and
-finds $f(h,m)$ for every $h\le6$, and we use from it only the statements of
-Theorem~\ref{thm:imports}, for $4$ and $5$ rows.
+finds $f(h,m)$ for every $h\le6$. We use from it this bound, the form of the
+blackouts that attain it, and a few values for small widths, which
+Theorem~\ref{thm:imports} collects.
 
 The valid blackouts that attain the maximum are the extremal objects of the
 problem. We call them \emph{maximum blackouts}, and we write $a_h(m)$ for
@@ -242,7 +241,10 @@ here as Theorem~\ref{thm:imports}, a valid blackout with $m+q_h$ points on
 $h\ge4$ rows has $q_h$ columns with $2$ black points and $1$ black point in
 every other column. These $q_h$ columns can be placed in about $m^{q_h}/q_h!$
 ways, and every other column has at most $h$ choices, which
-suggests~\eqref{eq:theme}. We ask whether it holds for every $h$
+suggests~\eqref{eq:theme}. Since the generating functions are rational, a growth
+of the form $m^k\rho^m$ follows as soon as $1$ pole has the smallest modulus, so
+the content of~\eqref{eq:theme} is the exponent $q_h=f(h,m)-m$, the number of
+black points beyond the first in each column, added over the columns. We ask whether it holds for every $h$
 (Section~\ref{sec:open}). The rest of the paper supports the $2$ theorems.
 Section~\ref{sec:strip} treats $2$ rows as a warm-up, and
 Section~\ref{sec:height} records that $\sum_ma_h(m)z^m$ is rational for every
@@ -277,17 +279,20 @@ holds for these vectors at one index, and since each vector is the transition
 matrix applied to the one before it, it holds at every later index.
 
 \paragraph{What is new.} In the transfer-matrix counts of independent sets and
-dominating sets cited above, the condition is local from the start. Here $2$
-steps come before the transfer matrix, and they are the new part of the
-method. We find the form of the maximum blackouts, in Section~\ref{sec:three}
-for $3$ rows and from the companion paper for $4$ rows, and we reduce validity
-to a test on windows (Lemma~\ref{lem:windows}, and
-Proposition~\ref{thm:hidden} with Lemma~\ref{lem:fourmemory}). The certificate
-on the states of the automata is a rigorous form of the standard method that
-guesses a recurrence from computed values and then proves
-it~\cite{kauers2011}. The value $f(3,m)=m+2$ was proved in Lean by the
-Omega Institute~\cite{trureturing2026}. Statements that rest on a computation are marked
-as computer-assisted, and Section~\ref{sec:verify} names the programs.
+dominating sets cited above, the condition is local from the start. Here it is
+not, and the new part of the method is the reduction that makes it local. We
+find the form of the maximum blackouts, in Section~\ref{sec:three} for $3$ rows
+and from the companion paper for $4$ rows, and we reduce validity to a test on
+windows (Lemma~\ref{lem:windows}, and Proposition~\ref{thm:hidden} with
+Lemma~\ref{lem:fourmemory}). After this reduction the certificate is the standard
+way to prove a recurrence that was guessed from computed
+values~\cite{kauers2011}, carried out on the states of the automata. The same
+window test also proves $f(4,m)=m+4$ for $m\ge6$ (Corollary~\ref{cor:fourvalue}).
+Along the way we prove a conjecture of Kagey in the OEIS entry \seqnum{A338885},
+that the widest box whose $4$ sides a tilted lattice rectangle can touch has width
+$q_n+1$ when its height is $n$ (Remark~\ref{cor:oeisconj}). Statements that rest on
+a computation are marked as computer-assisted, and Section~\ref{sec:verify} names
+the programs.
 Table~\ref{tab:values} lists $f(h,m)$ and $a_h(m)$ for $h\le5$, with their
 OEIS~\cite{oeis} entries.
 
@@ -1102,20 +1107,23 @@ $m+q_h$ points is axis-valid if and only if every column is a singleton or a
 double, the $q_h$ doubles have distinct row pairs, and these pairs are the edges
 of a complete bipartite graph on the rows with parts of sizes $\lfloor h/2\rfloor$
 and $\lceil h/2\rceil$.
-\item \textup{(Values.)} We have $f(2,m)=m+1$ and $f(3,m)=m+2$. We have
-$f(4,4)=7$, $f(4,5)=8$, and $f(4,m)=m+4$ for $m\ge6$. We have $f(5,5)=10$,
+\item \textup{(Values.)} We have $f(4,4)=7$ and $f(4,5)=8$. We have $f(5,5)=10$,
 $f(5,6)=11$, $f(5,7)=12$, and $f(5,m)=m+6$ for $m\ge8$.
 \end{enumerate}
 \end{theorem}
 
-In the companion paper the values $f(4,4)$, $f(4,5)$, $f(5,6)$, and $f(5,7)$
-rest on computer searches, and $f(5,m)=m+6$ rests on a finite check that is
-also verified in Lean. Proposition~\ref{thm:strip} and
-Corollary~\ref{cor:threevalue} prove (c) again for $2$ and $3$ rows, so we use
-only (b) and the values of (c) for $4$ and $5$ rows.
+Part (a) is the bound of Neuwirth~\cite{neuwirth2001} in the language of
+blackouts, and the companion paper proves (a) and (b) by hand in its main text.
+It proves (c) in its supplement, where the values other than $f(5,m)=m+6$ rest
+on computer searches. We use (c) only for the small widths in
+Table~\ref{tab:values} and for $5$ rows in Remark~\ref{rem:five}. The result on
+$4$ rows needs only (a) and (b), and Corollary~\ref{cor:fourvalue} below proves
+$f(4,m)=m+4$ for $m\ge6$ with the automata of this section.
 
-Let $m\ge6$. Then $f(4,m)=m+4=m+q_4$ by (c), so every maximum blackout is an axis-valid
-blackout with $m+q_4$ points, and (b) describes it. It has $4$ doubles and
+Let $m\ge6$. By (a) a valid blackout of the $4\times m$ grid has at most
+$m+4=m+q_4$ points, and by Corollary~\ref{cor:fourvalue} this number is attained.
+So every maximum blackout is an axis-valid blackout with $m+q_4$ points, and (b)
+describes it. It has $4$ doubles and
 $m-4$ singletons, and the row pairs of the doubles are the $4$ edges of a
 $4$-cycle on the rows. There are $3$ such cycles, one for each of the
 bipartitions $\{1,2\}\mid\{3,4\}$, $\{1,3\}\mid\{2,4\}$, and
@@ -1171,7 +1179,7 @@ corners. And $2$ tilted rectangles with the same nonempty presentation share a
 white corner and have span at most $3$, so both lie in $7$ consecutive columns.
 
 \begin{lemma}[$6$ columns of memory]\label{lem:fourmemory}
-Let $m\ge6$. A cycle word of length $m$ is a maximum blackout if and only if
+Let $m\ge6$. A cycle word of length $m$ is valid if and only if
 \begin{enumerate}[(i)]
 \item no tilted rectangle is hidden,
 \item no tilted rectangle that shows $1$ or $2$ corners has a rival in the sense
@@ -1182,7 +1190,7 @@ the same presentation.
 \end{lemma}
 
 \begin{proof}
-A maximum blackout is valid, so (ii) and (iii) hold, and (i) holds by
+If the cycle word is valid, then (ii) and (iii) hold, and (i) holds by
 Proposition~\ref{thm:hidden}. Conversely, let a cycle word satisfy (i)
 to (iii), and suppose that $2$ distinct rectangles have the same presentation
 $Z$. They are not both axis-aligned, since a cycle word is axis-valid. If $Z$
@@ -1191,8 +1199,7 @@ So $Z$ is not empty, and $|Z|\le2$ by Lemma~\ref{lem:threecorners}. If one
 rectangle is axis-aligned, it is a rival of $Z$, which contradicts (ii). If
 both are tilted, choose a column $x$ that meets $Z$. Both rectangles have a
 corner in column $x$ and span at most $3$, so they lie in the columns $x-3$ to
-$x+3$, which contradicts (iii). Hence the cycle word is valid. It has $m+4$
-points, so it is a maximum blackout.
+$x+3$, which contradicts (iii). Hence the cycle word is valid.
 \end{proof}
 
 \begin{proposition}[the automaton]\label{prop:fourautomaton}
@@ -1210,8 +1217,8 @@ $vt$ that has a corner in the new column
 \end{enumerate}
 Otherwise it moves to the state given by $vt$ and $F'\cup(\{t\}\cap F)$. A word
 is accepted if it is read to the end without rejection and the final state has
-$F'=F$. For each $m\ge6$, the accepted words of length $m$ are exactly the maximum blackouts
-of the $4\times m$ grid with pair set $F$.
+$F'=F$. For each $m\ge6$, the accepted words of length $m$ are exactly the valid cycle
+words of length $m$ with pair set $F$.
 \end{proposition}
 
 \begin{proof}
@@ -1221,10 +1228,37 @@ column is read, it lies in the last $4$ letters of $vt$, and it is tested for
 (1) and (2). Two tilted rectangles in $7$ consecutive columns both lie in $vt$
 when the later of their last columns is read, and they are compared in (3). So
 an accepted word of length $m\ge6$ satisfies the conditions of
-Lemma~\ref{lem:fourmemory} and is a maximum blackout. Conversely, a maximum blackout with pair
-set $F$ is a cycle word, so no double is read twice and the final state has
+Lemma~\ref{lem:fourmemory} and is valid. Conversely, a valid cycle word with pair
+set $F$ has each double of $F$ once, so no double is read twice and the final state has
 $F'=F$. It satisfies the conditions of Lemma~\ref{lem:fourmemory}, so no step
 rejects.
+\end{proof}
+
+The automata also give the value of $f(4,m)$, since one valid cycle word of each
+length is enough.
+
+\begin{corollary}[$4$ rows, computer-assisted]\label{cor:fourvalue}
+For every $m\ge6$ we have $f(4,m)=m+4$. So for $m\ge6$ the maximum blackouts of the
+$4\times m$ grid are the valid cycle words, and $a_4(m)$ is the number of words of
+length $m$ that the $3$ automata $\mathcal A_F$ accept.
+\end{corollary}
+
+\begin{proof}
+The upper bound is (a) of Theorem~\ref{thm:imports}. For the lower bound let $S_m$
+be the cycle word
+\[
+\{3,4\}\,\{1,3\}\,\{1\}^{m-4}\,\{1,2\}\,\{2,4\},
+\]
+whose pair set $F$ is the $4$-cycle of the bipartition $\{1,4\}\mid\{2,3\}$. It has
+$m+4$ points. A test against Definition~\ref{def:valid} shows that $S_m$ is valid
+for $6\le m\le11$, so $\mathcal A_F$ accepts these words by
+Proposition~\ref{prop:fourautomaton}. Let $m\ge11$. After the first $8$ letters of
+$S_m$ the automaton is in the state $q=(\{1\}^6,\{\{3,4\},\{1,3\}\})$, whatever $m$
+is. Whether a step rejects depends only on the state and the letter. Reading
+$\{1\}$ in $q$ does not reject, as the run on $S_{11}$ shows, and it leads back to
+$q$. Reading $\{1,2\}\{2,4\}$ from $q$ does not reject and ends with $F'=F$, as the
+run on $S_{10}$ shows. So $\mathcal A_F$ accepts $S_m$, and $S_m$ is valid by
+Proposition~\ref{prop:fourautomaton}.
 \end{proof}
 
 \subsection{The generating function and the growth rate}
@@ -1436,7 +1470,9 @@ maximum blackouts from Definition~\ref{def:valid} for $m\le10$ and with a transf
 built from Table~\ref{tab:windows} for $m\le100$. For $4$ rows the
 ancillary script \nolinkurl{four_row_certificate.py} carries out the proof of
 Theorem~\ref{thm:fourgfexact} in about $5$ minutes, and it needs only the file
-\nolinkurl{four_row_gf.txt}. An earlier computation in the repository, with smaller
+\nolinkurl{four_row_gf.txt}. The ancillary script \nolinkurl{four_row_witness.py}
+tests the words $S_m$ of Corollary~\ref{cor:fourvalue} against
+Definition~\ref{def:valid} for $6\le m\le11$, in a few seconds. An earlier computation in the repository, with smaller
 machines that are checked to accept the same words as $\mathcal A_F$, gives
 the same counts for all $m\le1500$, the generating functions of the $3$ pair
 sets, and the isolation of the roots of $Q_4$. For $5$ rows the $2$ transfer
@@ -1471,7 +1507,9 @@ The counts of maximum blackouts of the $3\times m$ grid up to symmetry are
 
 \begin{enumerate}[(1),leftmargin=*]
 \item Is $a_h(m)\sim\gamma_h\,m^{q_h}\rho_h^m$ for every $h$, as it is for
-$2\le h\le4$?
+$2\le h\le4$? Since $\sum_ma_h(m)z^m$ is rational, the question is whether the
+exponent is $q_h$, which needs the poles of the smallest modulus to have order
+$q_h+1$.
 \item What is the rational generating function $\sum_m a_5(m)z^m$, and what is
 the growth rate of $a_5(m)$?
 \item Is the smallest entry in row $n$ of \seqnum{A338885} equal to
@@ -1703,16 +1741,10 @@ N.~J.~A. Sloane and {The OEIS Foundation Inc.}, The {O}n-{L}ine {E}ncyclopedia
 R.~P. Stanley, {\em Enumerative Combinatorics, Vol. 1}, Cambridge University
   Press, 2nd edition, 2012.
 
-\bibitem{trureturing2026}
-{The Omega Institute}, Prove the exact {T}hree-{R}ow blackout maximum, pull
-  request 8084, merged on 15 September 2026 into the branch \texttt{dev} as
-  commit \texttt{ace272f},
-  \url{https://github.com/the-omega-institute/trureturing/pull/8084}, 2026.
-
 \end{thebibliography}
 
 \noindent 2020 {\it Mathematics Subject Classification}: Primary 05A15; Secondary
-05A16, 05B30, 05B40, 05C35, 52C05, 68Q45, 68R15.
+05A16, 05C35, 52C05, 68Q45, 68R15.
 
 \noindent \emph{Keywords:} blackout, lattice rectangle, rational generating function,
 transfer matrix, finite automaton, regular language.

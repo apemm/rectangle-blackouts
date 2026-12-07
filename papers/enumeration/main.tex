@@ -1,12 +1,9 @@
 \documentclass[12pt]{article}
 \usepackage{fullpage}
-\usepackage{combelow}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{booktabs}
-\usepackage{array}
-\usepackage{capt-of}
 \usepackage[shortlabels]{enumitem}
 \setlist[enumerate]{itemsep=1pt,topsep=3pt,parsep=0pt}
 \setlength{\emergencystretch}{2em}
@@ -55,19 +52,20 @@ USA\\
 \maketitle
 
 \begin{abstract}
-Suppose we black out points of an $h\times m$ grid so that every lattice
-rectangle, tilted or not, is still determined by its white corners. Kagey asked for the maximum
-number of black points, which is known for $h\le6$, and we count the blackouts
-that attain it. On $3$ rows we prove by hand a closed form for their number
-$a_3(m)$ and its rational generating function, so that
-$a_3(m)\sim\frac4{81}m^23^m$. This is the law $a_h(m)\sim c\,m^{q_h}\rho_h^m$
-with $q_h=\lfloor h^2/4\rfloor$, which we prove on $2$, $3$, and $4$ rows,
-with $\rho_2=2$, $\rho_3=3$, and $\rho_4=3.35199\ldots$, and we ask whether it
-holds for every height $h$. On $4$ rows we prove that the generating function
-is rational by a certificate, which checks a recurrence fitted to computed
-values on every state of the finite automata that accept these blackouts. Both
-proofs first reduce validity, a condition on all pairs of rectangles, to a test
-on a few consecutive columns, so that a transfer matrix counts the blackouts.
+Suppose we black out points of a grid with $h$ rows and $m$ columns so that
+every lattice rectangle, tilted or not, is still determined by its white corners.
+Kagey asked for the maximum number of black points, and we count the blackouts
+that attain it on $2$, $3$, and $4$ rows. On $3$ rows we prove a closed form for
+their number by hand, and it grows like $\frac4{81}m^23^m$. On $4$ rows we prove
+that the generating function is rational, with a certificate that checks a
+recurrence of order $420$ on every state of the finite automata that accept
+these blackouts, and the number grows like a constant times $m^4(3.35199\ldots)^m$.
+In each case the power of $m$ is the number of black points beyond the first in
+each column, added over the columns, and we ask whether this holds for every height. Both proofs first reduce
+validity, a condition on all pairs of rectangles, to a test on a few consecutive
+columns, so that a transfer matrix counts the blackouts. We also prove a
+conjecture of Kagey in the OEIS on the tilted rectangles that touch all $4$
+sides of a box.
 \end{abstract}
 
 \input{sections/sec1_intro}
@@ -86,7 +84,7 @@ on a few consecutive columns, so that a transfer matrix counts the blackouts.
 \bibliography{enumeration}
 
 \noindent 2020 {\it Mathematics Subject Classification}: Primary 05A15; Secondary
-05A16, 05B30, 05B40, 05C35, 52C05, 68Q45, 68R15.
+05A16, 05C35, 52C05, 68Q45, 68R15.
 
 \noindent \emph{Keywords:} blackout, lattice rectangle, rational generating function,
 transfer matrix, finite automaton, regular language.

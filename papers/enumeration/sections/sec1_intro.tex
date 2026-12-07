@@ -8,8 +8,9 @@ points is a \emph{valid blackout} (Definition~\ref{def:valid}), and
 Figure~\ref{fig:game} shows one round. Kagey~\cite{kagey001,kageyG4G14} asks for the maximum size $f(h,m)$ of a
 valid blackout. Put $q_h=\lfloor h^2/4\rfloor$. The companion
 paper~\cite{pemmasaniExtremal} proves that $f(h,m)\le m+q_h$ for $m\ge3$ and
-finds $f(h,m)$ for every $h\le6$, and we use from it only the statements of
-Theorem~\ref{thm:imports}, for $4$ and $5$ rows.
+finds $f(h,m)$ for every $h\le6$. We use from it this bound, the form of the
+blackouts that attain it, and a few values for small widths, which
+Theorem~\ref{thm:imports} collects.
 
 The valid blackouts that attain the maximum are the extremal objects of the
 problem. We call them \emph{maximum blackouts}, and we write $a_h(m)$ for
@@ -73,7 +74,10 @@ here as Theorem~\ref{thm:imports}, a valid blackout with $m+q_h$ points on
 $h\ge4$ rows has $q_h$ columns with $2$ black points and $1$ black point in
 every other column. These $q_h$ columns can be placed in about $m^{q_h}/q_h!$
 ways, and every other column has at most $h$ choices, which
-suggests~\eqref{eq:theme}. We ask whether it holds for every $h$
+suggests~\eqref{eq:theme}. Since the generating functions are rational, a growth
+of the form $m^k\rho^m$ follows as soon as $1$ pole has the smallest modulus, so
+the content of~\eqref{eq:theme} is the exponent $q_h=f(h,m)-m$, the number of
+black points beyond the first in each column, added over the columns. We ask whether it holds for every $h$
 (Section~\ref{sec:open}). The rest of the paper supports the $2$ theorems.
 Section~\ref{sec:strip} treats $2$ rows as a warm-up, and
 Section~\ref{sec:height} records that $\sum_ma_h(m)z^m$ is rational for every
@@ -108,17 +112,20 @@ holds for these vectors at one index, and since each vector is the transition
 matrix applied to the one before it, it holds at every later index.
 
 \paragraph{What is new.} In the transfer-matrix counts of independent sets and
-dominating sets cited above, the condition is local from the start. Here $2$
-steps come before the transfer matrix, and they are the new part of the
-method. We find the form of the maximum blackouts, in Section~\ref{sec:three}
-for $3$ rows and from the companion paper for $4$ rows, and we reduce validity
-to a test on windows (Lemma~\ref{lem:windows}, and
-Proposition~\ref{thm:hidden} with Lemma~\ref{lem:fourmemory}). The certificate
-on the states of the automata is a rigorous form of the standard method that
-guesses a recurrence from computed values and then proves
-it~\cite{kauers2011}. The value $f(3,m)=m+2$ was proved in Lean by the
-Omega Institute~\cite{trureturing2026}. Statements that rest on a computation are marked
-as computer-assisted, and Section~\ref{sec:verify} names the programs.
+dominating sets cited above, the condition is local from the start. Here it is
+not, and the new part of the method is the reduction that makes it local. We
+find the form of the maximum blackouts, in Section~\ref{sec:three} for $3$ rows
+and from the companion paper for $4$ rows, and we reduce validity to a test on
+windows (Lemma~\ref{lem:windows}, and Proposition~\ref{thm:hidden} with
+Lemma~\ref{lem:fourmemory}). After this reduction the certificate is the standard
+way to prove a recurrence that was guessed from computed
+values~\cite{kauers2011}, carried out on the states of the automata. The same
+window test also proves $f(4,m)=m+4$ for $m\ge6$ (Corollary~\ref{cor:fourvalue}).
+Along the way we prove a conjecture of Kagey in the OEIS entry \seqnum{A338885},
+that the widest box whose $4$ sides a tilted lattice rectangle can touch has width
+$q_n+1$ when its height is $n$ (Remark~\ref{cor:oeisconj}). Statements that rest on
+a computation are marked as computer-assisted, and Section~\ref{sec:verify} names
+the programs.
 Table~\ref{tab:values} lists $f(h,m)$ and $a_h(m)$ for $h\le5$, with their
 OEIS~\cite{oeis} entries.
 

@@ -17,20 +17,23 @@ $m+q_h$ points is axis-valid if and only if every column is a singleton or a
 double, the $q_h$ doubles have distinct row pairs, and these pairs are the edges
 of a complete bipartite graph on the rows with parts of sizes $\lfloor h/2\rfloor$
 and $\lceil h/2\rceil$.
-\item \textup{(Values.)} We have $f(2,m)=m+1$ and $f(3,m)=m+2$. We have
-$f(4,4)=7$, $f(4,5)=8$, and $f(4,m)=m+4$ for $m\ge6$. We have $f(5,5)=10$,
+\item \textup{(Values.)} We have $f(4,4)=7$ and $f(4,5)=8$. We have $f(5,5)=10$,
 $f(5,6)=11$, $f(5,7)=12$, and $f(5,m)=m+6$ for $m\ge8$.
 \end{enumerate}
 \end{theorem}
 
-In the companion paper the values $f(4,4)$, $f(4,5)$, $f(5,6)$, and $f(5,7)$
-rest on computer searches, and $f(5,m)=m+6$ rests on a finite check that is
-also verified in Lean. Proposition~\ref{thm:strip} and
-Corollary~\ref{cor:threevalue} prove (c) again for $2$ and $3$ rows, so we use
-only (b) and the values of (c) for $4$ and $5$ rows.
+Part (a) is the bound of Neuwirth~\cite{neuwirth2001} in the language of
+blackouts, and the companion paper proves (a) and (b) by hand in its main text.
+It proves (c) in its supplement, where the values other than $f(5,m)=m+6$ rest
+on computer searches. We use (c) only for the small widths in
+Table~\ref{tab:values} and for $5$ rows in Remark~\ref{rem:five}. The result on
+$4$ rows needs only (a) and (b), and Corollary~\ref{cor:fourvalue} below proves
+$f(4,m)=m+4$ for $m\ge6$ with the automata of this section.
 
-Let $m\ge6$. Then $f(4,m)=m+4=m+q_4$ by (c), so every maximum blackout is an axis-valid
-blackout with $m+q_4$ points, and (b) describes it. It has $4$ doubles and
+Let $m\ge6$. By (a) a valid blackout of the $4\times m$ grid has at most
+$m+4=m+q_4$ points, and by Corollary~\ref{cor:fourvalue} this number is attained.
+So every maximum blackout is an axis-valid blackout with $m+q_4$ points, and (b)
+describes it. It has $4$ doubles and
 $m-4$ singletons, and the row pairs of the doubles are the $4$ edges of a
 $4$-cycle on the rows. There are $3$ such cycles, one for each of the
 bipartitions $\{1,2\}\mid\{3,4\}$, $\{1,3\}\mid\{2,4\}$, and
@@ -86,7 +89,7 @@ corners. And $2$ tilted rectangles with the same nonempty presentation share a
 white corner and have span at most $3$, so both lie in $7$ consecutive columns.
 
 \begin{lemma}[$6$ columns of memory]\label{lem:fourmemory}
-Let $m\ge6$. A cycle word of length $m$ is a maximum blackout if and only if
+Let $m\ge6$. A cycle word of length $m$ is valid if and only if
 \begin{enumerate}[(i)]
 \item no tilted rectangle is hidden,
 \item no tilted rectangle that shows $1$ or $2$ corners has a rival in the sense
@@ -97,7 +100,7 @@ the same presentation.
 \end{lemma}
 
 \begin{proof}
-A maximum blackout is valid, so (ii) and (iii) hold, and (i) holds by
+If the cycle word is valid, then (ii) and (iii) hold, and (i) holds by
 Proposition~\ref{thm:hidden}. Conversely, let a cycle word satisfy (i)
 to (iii), and suppose that $2$ distinct rectangles have the same presentation
 $Z$. They are not both axis-aligned, since a cycle word is axis-valid. If $Z$
@@ -106,8 +109,7 @@ So $Z$ is not empty, and $|Z|\le2$ by Lemma~\ref{lem:threecorners}. If one
 rectangle is axis-aligned, it is a rival of $Z$, which contradicts (ii). If
 both are tilted, choose a column $x$ that meets $Z$. Both rectangles have a
 corner in column $x$ and span at most $3$, so they lie in the columns $x-3$ to
-$x+3$, which contradicts (iii). Hence the cycle word is valid. It has $m+4$
-points, so it is a maximum blackout.
+$x+3$, which contradicts (iii). Hence the cycle word is valid.
 \end{proof}
 
 \begin{proposition}[the automaton]\label{prop:fourautomaton}
@@ -125,8 +127,8 @@ $vt$ that has a corner in the new column
 \end{enumerate}
 Otherwise it moves to the state given by $vt$ and $F'\cup(\{t\}\cap F)$. A word
 is accepted if it is read to the end without rejection and the final state has
-$F'=F$. For each $m\ge6$, the accepted words of length $m$ are exactly the maximum blackouts
-of the $4\times m$ grid with pair set $F$.
+$F'=F$. For each $m\ge6$, the accepted words of length $m$ are exactly the valid cycle
+words of length $m$ with pair set $F$.
 \end{proposition}
 
 \begin{proof}
@@ -136,10 +138,37 @@ column is read, it lies in the last $4$ letters of $vt$, and it is tested for
 (1) and (2). Two tilted rectangles in $7$ consecutive columns both lie in $vt$
 when the later of their last columns is read, and they are compared in (3). So
 an accepted word of length $m\ge6$ satisfies the conditions of
-Lemma~\ref{lem:fourmemory} and is a maximum blackout. Conversely, a maximum blackout with pair
-set $F$ is a cycle word, so no double is read twice and the final state has
+Lemma~\ref{lem:fourmemory} and is valid. Conversely, a valid cycle word with pair
+set $F$ has each double of $F$ once, so no double is read twice and the final state has
 $F'=F$. It satisfies the conditions of Lemma~\ref{lem:fourmemory}, so no step
 rejects.
+\end{proof}
+
+The automata also give the value of $f(4,m)$, since one valid cycle word of each
+length is enough.
+
+\begin{corollary}[$4$ rows, computer-assisted]\label{cor:fourvalue}
+For every $m\ge6$ we have $f(4,m)=m+4$. So for $m\ge6$ the maximum blackouts of the
+$4\times m$ grid are the valid cycle words, and $a_4(m)$ is the number of words of
+length $m$ that the $3$ automata $\mathcal A_F$ accept.
+\end{corollary}
+
+\begin{proof}
+The upper bound is (a) of Theorem~\ref{thm:imports}. For the lower bound let $S_m$
+be the cycle word
+\[
+\{3,4\}\,\{1,3\}\,\{1\}^{m-4}\,\{1,2\}\,\{2,4\},
+\]
+whose pair set $F$ is the $4$-cycle of the bipartition $\{1,4\}\mid\{2,3\}$. It has
+$m+4$ points. A test against Definition~\ref{def:valid} shows that $S_m$ is valid
+for $6\le m\le11$, so $\mathcal A_F$ accepts these words by
+Proposition~\ref{prop:fourautomaton}. Let $m\ge11$. After the first $8$ letters of
+$S_m$ the automaton is in the state $q=(\{1\}^6,\{\{3,4\},\{1,3\}\})$, whatever $m$
+is. Whether a step rejects depends only on the state and the letter. Reading
+$\{1\}$ in $q$ does not reject, as the run on $S_{11}$ shows, and it leads back to
+$q$. Reading $\{1,2\}\{2,4\}$ from $q$ does not reject and ends with $F'=F$, as the
+run on $S_{10}$ shows. So $\mathcal A_F$ accepts $S_m$, and $S_m$ is valid by
+Proposition~\ref{prop:fourautomaton}.
 \end{proof}
 
 \subsection{The generating function and the growth rate}

@@ -18,7 +18,8 @@ below 2^31
 Checks (1) to (3) are modular and prove nothing over the integers. The function exact()
 repeats (3) at K = 445 and the comparison with P modulo 48 primes below 2^31. Their
 product exceeds twice the largest possible absolute value of the integers involved, so
-by the Chinese remainder theorem these two statements hold over the integers. Usage:  py four_row_certificate.py [NMAX]   (default 1000)
+by the Chinese remainder theorem these two statements hold over the integers. Usage:  py four_row_certificate.py [NMAX] [OUT]   (NMAX defaults to 1000). The report
+is printed, and it is also written to the file OUT if OUT is given.
 """
 import json
 import os
@@ -254,8 +255,9 @@ def main():
             'a4_6_to_12': a[6:13]}
     report['exact'] = exact(machines, pnum, qden)
     report['seconds'] = round(time.time() - t0, 1)
-    with open(os.path.join(HERE, 'four_row_certificate.json'), 'w') as fh:
-        json.dump(report, fh, indent=1)
+    if len(sys.argv) > 2:
+        with open(sys.argv[2], 'w') as fh:
+            json.dump(report, fh, indent=1)
     print(json.dumps(report, indent=1))
 
 

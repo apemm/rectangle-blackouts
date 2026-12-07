@@ -43,7 +43,8 @@ The number of maximum blackouts on 2, 3 and 4 rows.
   build.
 - `anc/` holds the ancillary files. `four_row_certificate.py` proves the recurrence of order 420
   in about 5 minutes from `four_row_gf.txt`, which lists the numerator, the denominator and its
-  factors. `four_row_certificate.json` records a run.
+  factors. `four_row_certificate.json` records a run. `four_row_witness.py` checks the
+  blackouts that show f(4,m) = m+4 in Corollary "4 rows".
 - `jis.bst` is the bibliography style of the Journal of Integer Sequences.
 
 ## Evidence shared by both papers
