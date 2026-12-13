@@ -127,6 +127,18 @@ An arbitrary number of rounds is a different question. On a [legal singleton wor
 
 For a cutoff at a fixed positive fraction of \(h\), two arguments keep all rounds inside a set of subquadratic length. The [first](owner_stable_intervals.md) uses a count of distinct products under bounds on large groups and their first heights. The [second](owner_scale_selection.md) works for arbitrary heights and moduli if \(o(h\log\log h)\) second points can participate. With boundedly many moduli per target it permits \(o(h\log h)\) such points, which is [sharp in order on partial lists](owner_scale_examples.md). These are results about the distant owner projections. The bounds on the number of second points or on the moduli are additional hypotheses for the application to a leading component.
 
+## What happens at the two marked endpoints
+
+Write \(L_2=\log\log h\). The [small-divisor bound](owner_small_divisors.md) allows \(c hL_2\log L_2\) possible second points at a fixed fraction cutoff and gives a power saving for \(C hL_2\), for any fixed \(C\). The [matching example](owner_marked_second_example.md) uses unmarked first points and marked second points. It [extends to a legal singleton word](owner_second_extension.md). A [sieve on the old heights](owner_second_sieve.md) bounds the number of disagreements in the entire word by \(O(hL_2\log L_2)\), inside the present allowance for a leading component. The growth rule here keeps the radius-\(h\) neighborhood of a column losing a small fixed fraction of the rows.
+
+With the **first** point marked the [cluster construction](owner_marked_first_example.md) gives quadratic growth with only \(O(h)\) marks. Its [denser version](owner_marked_first_density.md) works for any fixed cutoff below \(h/2\) as a fraction of \(h\), even allowing the tested colors to be chosen locally. It uses a legal partial list. This does not address the smaller number of survivors required in the actual insertion problem.
+
+The [two contradictory projections](owner_first_exact.md) do reach the insertion cutoff. The [unedited quadratic example](owner_first_quadratic.md) is legal on the specified points but cannot extend to a full word. A [different construction](owner_first_lift.md) gives a **full legal periodic word** with a bounded number of row edits and \(O(h)\) disagreements per block. For all but \(O(h^{1-d})\) rows at the tested column, two projections make opposite demands on the same partner. Even when the old sites are sparse, preserving those particular sites can therefore defeat the local test. This does not prove a missing return or a failure of the counting conjecture.
+
+In the other direction, [the argument using the original target rows](owner_target_removal.md) gives simultaneous protection on repeated heights for boundedly many effective directions with the stated occupancy and separation hypotheses. At variable heights it uses arithmetic removal to put almost all the failed targets on a small set of lines. For an interior repeated row in the unedited cut, an obstruction under the direction and occupancy hypotheses needs two shifts just beyond opposite strip edges and a rational limiting relative height.
+
+The [comparison with occupied columns](owner_charge_occupancy.md) allows nearby retained points in the two-endpoint calculation and estimates summed loads under a sparsity hypothesis. It still needs control of the largest common loads, of changes forced by old triples and of the retained set in a leading component. The [finite tests](check_owner_scales.py) check local identities in these arguments.
+
 ## Checking the calculations
 
 Python 3.10 or later suffices for the following checks. The seven-row exclusion programs have their own dependencies and commands in [the seven-row proof](seven_row_completion.md).
@@ -139,6 +151,7 @@ python research/001/check_component_insertions.py
 python research/001/check_component_chains.py
 python research/001/check_projection_colors.py
 python research/001/check_owner_growth.py
+python research/001/check_owner_scales.py
 python research/001/check_periodic_collars.py
 python research/001/check_phase_costs.py
 python research/001/check_singleton_cost.py
