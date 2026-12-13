@@ -1,0 +1,98 @@
+# Sizes and counts for rectangle blackouts
+
+These notes use labeled boards and count all Euclidean rectangles, including tilted ones. They are research drafts. The [problem statement](../../PROBLEM.md) gives the rules. Run the examples below from the repository root. The exact cutoff used in these notes needs only the elementary chain construction, so the arguments are independent of the separate work on quadratic width.
+
+## The size and the exact count
+
+For \(4\le h\le m\), put \(q=\lfloor h^2/4\rfloor\). Let \(N_{h,k}(m)\) be the integer given by (2) and (3) of [the segment formula](segment_width.md). It is computed from connected families of local forbidden segment configurations with a fixed set of row pairs. A connected family fixing a span of \(d\) columns contributes a signed multiple of \(\max(0,m+1-d)\). Products come from its independent connected components. Thus all widths are covered by
+\[
+ f(h,m)= m+h-1+\sum_{s=h}^q
+     \left\lceil\frac{N_{h,m+s}(m)}{1+N_{h,m+s}(m)}\right\rceil ,
+ \qquad a_h(m)=N_{h,f(h,m)}(m).
+\]
+The attainable sizes are exactly the integers from zero to \(f\). Swap the dimensions when \(h>m\). For smaller dimensions see the elementary formulas in the [two-row](../../papers/enumeration/sections/sec3_two.tex) and [three-row](../../papers/enumeration/sections/sec4_three.tex) sections. With one row all points can be black and there is one optimum.
+
+This formula is exact, with a large computational cost. The [finite cutoff](segment_width.md#a-single-finite-table-for-all-widths-at-a-given-height) specifies how many coefficients suffice for every width at a given height. For computation see [segment_width.py](segment_width.py) and the [row-pair formula](row_pair_series.md). Beyond the finite cutoff the answer is \(m+q\).
+
+For seven rows the [finite exclusions and witnesses](seven_row_completion.md) give a much shorter formula
+\[
+    f(7,m)=m+6+\#\{b\in\{4,8,11,13,18,21\}:b\le m\}.
+\]
+The finite checks have replay code. The exclusions were obtained without separate proof logs. At width 13 every optimum needs a triple.
+
+For growing rectangles [axis transference](axis_transference.md) gives lower bounds on the size and a comparison with the axis-only optimum. The [count transfer](rectangular_count_transfer.md), [rectangular entropy calculation](rectangular_entropy.md) and [count above two points per column](above_two_per_column.md) give estimates for counts at prescribed sizes. In particular for fixed \(\delta>0\), \(h\le m\le h^{2-\delta}\), \(k=O(m)\),
+\[
+ \log N_{h,k}(m)= k\log h-(k-2m)_+\log Y+
+                        O(m\sqrt{1+\log Y}),\qquad Y=\max(1,m^2/h^3).
+\]
+In this regime the optimal size can exceed any fixed multiple of \(m\).
+
+## Squares and the next widths
+
+The [eight-square computation](square_eight.md) gives \(f(8,8)=17\) with exactly eight labeled optima, one orbit under the symmetries of the square. [Checking the next column](nine_columns.md) gives \(f(8,9)=18\) and \(19\le f(9,9)\le20\). The [split search](nine_twenty.md) concerns the last decision. Its implementation and partial runs do not by themselves establish a negative answer.
+
+For general squares write \(U=n^{4/3}(\log n)^{-1/3}\). The [angle argument](square_angles.md) gives a finite bound. Using [overlapping strips](square_projection.md) sharpens the upper bound on \(\limsup f(n,n)/U\) to \(2.630084\). The [packing theorem](square_packing.md) gives at most \(2^{O(U)}\) valid blackouts of **all sizes together**. Therefore [this recursion](square_polynomial.py) computes every coefficient, including the optimal size and number, in \(2^{O(U)}\) time and polynomial space. It is an exponential formula. Neither the leading order of \(f(n,n)\) nor a short expression for the maximum is known from these arguments.
+
+For the count at a prescribed size see [the sparse estimate](square_counts.md) and [its extension to larger sizes](square_records.md). In particular the change from almost all subsets to almost none occurs on the scale \(n/(\log n)^{3/4}\). The construction in the sparse estimate gives \(f(n,n)\gg n^{6/5}/(\log n)^{1/5}\).
+
+The [background searches](board_search.md) keep local logs. [The first set of witnesses](square_witnesses.md) can be checked independently without the logs. The recorded 25 points at \(8\times14\) already exceed the proposed three-columns rule by one.
+
+## The leading term at fixed height
+
+In the saturated regime a balanced row partition is determined by the \(q\) doubles. Each partition has a graph of permitted singleton histories, with the entire set of owners used for testing rivals. Its boundary component is the strongly connected component containing the all-one history. For every cut that component is primitive and admits every double on a return path, by the short chain construction in [the full-count lower bound](optimal_phase_departures.md#the-lower-rate-is-available-to-the-full-count).
+
+A sufficient condition for a single asymptotic \(a_h(m)\sim C_h m^q\rho_h^m\) is that the largest singleton rate is attained only by boundary components, allowing several winning cuts. In that case add the positive projection products (7) of [the insertion proof](odd_singleton_dominance.md) over those cuts. A more general exact test at each height is the [reduced-denominator test](single_asymptotic_denominator_test.md). The missing step for arbitrary height is a proof about the leading components or the surviving poles at weight one.
+
+## Where the large-height count is concentrated
+
+The strongest conclusion for the unrestricted asymptotic is [the quantitative comparison](quadratic_rate_window.md). Put \(G=(\log h)^2(\log\log h)^2\). For every sufficiently large fixed height, the optimal boards outside cuts at distance \(O(G)\) from some
+\[
+                   c(y)=\binom y2+wy+z\bmod2
+                   \qquad(w,z\in\{0,1\})
+\]
+form an exponentially small fraction as the width grows. Distance counts changed rows. In particular parity cannot win at all large heights. Inside the list one still needs to compare the recurrent components. A short proof outline follows.
+
+1. [Arbitrary cuts](arbitrary_cut_containers.md) reduce the allowed choices at nearly maximal rates to almost full color classes, one per column. In [the rigidity argument](quadratic_cut_rigidity.md), an abundance of failures of a single diamond shape would amplify to an abundance of failures over all shapes. The resulting conditions on shifts of the row coloring force period four up to \(o(h)\) edits.
+2. In [the phase comparison](phase_cost_comparison.md) six-point collisions have different leading costs for different protected alphabets. The quadratic choice beats both linear choices even after charging the mixed comparisons. [The finite checks](check_phase_costs.py) cover the elementary identities.
+3. [Local stability at parity](parity_local_stability.md), [the global departure estimate](optimal_phase_departures.md) and [the end estimates](parity_exclusion.md) exclude the full parity graph and cuts in a fixed neighborhood of parity. The local proof uses vertical diameters to force four residue classes of columns and tilted triples to exclude twelve of the sixteen masks.
+4. [Quadratic stability](quadratic_local_stability.md) forces most high-rate windows to follow a shift of the pattern \(0011\). [Long tilted frames](long_support_tail.md) cost \(O(G/h)\) per column past the cutoff \(h^2/\log^8 h\). [The rate estimate](quadratic_rate_window.md) then charges changes in the cut using short horizontal diameters.
+
+Write \(\Lambda_h^-\) and \(\Lambda_h^+\) for the liminf and limsup of \(a_h(m)^{1/m}\) at fixed \(h\). A [finite sum](counting_rate_sum.md) computed from the quadratic phase, with [replay code](counting_rate_sum.py), gives
+\[
+        \Lambda_h^\pm=\frac h2-\frac h2 M_h+O(G),\qquad
+                     M_h=\Theta((\log h)^4/h).
+\]
+In particular both bases equal \(h/2-\Theta((\log h)^4)\) in the large-height limit. This determines the order of the first loss without assuming a single equivalent at each fixed height.
+
+## What is proved about a single equivalent
+
+Give each even-row singleton weight \(z\), all other columns weight one, and let \(A_h(m,z)\) be the sum over saturated boards. For an absolute \(z_0>0\), every sufficiently large fixed \(h\) and \(0\le z\le z_0\), [the comparison over all partitions](constant_singleton_weight.md) gives
+\[
+                  A_h(m,z)\sim C_h(z)m^{q}\lambda_h(z)^m.
+\]
+At zero [all insertions use only odd letters](odd_singleton_dominance.md), with [finite checks](check_pure_insertions.py). The comparison for positive weights uses [periodic protected components](periodic_protected_components.md), [the loss outside their component](polynomial_phase_loss.md) and [the exclusion of sparse local changes](local_phase_departures.md). [Extracting the coefficients](even_singleton_counts.md) gives a single equivalent for the unweighted counts with any prescribed \(k=o(m)\) even singletons and for a range \(k\le\alpha_h m\) of positive densities. [The cost of these letters](even_singleton_cost.md) gives \(\log\alpha_h\sim-41\log^2 h/(3\pi^2)\), with a [separate check](check_singleton_cost.py). At weight one [a local restriction](unweighted_local_dominance.md) also gives a single equivalent. The coefficient and local-restriction results count proper subfamilies.
+
+The [change of maximizing partition](parity_exclusion.md#a-change-of-maximizing-partition-at-an-intermediate-weight) explains why continuing the same analytic root from zero to one cannot settle the total. What remains is to handle histories with several changes of quadratic phase, and to prove a leading-pole statement in the surviving cuts. The size formula and the high-rate comparisons do not require this last step.
+
+## Testing a connection to the boundary
+
+The [product cover](bridge_products.md) transfers independent-letter estimates with exponentially small failure probabilities to every leading component. The products can change their phase at many places. The [moving-cut argument](bridge_cut_dispersion.md) and [long mixed comparisons](bridge_long_mixed.md) control the four-point tests under this cover. The product argument also controls vertical rivals near most cuts. These statements bound obstacles to a return. They still require estimates for six-point comparisons and owner tests involving triangles for a full connection.
+
+## Checking the calculations
+
+Python 3.10 or later suffices for the following checks. The seven-row exclusion programs have their own dependencies and commands in [the seven-row proof](seven_row_completion.md).
+
+~~~sh
+python research/001/segment_width.py
+python research/001/segment_width.py 4 6 --surplus 4
+python research/001/check_pure_insertions.py
+python research/001/check_periodic_collars.py
+python research/001/check_phase_costs.py
+python research/001/check_singleton_cost.py
+python research/001/counting_rate_sum.py
+python research/001/square_polynomial.py
+python research/001/square_eight_border.py
+python research/001/check_search.py
+~~~
+
+The finite checks compare presentations, signed counts, local geometry and exact arithmetic identities. The asymptotic arguments depend on the proofs in the linked notes. In particular neither the numerical sweeps nor the growth estimates establish uniqueness of the leading pole at weight one.

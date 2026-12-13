@@ -1,0 +1,114 @@
+"""Read live local logs. Verify witnesses from perpendicular sides and audit chunk coverage.
+
+Run from any directory. No solvers are started or interrupted.
+"""
+from collections import defaultdict
+from hashlib import sha256
+from itertools import combinations
+from pathlib import Path
+import re
+
+HERE = Path(__file__).resolve().parent
+RUN = HERE / "runs"
+
+
+def verify(h, m, value, size):
+    """Use perpendicular vectors, independently of the diagonal-based walk."""
+    assert 0 <= value < (1 << (h*m)) and value.bit_count() == size
+    corners = set()
+    for p in range(h*m):
+        x, y = divmod(p, h)
+        for a, b in combinations(range(h*m), 2):
+            if p in (a, b):
+                continue
+            i, j = divmod(a, h)
+            u, v = divmod(b, h)
+            if (i-x)*(u-x)+(j-y)*(v-y):
+                continue
+            X, Y = i+u-x, j+v-y
+            if 0 <= X < m and 0 <= Y < h:
+                corners.add((1 << p) | (1 << a) | (1 << b) | (1 << (X*h+Y)))
+    assert len(corners) == len({r & ~value for r in corners})
+    return len(corners)
+
+
+def lines(name):
+    p = RUN / (name+".log")
+    if p.is_file():
+        for line in p.read_text("utf-8").splitlines(keepends=True):
+            if line.endswith("\n"):
+                yield line.rstrip()
+
+
+def witnesses():
+    doc = (HERE / "square_witnesses.md").read_text("utf-8")
+    items = re.findall(r"^\| (\d+) x (\d+) \| (\d+) \| ([0-9A-F]+) \|$", doc, re.M)
+    assert len(items) == 14
+    for h, m, k, mask in items:
+        verify(int(h), int(m), int(mask, 16), int(k))
+    print(len(items), "saved witnesses verified")
+
+
+def best():
+    scores = {}
+    for line in lines("best"):
+        entry = re.search(r" (\d+)x(\d+) size=(\d+) mask=([0-9A-F]+) .* end$", line)
+        if entry:
+            h, m, k = map(int, entry.groups()[:3])
+            value = int(entry[4], 16)
+            assert k > scores.get((h, m), (0, 0))[0]
+            verify(h, m, value, k)
+            scores[h, m] = k, value
+    for (h, m), (k, value) in sorted(scores.items()):
+        print(f"{h}x{m} >= {k}   {value:X}")
+
+
+def reverse(x):
+    return int(f"{x:09b}"[::-1], 2)
+
+
+def coverage():
+    digest = sha256((HERE / "nine_twenty.cs").read_bytes()).hexdigest().upper()
+    expected = {(a, b) for a, b in combinations(range(512), 2)
+                if a.bit_count() >= 2 and a <= reverse(a)}
+    completed = set()
+    visits = 0
+    answers = set()
+    chunks = defaultdict(int)
+    for worker in range(2):
+        for line in lines("exact"+str(worker)):
+            match = re.search(
+                rf" done {digest} (\d+)/(\d+)/(\d+) solutions=(\d+) visits=(\d+) boards=([0-9A-F,]*) end$",
+                line)
+            if not match:
+                continue
+            a, lo, hi, nsol, calls = map(int, match.groups()[:5])
+            assert a < lo < hi <= 512
+            for b in range(lo, hi):
+                assert (a, b) in expected and (a, b) not in completed
+                completed.add((a, b))
+            chunks[worker] += 1
+            visits += calls
+            masks = [int(s,16) for s in match[6].split(",") if s]
+            assert len(masks) == nsol
+            for mask in masks:
+                assert mask & 511 == a and lo <= mask >> 72 < hi
+                verify(9, 9, mask, 20)
+                answers.add(mask)
+    assert len(expected) == 87965
+    print("9x9 size 20   chunks", sum(chunks.values()), "mask pairs",
+          len(completed), "/", len(expected), "visits", visits)
+    if answers:
+        print("Validated size 20", *(f"{s:X}" for s in sorted(answers)))
+    elif completed == expected:
+        print("Every chunk negative. The 19-point lower bound is sharp.")
+    else:
+        print("Incomplete. No size-20 witness in the finished chunks.")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled")
+    witnesses()
+    best()
+    coverage()
