@@ -147,6 +147,8 @@ There are two general insertion results at even height. Let \(M\) be the number 
 
 In the [17-offset construction](owner_all_returns.md), a periodic word fails the local color test on its specified list, yet every label has a return in its component. The [scaled switch](owner_scaled_switch.md) adds the requirement that all second points giving the contradictory demands agree with the reference phase. The [arithmetic checks](check_owner_switch.py) cover the residue table, the switches and the prime congruences. These examples do not imply that the same operations work in an arbitrary maximizing component.
 
+For the 17-offset example, [two paths to the boundary](owner_boundary_return.md) put the word in the component containing the constant history. This gives a single unweighted asymptotic for its cut with both end histories singleton and in that component. The [finite check](check_owner_boundary.py) tests the last step of each path.
+
 ## Checking the calculations
 
 Python 3.10 or later suffices for the following checks. The seven-row exclusion programs have their own dependencies and commands in [the seven-row proof](seven_row_completion.md).
@@ -161,6 +163,7 @@ python research/001/check_projection_colors.py
 python research/001/check_owner_growth.py
 python research/001/check_owner_scales.py
 python research/001/check_owner_switch.py
+python research/001/check_owner_boundary.py
 python research/001/check_periodic_collars.py
 python research/001/check_phase_costs.py
 python research/001/check_singleton_cost.py

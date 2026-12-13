@@ -131,3 +131,5 @@ In the notation of the [component product formula](component_label_product.md), 
                      \prod_e\kappa_e>0 .
 \]
 Pairing with the two normalized positive Perron vectors gives a single equivalent for that weighted count. This does not give a single equivalent for the free-ended optimum count. It supplies neither dominance of the component nor the comparison across possible periods and chains.
+
+The [paths in both directions](owner_boundary_return.md) identify this component with the one containing the constant word. That gives a single equivalent with unit weights when both end histories are singleton and belong to this component.
