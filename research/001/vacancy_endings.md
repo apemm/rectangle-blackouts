@@ -1,5 +1,7 @@
 # Ending a quadratic continuation with fewer blanks
 
+The later [ascending construction](excursion_ascent.md) removes the terminal blanks throughout the polylogarithmic range of this note.
+
 Let \(c_0(y)=\binom y2+wy+z\bmod 2\) be the reference coloring, and let \(r\) count the rows on which the actual cut \(c\) differs from \(c_0\). Call the other rows ordinary. I use the [vacancy bridge](vacancy_bridge.md) with its length \(L=2(1+\lfloor(h-1)^2/4\rfloor)\) and the full set of owner tests. The statements below concern the **terminal** part of the bridge. The first \(L\) letters must still be chosen jointly with the rest by the local lemma, using the small crossing loads of that note. A previously fixed legal block need not have these loads.
 
 **Proposition.** Suppose \(r=O((\log h)^C)\) for fixed \(C\). For every fixed \(\epsilon>0\) the number of blanks needed after the initial block is at most

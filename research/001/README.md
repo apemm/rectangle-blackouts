@@ -43,11 +43,17 @@ The [background searches](board_search.md) keep local logs. [The first set of wi
 
 In the saturated regime a balanced row partition is determined by the \(q\) doubles. Each partition has a graph of permitted singleton histories, with the entire set of owners used for testing rivals. Its boundary component is the strongly connected component containing the all-one history. For every cut that component is primitive and admits every double on a return path, by the short chain construction in [the full-count lower bound](optimal_phase_departures.md#the-lower-rate-is-available-to-the-full-count).
 
+The [component formula](component_chain_formula.md) gives the unrestricted leading term on every width residue \(j\) modulo a computable period. It is
+\[
+                a_h(m)=\rho_j^m m^{D_j}\big(C_j+O_h(1/m)\big),\qquad C_j>0 .
+\]
+For a projected path keep the \(t\) long visits of greatest rate. Let \(E\) be the labels that have no return to any of these components. For each list of visits the contribution has degree \(q+t-1-|E|\) on every residue for which the exterior pieces can supply \(E\). Maximize the rate and then the degree, adding the positive constants of tied lists. At sufficiently large heights [the row estimate](component_heavy_rows.md) gives \(|E|=O(h(\log\log h)^2)\) for every leading list. Only those labels need to be tracked in the exterior calculation. The [integer checks](check_component_chains.py) test the power sums for unequal periods.
+
 A sufficient condition for a single asymptotic \(a_h(m)\sim C_h m^q\rho_h^m\) is that the largest singleton rate is attained only by boundary components, allowing several winning cuts. In that case add the positive projection products (7) of [the insertion proof](odd_singleton_dominance.md) over those cuts. A more general exact test at each height is the [reduced-denominator test](single_asymptotic_denominator_test.md). The missing step for arbitrary height is a proof about the leading components or the surviving poles at weight one.
 
 ## Where the large-height count is concentrated
 
-The strongest conclusion for the unrestricted asymptotic is [the quantitative comparison](quadratic_rate_window.md). Put \(G=(\log h)^2(\log\log h)^2\). For every sufficiently large fixed height, the optimal boards outside cuts at distance \(O(G)\) from some
+The [quantitative comparison](quadratic_rate_window.md) restricts the cuts in the component formula. Put \(G=(\log h)^2(\log\log h)^2\). For every sufficiently large fixed height, the optimal boards outside cuts at distance \(O(G)\) from some
 \[
                    c(y)=\binom y2+wy+z\bmod2
                    \qquad(w,z\in\{0,1\})
@@ -81,7 +87,7 @@ The [change of maximizing partition](parity_exclusion.md#a-change-of-maximizing-
 The [product cover](bridge_products.md) and [slope estimate](quadratic_slope.md) apply to every sufficiently large height and every singleton component of rate at least \(\lambda_Q\). I use these hypotheses throughout this section. The owner set is the full set of labels of the given balanced cut.
 
 * In a typical length-\(L\) interval one may [replace all but \(O(h^{2-\xi})\) letters](component_replacement.md) for an absolute \(\xi>0\). Each replaceable column has a list of at least \(\lfloor h^\xi\rfloor\) alternatives of its original color. All combinations work, even when original letters remain at any subset. The sum of the periods of these components over all cuts is at most \(\exp(o(L))\).
-* The [two-stage insertion proof](component_insertions.md) gives returns for all but \(o(h^2)\) labels **in each such component**. Deleting one of the inserted points permits a change to the actual color of just one column at almost every position. The [prescribed-pair estimate](component_pair_sites.md) handles tests supported on the retained letters and the new double, apart from one explicit obstruction. A horizontal black chord in either prescribed row can have a vertical rival. The [row count and example](horizontal_retained.md) bound the loss and show that sparsity and legality alone cannot eliminate it. This example fixes a particular retained set. It does not show that a label fails to have a return.
+* The [two-stage insertion proof](component_insertions.md) and [the disagreement bound](component_heavy_rows.md) give returns for all but \(O(h(\log\log h)^2)\) labels **in each such component**. Deleting one of the inserted points permits a change to the actual color of just one column at almost every position. The [prescribed-pair estimate](component_pair_sites.md) handles tests supported on the retained letters and the new double, apart from one explicit obstruction. A horizontal black chord in either prescribed row can have a vertical rival. The [row count and example](horizontal_retained.md) bound the loss and show that sparsity and legality alone cannot eliminate it. This example fixes a particular retained set. It does not show that a label fails to have a return.
 * The [two-sided geometric argument](bridge_two_sided.md) and [all mixed comparisons](bridge_two_sided_mixed.md) work with the same retained set as the [owner argument](owner_two_sided.md). A [Gaussian divisor count](bridge_mixed_gaussian.md) replaces the [elliptic-curve estimate](bridge_mixed_integral.md). For the distant diameter the key counts are [the graph bound for large denominators](bridge_diameter_graph.md) and [concentration in a narrow interval for the others](bridge_narrow_witnesses.md). [Repeated-column tests](bridge_double_late.md) cover the cases requiring both added points. The [finite checks](check_component_insertions.py) verify arithmetic identities and examples only.
 
 For every fixed component, even of period greater than one, [the insertion product](component_label_product.md) gives an entrywise leading term for the paths using a specified set \(E\) of labels, counting with all owners. Write \(M\) for the component matrix. With \(s=|E|\ge1\), the matrix of these counts between full histories is
@@ -97,7 +103,9 @@ The new results give local replacements. They do not produce an interval of leng
 
 The [moving-cut argument](bridge_cut_dispersion.md) and [long mixed comparisons](bridge_long_mixed.md) handle four-point tests. The [near](bridge_six_near.md) and [sparse](bridge_six_sparse.md) estimates handle six-point tests away from exceptional sites. The [closure lemma](bridge_pair_closure.md), [selective freezing](bridge_six_freezing.md) and [distant right angles](bridge_distant_angles.md) [handle all six-point tests](bridge_six_closed.md) without blanks. The [earlier joint proof](bridge_joint.md) uses [long sides](bridge_long_side_freezing.md) and [rational changes of direction](bridge_mixed_rotations.md). Its \(h^{0.06}\) budget on frozen sites has not been established for all tests. The new two-sided estimates allow a larger set. For the distant terms see the [six-point projections](bridge_six_distant.md), [owner estimate](bridge_owners.md) and [progressions of old pairs](owner_progressions.md).
 
-The [connection using blanks](vacancy_bridge.md) gives a consequence for the full set of doubles at sufficiently large fixed heights. For every fixed \(d\ge\lceil2h^{1.02}\rceil\), the count of boards with all \(q\) labels from a balanced cut, \(d\) blanks and all other columns singletons, summed over cuts, has an \(m\)-th root tending to the largest singleton rate. The [terminal construction](vacancy_endings.md) reduces the part of that cost after the first block to \(O_\epsilon((1+r)^{2+\epsilon})\) for \(r\) exceptional rows and removes it under explicit hypotheses near one boundary. The first-block bound remains the largest cost. Removing that cost is necessary to apply this particular argument to saturated optima.
+The [connection using blanks](vacancy_bridge.md) gets from a leading component to the constant history and back with at most \(\lceil 2h^{1.02}\rceil\) blanks each way. The [ascending construction](excursion_ascent.md) removes the entire terminal cost of the [earlier ending](vacancy_endings.md), for every polylogarithmic exceptional-row set. The first block must still be chosen jointly with the continuation and the initial crossing can still cost blanks.
+
+For the count there is a shorter route. [Returns that erase horizontal blockers](component_blank_returns.md) suffice to realize all \(q\) labels with a total of \(b=O(h(\log\log h)^2)\) blanks. At every fixed \(d\ge b\) the count for a maximizing cut with all its labels, \(d\) blanks and otherwise singletons is at least a positive constant times \(m^{q+d-b}(R_h^*)^m\). Here \(R_h^*\) is the largest singleton rate. The \(m\)-th root tends to this rate. A proof for \(d=0\) would have to avoid the erasures.
 
 ## Checking the calculations
 
@@ -108,6 +116,7 @@ python research/001/segment_width.py
 python research/001/segment_width.py 4 6 --surplus 4
 python research/001/check_pure_insertions.py
 python research/001/check_component_insertions.py
+python research/001/check_component_chains.py
 python research/001/check_periodic_collars.py
 python research/001/check_phase_costs.py
 python research/001/check_singleton_cost.py
