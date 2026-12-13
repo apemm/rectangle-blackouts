@@ -127,6 +127,18 @@ The [six-point estimate for one column](owner_six_unary.md) and the mixed compar
 
 This applies to the marked sources needed in the second alternative at a missing label. The old result concerned the receiving columns. The new one places an additional condition on the sources themselves. It still allows collections of letters that obstruct one another.
 
+The [three-letter argument](owner_triple_planting.md) extends the alternative to **both** kinds of error. If the actual color alone is wrong, correcting it permits a new tilted triangle to complete in that column. The proof counts multiple possible completions and edits that create exactly one match. With spacing at least \(h\), [a separate selection argument](owner_color_thinning.md) recovers the full exponential penalty for either-color lists of size at least \(\alpha h\log\log h/\log h\), for fixed \(\alpha>0\).
+
+### Clearing a group of errors
+
+The [simultaneous reset](owner_fixed_reset.md) changes the two bits together outside a fixed union of intervals. It bounds the owner tests with at least one new letter, apart from a small set of columns. To clear an old triple forcing the opposite color, the [deletion rule](owner_deletion_code.md) removes its neighbor on the shorter horizontal leg. There is a saving in the joint cost of specifying the position and row of that deletion.
+
+The [combined argument](owner_sparse_blanks.md) gives many fillings when a small number of columns may stay empty. For a cut with singleton rate \(\rho\ge\lambda_Q\), let \(P(z)\) be the log rate when a blank is allowed with weight \(z\). Under the [local cover and density hypotheses](owner_sparse_blanks.md#using-disjoint-intervals-on-a-path), a component of maximum rate with sufficiently many separated errors would force
+\[
+  P(\exp(-h^a))-P(0)\gg\frac{(\log h)^2}{h\log\log h},\qquad a=5\cdot10^{-27}.
+\]
+The same hypothesis forces [a large cost of filling the blanks](owner_sparse_blanks.md#a-consequence-for-the-cost-of-filling-an-empty-column) even if arbitrary distant letters may be changed. There is an [exact matrix test](owner_sparse_blanks.md#a-matrix-test-for-the-positive-weight-question) using singleton stretches followed by one blank. Neither the local sparsity outside the cover nor an upper bound contradicting this inequality has been proved for every competing component. Empty columns remove constraints. The estimate does not give a return with every column occupied.
+
 ## How far a repair can spread
 
 The [separated marks estimate](owner_separated_marks.md) gives at least a constant times \(h/\log\log h\) widely separated marks in the second alternative of the [marked-source theorem](component_marked_sources.md), without a bound on partners per mark. In [the projection count](owner_modulus_concentration.md), many lost rows force many different second points with a common primitive modulus. A single enlargement of the retained set has a bound uniform over all sublists of exposed points.
