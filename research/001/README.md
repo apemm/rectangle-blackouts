@@ -119,6 +119,14 @@ A missing label forces [many separated witnesses](component_marked_sources.md) c
 
 A different comparison would retain the same phase boundaries and the same fixed letters on both sides of an entropy estimate. The [conditional estimate for a common set of exclusions](common_reference_charge.md) gives a cost of order \(\log^2 h\) per isolated wrong reference letter under its load and overlap hypotheses. Those hypotheses have not been proved for a common choice of retained sites across a whole leading path.
 
+## How far a repair can spread
+
+The [separated marks estimate](owner_separated_marks.md) gives at least a constant times \(h/\log\log h\) widely separated marks in the second alternative of the [marked-source theorem](component_marked_sources.md), without a bound on partners per mark. In [the projection count](owner_modulus_concentration.md), many lost rows force many different second points with a common primitive modulus. A single enlargement of the retained set has a bound uniform over all sublists of exposed points.
+
+An arbitrary number of rounds is a different question. On a [legal singleton word](owner_projection_growth.md) with \(o(h)\) color errors per block, retaining individual columns already when \(h^{1-1/\sqrt{\log\log h}}\) rows are lost can reach a quadratic span. This holds with the original colors as well as with the reference phase. The [finite check](check_owner_growth.py) tests some of the projections. This example still leaves many rows at an affected column.
+
+For a cutoff at a fixed positive fraction of \(h\), two arguments keep all rounds inside a set of subquadratic length. The [first](owner_stable_intervals.md) uses a count of distinct products under bounds on large groups and their first heights. The [second](owner_scale_selection.md) works for arbitrary heights and moduli if \(o(h\log\log h)\) second points can participate. With boundedly many moduli per target it permits \(o(h\log h)\) such points, which is [sharp in order on partial lists](owner_scale_examples.md). These are results about the distant owner projections. The bounds on the number of second points or on the moduli are additional hypotheses for the application to a leading component.
+
 ## Checking the calculations
 
 Python 3.10 or later suffices for the following checks. The seven-row exclusion programs have their own dependencies and commands in [the seven-row proof](seven_row_completion.md).
@@ -130,6 +138,7 @@ python research/001/check_pure_insertions.py
 python research/001/check_component_insertions.py
 python research/001/check_component_chains.py
 python research/001/check_projection_colors.py
+python research/001/check_owner_growth.py
 python research/001/check_periodic_collars.py
 python research/001/check_phase_costs.py
 python research/001/check_singleton_cost.py
