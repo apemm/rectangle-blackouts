@@ -3,6 +3,7 @@
 Run from any directory. No solvers are started or interrupted.
 """
 from collections import defaultdict
+import csv
 from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
@@ -106,16 +107,34 @@ def coverage():
         print("Local replay incomplete. See nine_complete.md for the full run.")
 
 
+def check_nine_ten_table():
+    """Regenerate all mask counts, with an optional comparison to local visits."""
+    with (HERE / "nine_ten_22.tsv").open(encoding="utf-8", newline="") as fp:
+        rows = [tuple(map(int, row)) for row in list(csv.reader(fp, delimiter="\t"))[1:]]
+    eligible = [a for a in range(511) if a.bit_count() >= 3 and a <= reverse(a)]
+    assert [row[0] for row in rows] == eligible
+    for a, chunks, pairs, passed, visits, solutions in rows:
+        assert pairs == 511-a and chunks == (pairs+3)//4
+        assert passed == sum(b.bit_count() >= 3 and reverse(b) >= a for b in range(a+1, 512))
+        assert visits >= 0 and solutions == 0
+    assert len(rows) == 245
+    assert [sum(field) for field in list(zip(*rows))[1:]] == [19756, 78727, 55917, 15286751971, 0]
+    return {row[0]: row[4] for row in rows}
+
+
 def strips():
     """Unsigned left masks minimal under the two axis reflections."""
+    visits_22 = check_nine_ten_table()
     digest = sha256((HERE / "boundary_search.cs").read_bytes()).hexdigest().upper()
-    for h, m, target, c, r in [(8,10,20,2,3), (9,10,21,2,0), (9,10,22,3,0)]:
+    for h, m, target, c, r in [(8,10,20,2,3), (9,10,21,2,0), (9,10,22,3,0),
+                               (8,11,22,3,2), (9,11,24,3,0)]:
         name = f"{h}x{m}-{target}-{c}-{r}"
         expected = {(a, b) for a, b in combinations(range(1 << h), 2)
                     if a.bit_count() >= c and a <= int(f"{a:0{h}b}"[::-1], 2)}
         done = set()
         answers = set()
         calls = 0
+        per_mask = defaultdict(int)
         for worker in range(2):
             for line in lines("exact"+str(worker)):
                 match = re.search(
@@ -128,6 +147,7 @@ def strips():
                     assert (a, b) in expected and (a, b) not in done
                     done.add((a, b))
                 calls += visited
+                per_mask[a] += visited
                 masks = [int(s,16) for s in match[6].split(",") if s]
                 assert len(masks) == count
                 for mask in masks:
@@ -136,6 +156,9 @@ def strips():
                     verify(h, m, mask, target)
                     answers.add(mask)
         print(f"{h}x{m} size {target}   mask pairs {len(done)} / {len(expected)} visits {calls}")
+        if name == "9x10-22-3-0" and done == expected:
+            assert not answers and dict(per_mask) == visits_22
+            print("All 245 left-mask visit counts match the archived run.")
         if answers:
             print("Validated witnesses", len(answers), "example", f"{min(answers):X}")
         elif done == expected and r > 2:

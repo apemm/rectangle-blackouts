@@ -105,12 +105,12 @@ try {
         }
         Write-BoardEntry "complete source=$id"
         # The completed square split is checked on replay before advancing.
-        # Exact worker 0 covers height eight and the 22-point nine-row test.
+        # Exact worker 0 takes the two width-eleven tests after the 22-point test.
         # Exact worker 1 covers the 21-point nine-row test.
         $source=Join-Path $PSScriptRoot 'boundary_search.cs'
         $id=(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
         Add-Type -Path $source -CompilerOptions '/optimize'
-        $tasks=if ($part -eq 0) { '8x10-20-2-3','9x10-22-3-0' } else { '9x10-21-2-0' }
+        $tasks=if ($part -eq 0) { '8x10-20-2-3','9x10-22-3-0','8x11-22-3-2','9x11-24-3-0' } else { '9x10-21-2-0' }
         foreach ($task in $tasks) {
             $height,$width,$target,$colLow,$rowLow=($task -split '[-x]') | ForEach-Object { [int]$_ }
             $solver=[BoundarySearch]::new($height,$width,$target,$colLow,$rowLow,$signal)

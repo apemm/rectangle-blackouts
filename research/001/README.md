@@ -37,7 +37,7 @@ For general squares write \(U=n^{4/3}(\log n)^{-1/3}\). The [angle argument](squ
 
 For the count at a prescribed size see [the sparse estimate](square_counts.md) and [its extension to larger sizes](square_records.md). In particular the change from almost all subsets to almost none occurs on the scale \(n/(\log n)^{3/4}\). The construction in the sparse estimate gives \(f(n,n)\gg n^{6/5}/(\log n)^{1/5}\).
 
-The [background searches](board_search.md) keep local logs. [The first set of witnesses](square_witnesses.md) can be checked independently without the logs. The recorded 25 points at \(8\times14\) already exceed the proposed three-columns rule by one.
+The [22-point exclusion](nine_ten_22.md) gives \(20\le f(9,10)\le21\), with a [table of all boundary masks](nine_ten_22.tsv). The [background searches](board_search.md) keep local logs. [The first set of witnesses](square_witnesses.md) can be checked independently without the logs. The recorded 25 points at \(8\times14\) already exceed the proposed three-columns rule by one.
 
 ## The leading term at fixed height
 
