@@ -107,24 +107,36 @@ def coverage():
         print("Local replay incomplete. See nine_complete.md for the full run.")
 
 
-def check_nine_ten_table():
-    """Regenerate all mask counts, with an optional comparison to local visits."""
-    with (HERE / "nine_ten_22.tsv").open(encoding="utf-8", newline="") as fp:
-        rows = [tuple(map(int, row)) for row in list(csv.reader(fp, delimiter="\t"))[1:]]
-    eligible = [a for a in range(511) if a.bit_count() >= 3 and a <= reverse(a)]
+def check_table(filename, height, chunk_size, totals):
+    """Reconstruct the boundary counts before comparing with any local runs."""
+    with (HERE / filename).open(encoding="utf-8", newline="") as fp:
+        table = csv.reader(fp, delimiter="\t")
+        assert next(table) == ["a", "chunks", "pairs", "passing_pairs", "visits", "solutions"]
+        rows = [tuple(map(int, row)) for row in table]
+
+    def reflected(mask):
+        return int(f"{mask:0{height}b}"[::-1], 2)
+
+    limit = 1 << height
+    eligible = [a for a in range(limit-1) if a.bit_count() >= 3 and a <= reflected(a)]
     assert [row[0] for row in rows] == eligible
     for a, chunks, pairs, passed, visits, solutions in rows:
-        assert pairs == 511-a and chunks == (pairs+3)//4
-        assert passed == sum(b.bit_count() >= 3 and reverse(b) >= a for b in range(a+1, 512))
+        assert pairs == limit-1-a and chunks == (pairs+chunk_size-1)//chunk_size
+        assert passed == sum(b.bit_count() >= 3 and reflected(b) >= a for b in range(a+1, limit))
         assert visits >= 0 and solutions == 0
-    assert len(rows) == 245
-    assert [sum(field) for field in list(zip(*rows))[1:]] == [19756, 78727, 55917, 15286751971, 0]
+    assert [len(rows)] + [sum(field) for field in list(zip(*rows))[1:]] == totals
     return {row[0]: row[4] for row in rows}
 
 
 def strips():
     """Unsigned left masks minimal under the two axis reflections."""
-    visits_22 = check_nine_ten_table()
+    archives = {
+        "9x10-22-3-0": check_table("nine_ten_22.tsv", 9, 4,
+                                   [245, 19756, 78727, 55917, 15286751971, 0]),
+        "8x11-22-3-2": check_table("eight_eleven.tsv", 8, 8,
+                                   [114, 2274, 17799, 12251, 7205412597, 0]),
+    }
+    assert verify(8, 11, 0xA0890202028202061C7041, 21) == 2370
     digest = sha256((HERE / "boundary_search.cs").read_bytes()).hexdigest().upper()
     for h, m, target, c, r in [(8,10,20,2,3), (9,10,21,2,0), (9,10,22,3,0),
                                (8,11,22,3,2), (9,11,24,3,0)]:
@@ -156,9 +168,9 @@ def strips():
                     verify(h, m, mask, target)
                     answers.add(mask)
         print(f"{h}x{m} size {target}   mask pairs {len(done)} / {len(expected)} visits {calls}")
-        if name == "9x10-22-3-0" and done == expected:
-            assert not answers and dict(per_mask) == visits_22
-            print("All 245 left-mask visit counts match the archived run.")
+        if name in archives and done == expected:
+            assert not answers and dict(per_mask) == archives[name]
+            print(f"All {len(per_mask)} left-mask visit counts match the archived run.")
         if answers:
             print("Validated witnesses", len(answers), "example", f"{min(answers):X}")
         elif done == expected and r > 2:

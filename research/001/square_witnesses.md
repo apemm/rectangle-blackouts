@@ -5,7 +5,7 @@ These examples are lower bounds. The [independent checker](check_search.py) buil
 | Grid | Size | Hexadecimal mask |
 |---|---:|---|
 | 8 x 10 | 19 | 49501012800214A48083 |
-| 8 x 11 | 20 | 6C80020602828080141189 |
+| 8 x 11 | 21 | A0890202028202061C7041 |
 | 8 x 12 | 22 | C9241201040202060C183060 |
 | 8 x 13 | 23 | 486024408082808080C030180F |
 | 8 x 14 | 25 | 70180C06020301020204091224C1 |
@@ -19,7 +19,7 @@ These examples are lower bounds. The [independent checker](check_search.py) buil
 | 10 x 11 | 23 | 1B6800090040180401086029004C |
 | 11 x 11 | 24 | 23200A02C000460008184100000976 |
 
-In particular the proposed cost of three columns per extra point over the boundary cross would give \(8+14-1+\lfloor(14-3)/3\rfloor=24\) at \(8\times14\). The displayed board has at least 25. No restriction to double columns was used.
+The [8 by 11 proof](eight_eleven.md) excludes a further point there. In particular the proposed cost of three columns per extra point over the boundary cross would give \(8+14-1+\lfloor(14-3)/3\rfloor=24\) at \(8\times14\). The displayed board has at least 25. No restriction to double columns was used.
 
 Run the verification with assertions enabled.
 
