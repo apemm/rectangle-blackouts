@@ -115,6 +115,8 @@ Preserving the colors can fail on a [legal singleton word](owner_two_sided_examp
 
 The [growing example](owner_color_example.md) defeats the local color test itself, on a legal word with too many sparse color disagreements to be typical. The [sparse disagreement estimate](sparse_reference_charge.md) applies to both actual and reference colors. It remains to use that estimate or another property of the leading components to deal with the more general projection systems. For a separate one-sided formulation see [the directed chain](owner_directed_chain.md) and [a fixed-fraction obstruction](owner_sparse_example.md). These examples concern particular repair rules. None excludes a return through a different choice of retained sites.
 
+A missing label forces [many separated witnesses](component_marked_sources.md) close to its horizontal blockers. Either retained triples force wrong colors, or nearly half the rows at each witness are lost to pairs with exactly one wrong reference color. The [quantitative recurrence argument](component_several_lattices.md) handles several prime lattices and a growing number of classes under explicit gap and color hypotheses. Only endpoints in large groups of source pairs need satisfy its lattice assumptions.
+
 A different comparison would retain the same phase boundaries and the same fixed letters on both sides of an entropy estimate. The [conditional estimate for a common set of exclusions](common_reference_charge.md) gives a cost of order \(\log^2 h\) per isolated wrong reference letter under its load and overlap hypotheses. Those hypotheses have not been proved for a common choice of retained sites across a whole leading path.
 
 ## Checking the calculations
