@@ -18,7 +18,7 @@ For seven rows the [finite exclusions and witnesses](seven_row_completion.md) gi
 \[
     f(7,m)=m+6+\#\{b\in\{4,8,11,13,18,21\}:b\le m\}.
 \]
-The finite checks have replay code. The exclusions were obtained without separate proof logs. At width 13 every optimum needs a triple.
+At width ten the [labeled enumeration](seven_ten_count.md) gives \(a_7(10)=8630\). Only 42 of these boards have no column of size at least three. The finite checks have replay code. The exclusions were obtained without separate proof logs. At width 13 every optimum needs a triple.
 
 For growing rectangles [axis transference](axis_transference.md) gives lower bounds on the size and a comparison with the axis-only optimum. The [count transfer](rectangular_count_transfer.md), [rectangular entropy calculation](rectangular_entropy.md) and [count above two points per column](above_two_per_column.md) give estimates for counts at prescribed sizes. In particular for fixed \(\delta>0\), \(h\le m\le h^{2-\delta}\), \(k=O(m)\),
 \[
@@ -27,9 +27,11 @@ For growing rectangles [axis transference](axis_transference.md) gives lower bou
 \]
 In this regime the optimal size can exceed any fixed multiple of \(m\).
 
+For a given old board the [one-row formula](row_extension.md) describes all extensions by a boundary row using forbidden subsets of at most three new points. It classifies both kinds of necessary triples and gives a size and count recursion by independence polynomials. The [exhaustive check](check_row_extension.py) compares the rule with every subset of the four by four board.
+
 ## Squares and the next widths
 
-The [eight-square computation](square_eight.md) gives \(f(8,8)=17\) with exactly eight labeled optima, one orbit under the symmetries of the square. [Checking the next column](nine_columns.md) gives \(f(8,9)=18\). The [9 by 9 computation](nine_complete.md) proves \(f(9,9)=19\) by ruling out 20 points. Its [table of all 265 left masks](nine_complete.tsv) and [search](nine_twenty.md) support a deterministic replay. The computation does not enumerate the 19-point optima.
+The [eight-square computation](square_eight.md) gives \(f(8,8)=17\) with exactly eight labeled optima, one orbit under the symmetries of the square. [Checking the next column](nine_columns.md) gives \(f(8,9)=18\). The [ten-column calculation](eight_ten.md) gives \(f(8,10)=19\), with [nine separate searches](eight_ten_pairs.md) for the case of an end row of size two. The [9 by 9 computation](nine_complete.md) proves \(f(9,9)=19\) by ruling out 20 points. Its [table of all 265 left masks](nine_complete.tsv) and [search](nine_twenty.md) support a deterministic replay. The computation does not enumerate the 19-point optima.
 
 For general squares write \(U=n^{4/3}(\log n)^{-1/3}\). The [angle argument](square_angles.md) gives a finite bound. Using [overlapping strips](square_projection.md) sharpens the upper bound on \(\limsup f(n,n)/U\) to \(2.630084\). The [line densities](square_density.md) give a further strict improvement to \(2.62987\), or \(2.122918\) when the black points become uniform after averaging over square symmetries. The latter hypothesis has not been established for optima. The [packing theorem](square_packing.md) gives at most \(2^{O(U)}\) valid blackouts of **all sizes together**. Therefore [this recursion](square_polynomial.py) computes every coefficient, including the optimal size and number, in \(2^{O(U)}\) time and polynomial space. It is an exponential formula. Neither the leading order of \(f(n,n)\) nor a short expression for the maximum is known from these arguments.
 
@@ -94,8 +96,11 @@ python research/001/check_singleton_cost.py
 python research/001/counting_rate_sum.py
 python research/001/square_polynomial.py
 python research/001/check_square_density.py
+python research/001/check_row_extension.py
 python research/001/square_eight_border.py
 python research/001/check_search.py
 ~~~
+
+For the two searches proving the eight by ten maximum, use [the boundary replay](eight_ten.md) and [the two-point replay](eight_ten_pairs.md). The [seven by ten replay](seven_ten_count.md) uses the same program in its seven-row mode.
 
 The finite checks compare presentations, signed counts, local geometry and exact arithmetic identities. The asymptotic arguments depend on the proofs in the linked notes. In particular neither the numerical sweeps nor the growth estimates establish uniqueness of the leading pole at weight one.

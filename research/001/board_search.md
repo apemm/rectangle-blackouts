@@ -31,11 +31,11 @@ After the 9 by 9 queue, the exact workers use [the rectangular version](boundary
 
 | Worker | Job | Reason for the boundary conditions |
 |---|---|---|
-| exact0 | 8x10-20-2-3 | Removing a column leaves at most 18 by the [nine-column result](nine_columns.md). Removing a row leaves at most 17 by the [seven-row formula](seven_row_completion.md). |
+| exact0 | 8x10-20-2-3 | Removing a column leaves at most 18 by the [nine-column result](nine_columns.md). The job covers only boards with both boundary rows of size at least three. The [seven-row formula](seven_row_completion.md) gives 18 at width 10, so a size-two boundary row needs a separate test. |
 | exact0 | 9x10-22-3-0 | Removing a column leaves at most 19 by the [nine-square result](nine_complete.md). The boundary rows may be empty. |
 | exact1 | 9x10-21-2-0 | The same nine-square bound gives two points at each end. There is no restriction on the boundary rows. |
 
-The 22-point search is an independent upper test in case 21 is attainable. Each row of the table specifies an unconditional test. In particular neither nine-row job depends on the eight-row job finishing first. The heuristic worker can revisit a grid while its exact jobs are in progress.
+The 22-point search is an independent upper test in case 21 is attainable. The eight-row job on its own supplies a restricted exclusion. The [completed proof](eight_ten.md) combines it with a separate search of the two-point case. Consequently the nine-row jobs could now use row minima of three at size 22 and two at size 21. The current jobs still use zero, a larger search that preserves every possibility. In particular neither nine-row job depends on the eight-row job finishing first. The heuristic worker can revisit a grid while its exact jobs are in progress.
 
 For rectangles the symmetry reduction uses just reflections. Of the two end-column masks and their two reversals, put a minimum mask first. The two end masks cannot coincide because each has at least two points. As in the square calculation the recursion fixes the two outside rows, freezes them, and designates all columns of size at least three in the interior in decreasing size order, then finishes with columns of size at most two. There is no comparison of a row mask to a column mask and no prohibition on a shared corner of two lines of size two. Each reported solution is checked against literal presentations. A negative job excludes its target only when every eligible mask pair is covered. A positive job gives a lower bound, without a count up to symmetry.
 

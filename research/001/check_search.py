@@ -138,6 +138,8 @@ def strips():
         print(f"{h}x{m} size {target}   mask pairs {len(done)} / {len(expected)} visits {calls}")
         if answers:
             print("Validated witnesses", len(answers), "example", f"{min(answers):X}")
+        elif done == expected and r > 2:
+            print(f"Negative with both end rows of size at least {r}. See eight_ten_pairs.md for the separate two-point case.")
         elif done == expected:
             print(f"Every chunk negative. Maximum at most {target-1}.")
         else:
