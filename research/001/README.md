@@ -107,6 +107,16 @@ The [connection using blanks](vacancy_bridge.md) gets from a leading component t
 
 For the count there is a shorter route. [Returns that erase horizontal blockers](component_blank_returns.md) suffice to realize all \(q\) labels with a total of \(b=O(h(\log\log h)^2)\) blanks. At every fixed \(d\ge b\) the count for a maximizing cut with all its labels, \(d\) blanks and otherwise singletons is at least a positive constant times \(m^{q+d-b}(R_h^*)^m\). Here \(R_h^*\) is the largest singleton rate. The \(m\)-th root tends to this rate. A proof for \(d=0\) would have to avoid the erasures.
 
+## What would prevent a label from returning
+
+The [recoloring lemma](component_recoloring.md) reduces a small change of retained letters to tests on those letters and their fixed neighbors. The [interval estimates](interval_core.md) let us [repair the horizontal blockers](component_obstructed_sites.md) unless many of them are near columns where almost every row of the prescribed color is banned by distant pairs. For a missing label, at least \((13/12-o(1))h\) distinct unordered pairs must participate, by [the boundary count](component_projection_lines.md).
+
+Preserving the colors can fail on a [legal singleton word](owner_two_sided_example.md). Allowing [simultaneous changes of color](component_color_test.md) gives a finite sufficient test involving the far pairs and colors forced by retained triples. A [signed graph](component_signed_graph.md) and [an example with varying heights](component_residue_signs.md) illustrate the difference between the test and stronger conditions on the signs. The [recurrence proof](component_recurrence.md) solves the projection part for boundedly many column classes on a common prime lattice under explicit hypotheses. It includes a version without periodic heights.
+
+The [growing example](owner_color_example.md) defeats the local color test itself, on a legal word with too many sparse color disagreements to be typical. The [sparse disagreement estimate](sparse_reference_charge.md) applies to both actual and reference colors. It remains to use that estimate or another property of the leading components to deal with the more general projection systems. For a separate one-sided formulation see [the directed chain](owner_directed_chain.md) and [a fixed-fraction obstruction](owner_sparse_example.md). These examples concern particular repair rules. None excludes a return through a different choice of retained sites.
+
+A different comparison would retain the same phase boundaries and the same fixed letters on both sides of an entropy estimate. The [conditional estimate for a common set of exclusions](common_reference_charge.md) gives a cost of order \(\log^2 h\) per isolated wrong reference letter under its load and overlap hypotheses. Those hypotheses have not been proved for a common choice of retained sites across a whole leading path.
+
 ## Checking the calculations
 
 Python 3.10 or later suffices for the following checks. The seven-row exclusion programs have their own dependencies and commands in [the seven-row proof](seven_row_completion.md).
@@ -117,6 +127,7 @@ python research/001/segment_width.py 4 6 --surplus 4
 python research/001/check_pure_insertions.py
 python research/001/check_component_insertions.py
 python research/001/check_component_chains.py
+python research/001/check_projection_colors.py
 python research/001/check_periodic_collars.py
 python research/001/check_phase_costs.py
 python research/001/check_singleton_cost.py
