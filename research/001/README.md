@@ -119,6 +119,14 @@ A missing label forces [many separated witnesses](component_marked_sources.md) c
 
 A different comparison would retain the same phase boundaries and the same fixed letters on both sides of an entropy estimate. The [conditional estimate for a common set of exclusions](common_reference_charge.md) gives a cost of order \(\log^2 h\) per isolated wrong reference letter under its load and overlap hypotheses. Those hypotheses have not been proved for a common choice of retained sites across a whole leading path.
 
+## Which erroneous letters can move?
+
+The [planting argument](owner_planting.md) compares actual legal words. If a sparse edit changes many separated reference errors, one can plant pairs of letters which were forbidden before the edit. Counting backwards makes such initial words exponentially rare at the maximum rate. The [simultaneous substitution proof](owner_individual_changes.md) turns this into a bound on individual choices. It includes changes of actual color and controls six-point collisions between proposed substitutions.
+
+The [six-point estimate for one column](owner_six_unary.md) and the mixed comparison bounds give an [owner obstruction at the sources](owner_source_alternative.md). Among reference errors on the long pieces of a typical maximizing path, every set at the stated spacing has at most \(o_h(n/(h\log\log h))+O_h(1)\) exceptions to the following alternative. A triple forces the wrong color, or triples using a proposed new letter conflict with the owner at the missing point for all but \(2h^{1-z}\) ordinary rows of the reference phase, for an absolute \(z>0\). Here all other letters are held fixed.
+
+This applies to the marked sources needed in the second alternative at a missing label. The old result concerned the receiving columns. The new one places an additional condition on the sources themselves. It still allows collections of letters that obstruct one another.
+
 ## How far a repair can spread
 
 The [separated marks estimate](owner_separated_marks.md) gives at least a constant times \(h/\log\log h\) widely separated marks in the second alternative of the [marked-source theorem](component_marked_sources.md), without a bound on partners per mark. In [the projection count](owner_modulus_concentration.md), many lost rows force many different second points with a common primitive modulus. A single enlargement of the retained set has a bound uniform over all sublists of exposed points.
@@ -126,6 +134,8 @@ The [separated marks estimate](owner_separated_marks.md) gives at least a consta
 An arbitrary number of rounds is a different question. On a [legal singleton word](owner_projection_growth.md) with \(o(h)\) color errors per block, retaining individual columns already when \(h^{1-1/\sqrt{\log\log h}}\) rows are lost can reach a quadratic span. This holds with the original colors as well as with the reference phase. The [finite check](check_owner_growth.py) tests some of the projections. This example still leaves many rows at an affected column.
 
 For a cutoff at a fixed positive fraction of \(h\), two arguments keep all rounds inside a set of subquadratic length. The [first](owner_stable_intervals.md) uses a count of distinct products under bounds on large groups and their first heights. The [second](owner_scale_selection.md) works for arbitrary heights and moduli if \(o(h\log\log h)\) second points can participate. With boundedly many moduli per target it permits \(o(h\log h)\) such points, which is [sharp in order on partial lists](owner_scale_examples.md). These are results about the distant owner projections. The bounds on the number of second points or on the moduli are additional hypotheses for the application to a leading component.
+
+There is a stronger bound when the process [retains each new column by itself](owner_single_columns.md), delaying the addition of neighborhoods until the end. Starting at total length \(h^{2-\delta}\), the final neighborhoods have length \(O(h^{2-\delta/5})\) if the number of marked points outside the initial intervals is \(O(h(\log\log h)^2)\) and there are at most \(h\exp(2(\log h)^{.4})\) eligible pairs outside them, each meeting a mark. Either endpoint can be marked. The bound on eligible pairs is an extra hypothesis.
 
 ## What happens at the two marked endpoints
 
@@ -149,6 +159,12 @@ In the [17-offset construction](owner_all_returns.md), a periodic word fails the
 
 For the 17-offset example, [two paths to the boundary](owner_boundary_return.md) put the word in the component containing the constant history. This gives a single unweighted asymptotic for its cut with both end histories singleton and in that component. The [finite check](check_owner_boundary.py) tests the last step of each path.
 
+## Changes between the extreme rows
+
+At odd height \(h=2k+1\), the [invariant on the two extremes](owner_odd_invariant.md) gives a conserved even count \(C\) and examples where using only the extremes for all other columns cannot insert a specified double. For odd prime \(k\), exactly \(\lceil |C-C'|/4\rceil\) interior singletons suffice and are necessary to join two sectors. The [row-two bands](owner_extreme_bands.md) connect the alternating and constant tails in \(O(h^2)\) columns for every \(k\ge2\). These give paths inside the boundary component.
+
+At even height, a [periodic example](owner_first_erasure.md) with just two interior rows blocks any first replacement of an interior letter by an extreme if no other interior heights are introduced. The [finite replay](check_owner_extremes.py) checks the eight obstructions in this example, the binary band rules through \(k=40\) and the 8,229 prime splices through \(k=43\).
+
 ## Checking the calculations
 
 Python 3.10 or later suffices for the following checks. The seven-row exclusion programs have their own dependencies and commands in [the seven-row proof](seven_row_completion.md).
@@ -164,6 +180,7 @@ python research/001/check_owner_growth.py
 python research/001/check_owner_scales.py
 python research/001/check_owner_switch.py
 python research/001/check_owner_boundary.py
+python research/001/check_owner_extremes.py
 python research/001/check_periodic_collars.py
 python research/001/check_phase_costs.py
 python research/001/check_singleton_cost.py
