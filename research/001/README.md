@@ -139,6 +139,14 @@ In the other direction, [the argument using the original target rows](owner_targ
 
 The [comparison with occupied columns](owner_charge_occupancy.md) allows nearby retained points in the two-endpoint calculation and estimates summed loads under a sparsity hypothesis. It still needs control of the largest common loads, of changes forced by old triples and of the retained set in a leading component. The [finite tests](check_owner_scales.py) check local identities in these arguments.
 
+## When the local test fails but a return exists
+
+The [period-43 switch](owner_offset_switch.md) changes a whole interval of one residue class. It gives a [return for the obstructed label](owner_lift_return.md) by clearing its two heights and [inserting the double between two different extremes](owner_lift_double.md). The two opposing projections at a row can survive the operation. The test asks for a large supply of ordinary rows, and the return needs just one carefully chosen row at a blocker.
+
+There are two general insertion results at even height. Let \(M\) be the number of points strictly between the two extreme rows in a block of \(6L+1\) columns and \(d\) the number of different rows they occupy. Suppose that each nonextreme row of the chosen pair is absent in the middle \(4L+1\) columns. The [fixed-height argument](owner_lift_unrestricted.md) suffices if \(M(d+1)^2\le h^{2-\delta}\). The [span argument](owner_sparse_span.md) needs just \(M\le h^{4/3-\delta}\), irrespective of \(d\). Both allow all but \(o(h^2)\) of the middle \(2L+1\) positions. The count \(M\) refers to the actual word, so a bound on the size of the exposed list alone does not suffice.
+
+In the [17-offset construction](owner_all_returns.md), a periodic word fails the local color test on its specified list, yet every label has a return in its component. The [scaled switch](owner_scaled_switch.md) adds the requirement that all second points giving the contradictory demands agree with the reference phase. The [arithmetic checks](check_owner_switch.py) cover the residue table, the switches and the prime congruences. These examples do not imply that the same operations work in an arbitrary maximizing component.
+
 ## Checking the calculations
 
 Python 3.10 or later suffices for the following checks. The seven-row exclusion programs have their own dependencies and commands in [the seven-row proof](seven_row_completion.md).
@@ -152,6 +160,7 @@ python research/001/check_component_chains.py
 python research/001/check_projection_colors.py
 python research/001/check_owner_growth.py
 python research/001/check_owner_scales.py
+python research/001/check_owner_switch.py
 python research/001/check_periodic_collars.py
 python research/001/check_phase_costs.py
 python research/001/check_singleton_cost.py
