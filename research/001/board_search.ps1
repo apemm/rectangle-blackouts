@@ -104,6 +104,41 @@ try {
             Write-BoardEntry "done $id $key $res end"
         }
         Write-BoardEntry "complete source=$id"
+        # The completed square split is checked on replay before advancing.
+        # Exact worker 0 covers height eight and the 22-point nine-row test.
+        # Exact worker 1 covers the 21-point nine-row test.
+        $source=Join-Path $PSScriptRoot 'boundary_search.cs'
+        $id=(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+        Add-Type -Path $source -CompilerOptions '/optimize'
+        $tasks=if ($part -eq 0) { '8x10-20-2-3','9x10-22-3-0' } else { '9x10-21-2-0' }
+        foreach ($task in $tasks) {
+            $height,$width,$target,$colLow,$rowLow=($task -split '[-x]') | ForEach-Object { [int]$_ }
+            $solver=[BoundarySearch]::new($height,$width,$target,$colLow,$rowLow,$signal)
+            $done=@{}
+            foreach ($line in [IO.File]::ReadLines($logPath)) {
+                if ($line -match " covered $task $id (\d+/\d+/\d+) solutions=\d+ visits=\d+ boards=[A-F0-9,]* end$") {
+                    $done[$Matches[1]] = $true
+                }
+            }
+            Write-BoardEntry "board $task source=$id resumed=$($done.Count)"
+            $limit=1 -shl $height
+            $step=if ($height -eq 8) { 8 } else { 4 }
+            for ($a=0; $a -lt $limit; $a++) {
+                $rev=0
+                for ($j=0; $j -lt $height; $j++) { $rev=2*$rev+(($a -shr $j) -band 1) }
+                if ($a -gt $rev -or [Numerics.BitOperations]::PopCount([uint32]$a) -lt $colLow) { continue }
+                for ($lo=$a+1; $lo -lt $limit; $lo+=$step) {
+                    $hi=[Math]::Min($limit,$lo+$step)
+                    $key="$a/$lo/$hi"
+                    if ($done.ContainsKey($key)) { continue }
+                    if ([IO.File]::Exists($signal)) { throw [OperationCanceledException]::new() }
+                    Write-BoardEntry "begin $task $key"
+                    $res=$solver.RunChunk($a,$lo,$hi)
+                    Write-BoardEntry "covered $task $id $key $res end"
+                }
+            }
+            Write-BoardEntry "complete board=$task source=$id"
+        }
     } else {
         Add-Type -Path (Join-Path $PSScriptRoot 'board_walk.cs') -CompilerOptions '/optimize'
         $best = Join-Path $run 'best.log'

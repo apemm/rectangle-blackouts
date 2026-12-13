@@ -103,7 +103,45 @@ def coverage():
     elif completed == expected:
         print("Every chunk negative. The 19-point lower bound is sharp.")
     else:
-        print("Incomplete. No size-20 witness in the finished chunks.")
+        print("Local replay incomplete. See nine_complete.md for the full run.")
+
+
+def strips():
+    """Unsigned left masks minimal under the two axis reflections."""
+    digest = sha256((HERE / "boundary_search.cs").read_bytes()).hexdigest().upper()
+    for h, m, target, c, r in [(8,10,20,2,3), (9,10,21,2,0), (9,10,22,3,0)]:
+        name = f"{h}x{m}-{target}-{c}-{r}"
+        expected = {(a, b) for a, b in combinations(range(1 << h), 2)
+                    if a.bit_count() >= c and a <= int(f"{a:0{h}b}"[::-1], 2)}
+        done = set()
+        answers = set()
+        calls = 0
+        for worker in range(2):
+            for line in lines("exact"+str(worker)):
+                match = re.search(
+                    rf" covered {name} {digest} (\d+)/(\d+)/(\d+) solutions=(\d+) visits=(\d+) boards=([A-F0-9,]*) end$", line)
+                if not match:
+                    continue
+                a, lo, hi, count, visited = map(int, match.groups()[:5])
+                assert a < lo < hi <= 1 << h
+                for b in range(lo, hi):
+                    assert (a, b) in expected and (a, b) not in done
+                    done.add((a, b))
+                calls += visited
+                masks = [int(s,16) for s in match[6].split(",") if s]
+                assert len(masks) == count
+                for mask in masks:
+                    assert mask & ((1 << h)-1) == a and lo <= mask >> ((m-1)*h) < hi
+                    assert mask not in answers
+                    verify(h, m, mask, target)
+                    answers.add(mask)
+        print(f"{h}x{m} size {target}   mask pairs {len(done)} / {len(expected)} visits {calls}")
+        if answers:
+            print("Validated witnesses", len(answers), "example", f"{min(answers):X}")
+        elif done == expected:
+            print(f"Every chunk negative. Maximum at most {target-1}.")
+        else:
+            print("Incomplete. No upper bound from this run.")
 
 
 if __name__ == "__main__":
@@ -112,3 +150,5 @@ if __name__ == "__main__":
     witnesses()
     best()
     coverage()
+
+    strips()

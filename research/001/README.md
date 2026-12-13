@@ -29,7 +29,7 @@ In this regime the optimal size can exceed any fixed multiple of \(m\).
 
 ## Squares and the next widths
 
-The [eight-square computation](square_eight.md) gives \(f(8,8)=17\) with exactly eight labeled optima, one orbit under the symmetries of the square. [Checking the next column](nine_columns.md) gives \(f(8,9)=18\) and \(19\le f(9,9)\le20\). The [split search](nine_twenty.md) concerns the last decision. Its implementation and partial runs do not by themselves establish a negative answer.
+The [eight-square computation](square_eight.md) gives \(f(8,8)=17\) with exactly eight labeled optima, one orbit under the symmetries of the square. [Checking the next column](nine_columns.md) gives \(f(8,9)=18\). The [9 by 9 computation](nine_complete.md) proves \(f(9,9)=19\) by ruling out 20 points. Its [table of all 265 left masks](nine_complete.tsv) and [search](nine_twenty.md) support a deterministic replay. The computation does not enumerate the 19-point optima.
 
 For general squares write \(U=n^{4/3}(\log n)^{-1/3}\). The [angle argument](square_angles.md) gives a finite bound. Using [overlapping strips](square_projection.md) sharpens the upper bound on \(\limsup f(n,n)/U\) to \(2.630084\). The [packing theorem](square_packing.md) gives at most \(2^{O(U)}\) valid blackouts of **all sizes together**. Therefore [this recursion](square_polynomial.py) computes every coefficient, including the optimal size and number, in \(2^{O(U)}\) time and polynomial space. It is an exponential formula. Neither the leading order of \(f(n,n)\) nor a short expression for the maximum is known from these arguments.
 
@@ -76,7 +76,9 @@ The [change of maximizing partition](parity_exclusion.md#a-change-of-maximizing-
 
 ## Testing a connection to the boundary
 
-The [product cover](bridge_products.md) transfers independent-letter estimates with exponentially small failure probabilities to every leading component. The products can change their phase at many places. The [moving-cut argument](bridge_cut_dispersion.md) and [long mixed comparisons](bridge_long_mixed.md) control the four-point tests under this cover. The product argument also controls vertical rivals near most cuts. These statements bound obstacles to a return. They still require estimates for six-point comparisons and owner tests involving triangles for a full connection.
+The [product cover](bridge_products.md) transfers independent-letter estimates to leading components. The [slope estimate](quadratic_slope.md) controls changes between the two quadratic slopes on the \(h^2\) scale. It still allows frequent changes to the complementary phase. The [moving-cut argument](bridge_cut_dispersion.md) and [long mixed comparisons](bridge_long_mixed.md) handle four-point tests. The [near](bridge_six_near.md) and [sparse](bridge_six_sparse.md) estimates handle six-point tests away from a small list of exceptional sites. A [closure lemma](bridge_pair_closure.md) controls one way these exceptions can propagate when filling them. The [owner estimate](bridge_owners.md) controls the triangles with a remote axis rival.
+
+The [connection using blanks](vacancy_bridge.md) gives a consequence for the full set of doubles at sufficiently large fixed heights. For every fixed \(d\ge\lceil2h^{1.02}\rceil\), the count of boards with all \(q\) labels from a balanced cut, \(d\) blanks and all other columns singletons, summed over cuts, has an \(m\)-th root tending to the largest singleton rate. The bound on blanks is a cost of this construction. Removing that cost is necessary to apply this particular argument to saturated optima.
 
 ## Checking the calculations
 

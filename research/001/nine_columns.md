@@ -2,6 +2,8 @@
 
 I find \(f(8,9)=18\), extending the [classification of the 8 by 8 optima](square_eight.md) by one column. A second search gives \(19\le f(9,9)\le20\). The new witnesses come from just one of the eight masks.
 
+The [completed 20-point exclusion](nine_complete.md) gives the exact value 19 on the square.
+
 ## Extending an optimum
 
 I use \(x\) for the column and \(y\) for the row, both starting at 0. Take an optimum \(S\) in the original square \(0\le x,y<8\) and add a column on the right, or a column on the right and a row at the bottom. The following table gives every new point that can be added to \(S\) on the enlarged board. A dash means \(S\) itself is invalid there. An empty set means \(S\) is still valid and cannot be enlarged.

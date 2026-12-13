@@ -24,3 +24,25 @@ The third worker uses [a random walk](board_walk.cs). It tests squares of sides 
 The walk records lower bounds only. In particular, repeated visits to the same size give no upper bound or estimate of the number of optima. Even at the same size the row and column histograms can reveal different possible profiles. Histograms start with the number of empty lines. In the hexadecimal mask, bit \(hx+y\) represents column \(x\) and row \(y\), both starting at zero. Each trial records its random seed. The time limit and the board used to initialize a trial affect its exact trajectory.
 
 `runs/best.log` retains strict improvements. `runs/walk.log` has every trial, rolling over after 4 MiB with one previous file retained. Logs stay local and are ignored by Git. Times are UTC. [The checker](check_search.py) independently constructs rectangles by perpendicular sides to verify the reported improvements, and checks the exact logs against the entire set of eligible mask pairs. Run it without disabling Python assertions.
+
+### The next rectangles
+
+After the 9 by 9 queue, the exact workers use [the rectangular version](boundary_search.cs) of the same search. These jobs run on the same stop request and write to the same two exact logs. Each completed line starts its record with `covered`, the job name, the solver digest and the mask range. A job name lists the height, width, target, minimum size of an end column and minimum size of a boundary row.
+
+| Worker | Job | Reason for the boundary conditions |
+|---|---|---|
+| exact0 | 8x10-20-2-3 | Removing a column leaves at most 18 by the [nine-column result](nine_columns.md). Removing a row leaves at most 17 by the [seven-row formula](seven_row_completion.md). |
+| exact0 | 9x10-22-3-0 | Removing a column leaves at most 19 by the [nine-square result](nine_complete.md). The boundary rows may be empty. |
+| exact1 | 9x10-21-2-0 | The same nine-square bound gives two points at each end. There is no restriction on the boundary rows. |
+
+The 22-point search is an independent upper test in case 21 is attainable. Each row of the table specifies an unconditional test. In particular neither nine-row job depends on the eight-row job finishing first. The heuristic worker can revisit a grid while its exact jobs are in progress.
+
+For rectangles the symmetry reduction uses just reflections. Of the two end-column masks and their two reversals, put a minimum mask first. The two end masks cannot coincide because each has at least two points. As in the square calculation the recursion fixes the two outside rows, freezes them, and designates all columns of size at least three in the interior in decreasing size order, then finishes with columns of size at most two. There is no comparison of a row mask to a column mask and no prohibition on a shared corner of two lines of size two. Each reported solution is checked against literal presentations. A negative job excludes its target only when every eligible mask pair is covered. A positive job gives a lower bound, without a count up to symmetry.
+
+One positive control at height eight uses the following commands from the repository root. The first call returns one mask `8881C04040701E03` after 668,122 visits. The second returns five masks after 5,155,547 visits.
+
+~~~powershell
+Add-Type -Path research/001/boundary_search.cs -CompilerOptions '/optimize'
+([BoundarySearch]::new(8,8,17,2,2)).RunChunk(3,136,137)
+([BoundarySearch]::new(8,10,19,2,0)).RunChunk(73,131,132)
+~~~

@@ -2,6 +2,8 @@
 
 The [nine-column argument](nine_columns.md) leaves two possible values, 19 and 20. This file explains how to split the remaining existence test. The [source](nine_twenty.cs) alone supplies no conclusion about the full test.
 
+The [completed search](nine_complete.md) gives the per-mask visit counts and excludes 20 points.
+
 ## Coverage
 
 Number columns and rows from 0 to 8. Write \(a,b\) for the two extreme column masks, with the top cell at bit 0, and \(c,d\) for the top and bottom row masks, with the left cell at bit 0. Removing an extreme row or column leaves at most \(f(8,9)=18\) points. Every one of the four masks therefore has at least two set bits.
