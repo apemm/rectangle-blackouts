@@ -63,3 +63,21 @@ The SHA-256 of the sorted numerical masks, concatenating ten big-endian bytes pe
 ~~~
 dedfd3c84d9eb14bd93f9a41e426a21749c6301b5502fcc9ce61942b2c573df3
 ~~~
+
+
+## A second enumeration by end masks
+
+I also ran a separate enumeration using [the boundary search](boundary_search.cs). It uses no classification by the numbers of columns of each size. For this check the two constructor and search restrictions on the left mask were relaxed in memory. Allow a one-point end column and allow equal end masks. No empty end column is needed by the seven by nine maximum. In a fresh PowerShell 7 process I used
+
+~~~powershell
+$src=Get-Content -Raw -LiteralPath research/001/boundary_search.cs
+$src=$src.Replace('colLow<2','colLow<1').Replace('Math.Max(a+1,bStart)','Math.Max(a,bStart)')
+Add-Type -TypeDefinition $src -CompilerOptions '/optimize'
+$solver=[BoundarySearch]::new(7,10,18,1,0)
+foreach ($a in 1..127) {
+    $answer=$solver.RunChunk($a,$a,128)
+    Write-Output "$a $answer"
+}
+~~~
+
+Save these lines to a text file and pass its path to [the reflection check](check_seven_ten_masks.py). Here the source packs seven bits per column. I unpacked them into bytes, restored both row and column reflections, and deduplicated. The 127 jobs made 9,695,478,252 visits and returned 2,250 masks. Their reflections give exactly 8,630 boards and the same SHA-256 as above.

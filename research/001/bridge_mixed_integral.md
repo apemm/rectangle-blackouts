@@ -2,6 +2,8 @@
 
 12 December 2026
 
+The [Gaussian divisor proof](bridge_mixed_gaussian.md) now proves the same bound without a span hypothesis. I keep the elliptic argument here as an independent derivation.
+
 I sharpen the curve estimate in [the long mixed proof](bridge_long_mixed.md) from \(h^{2/3+o(1)}\) to \(h^{o(1)}\) when one endpoint on each chord is fixed. The nonsingular curve involved here has rational 2-torsion.
 
 **Lemma.** Let \(P\) be one endpoint of the private side \(U=(r,s)\), and \(B\) one endpoint of the private diameter \(V\), in a mixed test with long midpoint displacement. Assume \(r\ne0\) is fixed, \(B-P=(a,b)\) with \(|a|>|r|\), and all coordinates and displacements are polynomially bounded in \(h\). Then the number of possible \(s\) and other endpoints is at most \(h^{o(1)}\), uniformly for fixed polynomial bounds.
